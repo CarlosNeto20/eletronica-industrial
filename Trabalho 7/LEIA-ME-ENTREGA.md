@@ -4,7 +4,7 @@ Eletrônica Industrial (TH0263), UFC. Jonatas Manoel Assunção Felix (539729) e
 
 ## Arquivos principais
 
-- `artigo/Trabalho7_Inversor_Grid_6kW.docx` e `.pdf`: artigo IEEE A4 (6 páginas, 14 figuras), gerado a partir do template sem alterar estilos. A Fig. 5 é a captura `simulação PLECS/circuito.png`, feita pelos autores com o modelo aberto no PLECS.
+- `artigo/Trabalho7_Inversor_Grid_6kW.docx` e `.pdf`: artigo IEEE A4 (6 páginas, 14 figuras), gerado a partir do template sem alterar estilos. A Fig. 5 é a captura `simulação PLECS/circuito.png`, feita pelos autores com o modelo aberto no PLECS, com o fundo amarelo trocado por branco por `artigo/fonte/clarear_circuito_plecs.py` (gera `artigo/figuras/circuito_plecs.png`).
 - `desenvolvimento/calculos.py` e `desenvolvimento/calculos/parametros.json`: cálculos e fonte numérica única (divergências do PDF anotadas em `observacoes`); Bodes e curva FV em PNG/PDF.
 - `simulação PLECS/inversor_grid_completo.plecs`: modelo gerado por `gerar_modelos.py` (netlist adotada comentada no gerador), já desenhado para leitura (fios com dobras e rótulos Goto/From); o gerador confere que o desenho realiza exatamente a netlist declarada; `conferir_modelos.py` faz a conferência estrutural; `ensaios.json` e `modelos.json` descrevem ensaios e colunas. `exemplo.plecs` está intacto.
 - `resultados PLECS backup 2026-12-09/`: resultados da primeira execução, antes do redesenho do circuito; os CSVs são idênticos byte a byte aos atuais.
@@ -20,6 +20,7 @@ python "resultados PLECS/executar_ensaios.py" --teste      # PLECS aberto com RP
 python "resultados PLECS/executar_ensaios.py" --todos      # cerca de 8 min no total
 python "resultados PLECS/analisar_resultados.py"           # numpy e matplotlib (no Windows: C:\radioconda\python.exe)
 python artigo/fonte/gerar_figuras_artigo.py                # o circuito usa schemdraw
+python artigo/fonte/clarear_circuito_plecs.py              # numpy e Pillow
 python artigo/fonte/gerar_artigo.py                        # lxml
 python artigo/fonte/exportar_pdf.py                        # LibreOffice (ou exportar_pdf.ps1 com o Word)
 ```

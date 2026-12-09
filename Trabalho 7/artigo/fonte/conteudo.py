@@ -10,8 +10,10 @@ ROOT = Path(__file__).resolve().parents[2]
 P = json.loads((ROOT / 'desenvolvimento/calculos/parametros.json').read_text(encoding='utf-8'))
 M = json.loads((ROOT / 'resultados PLECS' / 'metricas.json').read_text(encoding='utf-8'))
 ENS = json.loads((ROOT / 'simulação PLECS' / 'ensaios.json').read_text(encoding='utf-8'))
-CIRCUITO_PLECS = ROOT / 'simulação PLECS' / 'circuito.png'   # captura do modelo aberto no PLECS, feita pelos autores
 FIG = ROOT / 'artigo' / 'figuras'
+# captura do modelo aberto no PLECS feita pelos autores (simulação PLECS/circuito.png), com o fundo amarelo
+# trocado por branco por artigo/fonte/clarear_circuito_plecs.py
+CIRCUITO_PLECS = FIG / 'circuito_plecs.png'
 CAL = ROOT / 'desenvolvimento' / 'calculos'
 for n in ('ensaio61_psim', 'ensaio61_projeto', 'ensaio62_fv'):
     assert 'regime' in M.get(n, {}), f'metricas de {n} ausentes: rode as simulacoes e analisar_resultados.py'
