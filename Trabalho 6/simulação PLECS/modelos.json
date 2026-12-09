@@ -17,12 +17,12 @@
     "i_C4_A",
     "v_bus_V"
    ],
-   "componentes": 27,
+   "componentes": 39,
    "fios": 14,
    "sinais": 7,
-   "largura": 1820,
-   "altura": 1100,
-   "zoom": 0.745
+   "largura": 1809,
+   "altura": 780,
+   "zoom": 0.829
   },
   "elevador_bateria": {
    "arquivo": "elevador_bateria.plecs",
@@ -40,12 +40,12 @@
     "i_C4_A",
     "gate_S1"
    ],
-   "componentes": 55,
+   "componentes": 83,
    "fios": 25,
    "sinais": 15,
-   "largura": 2660,
-   "altura": 1880,
-   "zoom": 0.436
+   "largura": 1749,
+   "altura": 1250,
+   "zoom": 0.656
   },
   "elevador_sem_amortecedor": {
    "arquivo": "elevador_sem_amortecedor.plecs",
@@ -63,12 +63,12 @@
     "i_C4_A",
     "gate_S1"
    ],
-   "componentes": 49,
+   "componentes": 77,
    "fios": 22,
    "sinais": 15,
-   "largura": 2660,
-   "altura": 1880,
-   "zoom": 0.436
+   "largura": 1749,
+   "altura": 1250,
+   "zoom": 0.656
   },
   "inversor_malha_fechada": {
    "arquivo": "inversor_malha_fechada.plecs",
@@ -87,12 +87,12 @@
     "rede_on",
     "dref_cc"
    ],
-   "componentes": 49,
+   "componentes": 98,
    "fios": 17,
    "sinais": 21,
-   "largura": 2340,
-   "altura": 1890,
-   "zoom": 0.434
+   "largura": 2166,
+   "altura": 1360,
+   "zoom": 0.603
   },
   "nobreak_completo": {
    "arquivo": "nobreak_completo.plecs",
@@ -124,12 +124,12 @@
     "i_sec_A",
     "v_AB_V"
    ],
-   "componentes": 115,
+   "componentes": 197,
    "fios": 50,
    "sinais": 38,
-   "largura": 3920,
-   "altura": 3460,
-   "zoom": 0.237
+   "largura": 3406,
+   "altura": 1750,
+   "zoom": 0.44
   }
  }
 }

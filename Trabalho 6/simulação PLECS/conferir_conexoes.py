@@ -11,6 +11,11 @@ antes da reorganizacao). De cada arquivo extrai:
     como as conexoes foram quebradas em Branch;
   - os terminais Output de nivel superior e o indice de cada bloco Output.
 
+Rotulos Goto/From sao resolvidos antes da comparacao: um From com o Tag de um Goto conta
+como ligacao direta da origem do Goto aos destinos do From, e os blocos de rotulo saem da
+lista de componentes. Assim, trocar um fio de sinal longo por um par de rotulos nao conta
+como diferenca.
+
 Qualquer diferenca e listada e o programa termina com codigo 1. O resultado vai para
 conferencia_conexoes.json.
 Uso: python "simulação PLECS/conferir_conexoes.py"
@@ -89,7 +94,16 @@ def ler(caminho):
                  re.findall(r'(Src|Dst)Component\s+"([^"]*)"\s+(?:Src|Dst)Terminal\s+(\d+)', b)}
         (fios if kind == 'Wire' else sinais).append(pinos)
     topo = sorted(int(i) for i in re.findall(r'Terminal\s*\{\s*Type Output Index "(\d+)"', texto))
-    return dict(componentes=comps, nos_eletricos=unir(fios), nos_de_sinal=unir(sinais),
+    # rotulos: um From equivale a um fio vindo da origem do Goto de mesmo Tag. Une os nos de sinal
+    # pelos rotulos e depois tira os pinos e os blocos Goto/From, que sao so desenho.
+    tags = {}
+    for tipo, nome, params in comps:
+        if tipo in ('Goto', 'From'):
+            tags[(nome, 1)] = dict(params)['Tag']
+    sinais = [set(g) | {('#rotulo', tags[p]) for p in g if p in tags} for g in sinais]
+    nos_sinal = {frozenset(p for p in g if p not in tags and p[0] != '#rotulo') for g in unir(sinais)}
+    comps = {c for c in comps if c[0] not in ('Goto', 'From')}
+    return dict(componentes=comps, nos_eletricos=unir(fios), nos_de_sinal=nos_sinal,
                 saidas=saidas, terminais_de_topo=topo)
 
 
@@ -190,7 +204,7 @@ def geometria(nome):
     texto = (SIM / f'{nome}.plecs').read_bytes().decode('ascii')
     mod = gm.Modelo(nome, '')
     for b in blocos(texto, 'Component'):
-        m = re.match(r'Component \{ Type (\S+) Name "([^"]*)" Show on Position \[(-?\d+), (-?\d+)\] '
+        m = re.match(r'Component \{ Type (\S+) Name "([^"]*)" Show (?:on|off) Position \[(-?\d+), (-?\d+)\] '
                      r'Direction (\S+) Flipped (\S+)', b)
         params = {k: desescapa(v) for k, v in
                   re.findall(r'Variable "([^"]+)" Value "((?:[^"\\]|\\.)*)"', b)}

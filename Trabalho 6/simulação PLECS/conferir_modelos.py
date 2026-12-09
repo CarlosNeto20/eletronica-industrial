@@ -22,7 +22,8 @@ ENS = json.loads((SIM / 'ensaios.json').read_text(encoding='utf-8'))
 ELETRICO = {'Resistor': 2, 'Inductor': 2, 'Capacitor': 2, 'Diode': 2, 'DCVoltageSource': 2, 'ACVoltageSource': 2,
             'Voltmeter': 2, 'Ammeter': 2, 'Switch': 2, 'MosfetWithDiode': 2, 'Ground': 1}
 SAIDA_SINAL = {'Voltmeter': [3], 'Ammeter': [3], 'TriangleGenerator': [1], 'Constant': [1], 'Comparator': [3]}
-ENTRADA_SINAL = {'Switch': [3], 'MosfetWithDiode': [3], 'Comparator': [1, 2], 'Output': [1]}
+ENTRADA_SINAL = {'Switch': [3], 'MosfetWithDiode': [3], 'Comparator': [1, 2], 'Output': [1], 'Goto': [1]}
+ROTULOS = ('Goto', 'From')   # Tag e texto, nao variavel; conferidos a parte (um Goto por Tag)
 FUNCOES = {'sqrt', 'pi', 'inf', 'exp', 'sin', 'cos', 'double'}
 
 
@@ -68,6 +69,8 @@ def conferir(nome):
             erros.append(f'nome duplicado {cn}')
         params = {k: desescapa(v) for k, v in re.findall(r'Variable\s+"([^"]+)"\s+Value\s+"((?:[^"\\]|\\.)*)"', b)}
         comps[cn] = (tipo, params)
+        if tipo in ROTULOS:
+            continue
         if tipo not in BIB:
             erros.append(f'tipo sem exemplo na biblioteca: {tipo}')
         else:
@@ -122,6 +125,13 @@ def conferir(nome):
         for t in entradas:
             if destinos.get((cn, t), 0) != 1:
                 erros.append(f'{cn}: entrada de sinal {t} com {destinos.get((cn, t), 0)} origens')
+    gotos = [p['Tag'] for t, p in comps.values() if t == 'Goto']
+    for tag in set(gotos):
+        if gotos.count(tag) != 1:
+            erros.append(f'rotulo {tag} com {gotos.count(tag)} blocos Goto')
+    for cn, (tipo, params) in comps.items():
+        if tipo == 'From' and params['Tag'] not in gotos:
+            erros.append(f'{cn}: From sem Goto do rotulo {params["Tag"]}')
     idx_top = sorted(int(i) for i in re.findall(r'Terminal\s*\{\s*Type Output Index "(\d+)"', texto))
     idx_out = sorted(int(p['Index']) for t, p in comps.values() if t == 'Output')
     if idx_top != idx_out or idx_out != list(range(1, len(idx_out) + 1)):

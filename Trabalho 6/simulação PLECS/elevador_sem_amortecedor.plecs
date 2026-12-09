@@ -81,92 +81,139 @@ Plecs {
   Terminal { Type Output Index "9" }
   Terminal { Type Output Index "10" }
   Terminal { Type Output Index "11" }
-  Schematic { Location [40, 40; 1600, 900] ZoomFactor 0.436 SliderPosition [0, 0] ShowBrowser off BrowserWidth 100
-    Component { Type Ammeter Name "Am_C4" Show on Position [2020, 60] Direction up Flipped off LabelPosition south  }
-    Component { Type Resistor Name "ESR_C4" Show on Position [2020, 180] Direction up Flipped off LabelPosition south Parameter { Variable "R" Value "ESR_C4" Show off } }
-    Component { Type Capacitor Name "C4" Show on Position [2020, 300] Direction up Flipped off LabelPosition south Parameter { Variable "C" Value "C4" Show off } Parameter { Variable "v_init" Value "Vbus0" Show off } }
-    Component { Type Voltmeter Name "Vm_bus" Show on Position [2120, 240] Direction up Flipped off LabelPosition south  }
-    Component { Type Ground Name "GND_bus" Show on Position [2120, 620] Direction up Flipped off LabelPosition south  }
-    Component { Type Transformer Name "T32" Show on Position [800, 460] Direction left Flipped off LabelPosition south Parameter { Variable "Windings" Value "[2 1]" Show off } Parameter { Variable "n" Value "[1 1 1]" Show off } Parameter { Variable "Polarity" Value "+" Show off } Parameter { Variable "Lm" Value "T32_Lm" Show off } Parameter { Variable "im0" Value "0" Show off } }
-    Component { Type Inductor Name "Lb" Show on Position [940, 460] Direction right Flipped off LabelPosition south Parameter { Variable "L" Value "Lb" Show off } Parameter { Variable "i_init" Value "ILb0" Show off } }
-    Component { Type Ammeter Name "Am_bat" Show on Position [1040, 620] Direction down Flipped off LabelPosition south  }
-    Component { Type DCVoltageSource Name "Vbat" Show on Position [1040, 780] Direction up Flipped off LabelPosition south Parameter { Variable "V" Value "Vbat" Show off } }
-    Component { Type Inductor Name "Llk1" Show on Position [640, 580] Direction left Flipped off LabelPosition south Parameter { Variable "L" Value "T32_Llk" Show off } Parameter { Variable "i_init" Value "-ILb0/2" Show off } }
-    Component { Type Resistor Name "Rw1" Show on Position [520, 580] Direction left Flipped off LabelPosition south Parameter { Variable "R" Value "T32_R" Show off } }
-    Component { Type Inductor Name "Llk2" Show on Position [940, 320] Direction left Flipped off LabelPosition south Parameter { Variable "L" Value "T32_Llk" Show off } Parameter { Variable "i_init" Value "ILb0/2" Show off } }
-    Component { Type Resistor Name "Rw2" Show on Position [1060, 320] Direction left Flipped off LabelPosition south Parameter { Variable "R" Value "T32_R" Show off } }
-    Component { Type Inductor Name "Llk3" Show on Position [940, 520] Direction left Flipped off LabelPosition south Parameter { Variable "L" Value "T32_Llk" Show off } Parameter { Variable "i_init" Value "0" Show off } }
-    Component { Type Resistor Name "Rw3" Show on Position [1060, 520] Direction left Flipped off LabelPosition south Parameter { Variable "R" Value "T32_R" Show off } }
-    Component { Type MosfetWithDiode Name "S1" Show on Position [400, 760] Direction up Flipped off LabelPosition south Parameter { Variable "Ron" Value "Ron_cc" Show off } Parameter { Variable "s_init" Value "0" Show off } }
-    Component { Type MosfetWithDiode Name "S2" Show on Position [1180, 760] Direction up Flipped off LabelPosition south Parameter { Variable "Ron" Value "Ron_cc" Show off } Parameter { Variable "s_init" Value "0" Show off } }
-    Component { Type Ammeter Name "Am_S1" Show on Position [400, 640] Direction up Flipped off LabelPosition south  }
-    Component { Type Ammeter Name "Am_S2" Show on Position [1180, 640] Direction up Flipped off LabelPosition south  }
-    Component { Type Voltmeter Name "Vm_S1" Show on Position [280, 700] Direction up Flipped off LabelPosition south  }
-    Component { Type Diode Name "D17" Show on Position [400, 280] Direction down Flipped off LabelPosition south Parameter { Variable "Vf" Value "Vf_rapido" Show off } Parameter { Variable "Ron" Value "Ron_rapido" Show off } }
-    Component { Type Diode Name "D18" Show on Position [1180, 280] Direction down Flipped off LabelPosition south Parameter { Variable "Vf" Value "Vf_rapido" Show off } Parameter { Variable "Ron" Value "Ron_rapido" Show off } }
-    Component { Type Ammeter Name "Am_D17" Show on Position [400, 420] Direction down Flipped off LabelPosition south  }
-    Component { Type Capacitor Name "C8" Show on Position [1700, 520] Direction up Flipped off LabelPosition south Parameter { Variable "C" Value "C8" Show off } Parameter { Variable "v_init" Value "VC8_0" Show off } }
-    Component { Type Capacitor Name "C7" Show on Position [1700, 240] Direction up Flipped off LabelPosition south Parameter { Variable "C" Value "C7" Show off } Parameter { Variable "v_init" Value "VC7_0" Show off } }
-    Component { Type Voltmeter Name "Vm_C8" Show on Position [1820, 520] Direction up Flipped off LabelPosition south  }
-    Component { Type Voltmeter Name "Vm_C7" Show on Position [1820, 240] Direction up Flipped off LabelPosition south  }
-    Component { Type Ammeter Name "Am_sec" Show on Position [1320, 520] Direction left Flipped off LabelPosition south  }
-    Component { Type Diode Name "D13" Show on Position [1460, 180] Direction down Flipped off LabelPosition south Parameter { Variable "Vf" Value "Vf_rapido" Show off } Parameter { Variable "Ron" Value "Ron_rapido" Show off } }
-    Component { Type Diode Name "D15" Show on Position [1460, 300] Direction down Flipped off LabelPosition south Parameter { Variable "Vf" Value "Vf_rapido" Show off } Parameter { Variable "Ron" Value "Ron_rapido" Show off } }
-    Component { Type Diode Name "D14" Show on Position [1580, 180] Direction down Flipped off LabelPosition south Parameter { Variable "Vf" Value "Vf_rapido" Show off } Parameter { Variable "Ron" Value "Ron_rapido" Show off } }
-    Component { Type Diode Name "D16" Show on Position [1580, 300] Direction down Flipped off LabelPosition south Parameter { Variable "Vf" Value "Vf_rapido" Show off } Parameter { Variable "Ron" Value "Ron_rapido" Show off } }
-    Component { Type Resistor Name "R_eq" Show on Position [2240, 240] Direction up Flipped off LabelPosition south Parameter { Variable "R" Value "Rcarga" Show off } }
-    Component { Type Constant Name "Dref" Show on Position [60, 1320] Direction right Flipped off LabelPosition south Parameter { Variable "Value" Value "Db" Show off } Parameter { Variable "DataType" Value "10" Show off } }
-    Component { Type TriangleGenerator Name "Serra_S1" Show on Position [200, 1320] Direction right Flipped off LabelPosition south Parameter { Variable "Min" Value "0" Show off } Parameter { Variable "Max" Value "1" Show off } Parameter { Variable "f" Value "fsb" Show off } Parameter { Variable "DutyCycle" Value "1" Show off } Parameter { Variable "Delay" Value "0" Show off } }
-    Component { Type TriangleGenerator Name "Serra_S2" Show on Position [200, 1440] Direction right Flipped off LabelPosition south Parameter { Variable "Min" Value "0" Show off } Parameter { Variable "Max" Value "1" Show off } Parameter { Variable "f" Value "fsb" Show off } Parameter { Variable "DutyCycle" Value "1" Show off } Parameter { Variable "Delay" Value "0.5/fsb" Show off } }
-    Component { Type Comparator Name "PWM_S1" Show on Position [360, 1320] Direction right Flipped off LabelPosition south  }
-    Component { Type Comparator Name "PWM_S2" Show on Position [360, 1440] Direction right Flipped off LabelPosition south  }
-    Component { Type Output Name "v_bus_V" Show on Position [2540, 1360] Direction right Flipped off LabelPosition south Parameter { Variable "Index" Value "1" Show off } Parameter { Variable "Width" Value "-1" Show off } }
-    Component { Type Output Name "i_bat_A" Show on Position [2540, 1400] Direction right Flipped off LabelPosition south Parameter { Variable "Index" Value "2" Show off } Parameter { Variable "Width" Value "-1" Show off } }
-    Component { Type Output Name "v_C8_V" Show on Position [2540, 1440] Direction right Flipped off LabelPosition south Parameter { Variable "Index" Value "3" Show off } Parameter { Variable "Width" Value "-1" Show off } }
-    Component { Type Output Name "v_C7_V" Show on Position [2540, 1480] Direction right Flipped off LabelPosition south Parameter { Variable "Index" Value "4" Show off } Parameter { Variable "Width" Value "-1" Show off } }
-    Component { Type Output Name "v_S1_V" Show on Position [2540, 1520] Direction right Flipped off LabelPosition south Parameter { Variable "Index" Value "5" Show off } Parameter { Variable "Width" Value "-1" Show off } }
-    Component { Type Output Name "i_S1_A" Show on Position [2540, 1560] Direction right Flipped off LabelPosition south Parameter { Variable "Index" Value "6" Show off } Parameter { Variable "Width" Value "-1" Show off } }
-    Component { Type Output Name "i_S2_A" Show on Position [2540, 1600] Direction right Flipped off LabelPosition south Parameter { Variable "Index" Value "7" Show off } Parameter { Variable "Width" Value "-1" Show off } }
-    Component { Type Output Name "i_D17_A" Show on Position [2540, 1640] Direction right Flipped off LabelPosition south Parameter { Variable "Index" Value "8" Show off } Parameter { Variable "Width" Value "-1" Show off } }
-    Component { Type Output Name "i_sec_A" Show on Position [2540, 1680] Direction right Flipped off LabelPosition south Parameter { Variable "Index" Value "9" Show off } Parameter { Variable "Width" Value "-1" Show off } }
-    Component { Type Output Name "i_C4_A" Show on Position [2540, 1720] Direction right Flipped off LabelPosition south Parameter { Variable "Index" Value "10" Show off } Parameter { Variable "Width" Value "-1" Show off } }
-    Component { Type Output Name "gate_S1" Show on Position [2540, 1760] Direction right Flipped off LabelPosition south Parameter { Variable "Index" Value "11" Show off } Parameter { Variable "Width" Value "-1" Show off } }
-    Connection { Type Wire SrcComponent "Am_C4" SrcTerminal 1 Points [2020, 20; 2120, 20] Branch { Points [2120, 150] Branch { Points [1700, 150] Branch { Points [1700, 140] Branch { Points [1460, 140] DstComponent "D13" DstTerminal 2 } Branch { Points [1580, 140] DstComponent "D14" DstTerminal 2 } } Branch { Points [1700, 200] DstComponent "C7" DstTerminal 1 } } Branch { Points [1820, 150; 1820, 200] DstComponent "Vm_C7" DstTerminal 1 } } Branch { Points [2120, 200] Branch { DstComponent "Vm_bus" DstTerminal 1 } Branch { Points [2240, 200] DstComponent "R_eq" DstTerminal 1 } } }
-    Connection { Type Wire SrcComponent "Am_C4" SrcTerminal 2 Points [2020, 100; 2020, 140] DstComponent "ESR_C4" DstTerminal 1 }
-    Connection { Type Wire SrcComponent "ESR_C4" SrcTerminal 2 Points [2020, 220; 2020, 260] DstComponent "C4" DstTerminal 1 }
-    Connection { Type Wire SrcComponent "C4" SrcTerminal 2 Points [2020, 340; 2120, 340] Branch { Points [2120, 280] Branch { DstComponent "Vm_bus" DstTerminal 2 } Branch { Points [2240, 280] DstComponent "R_eq" DstTerminal 2 } } Branch { Points [2120, 580] Branch { DstComponent "GND_bus" DstTerminal 1 } Branch { Points [1060, 580] Branch { Points [1060, 800; 1180, 800] DstComponent "S2" DstTerminal 2 } Branch { Points [1060, 820] Branch { Points [400, 820; 400, 800] Branch { DstComponent "S1" DstTerminal 2 } Branch { Points [280, 800; 280, 740] DstComponent "Vm_S1" DstTerminal 2 } } Branch { Points [1040, 820] DstComponent "Vbat" DstTerminal 2 } } } Branch { Points [1700, 580; 1700, 560] DstComponent "C8" DstTerminal 2 } Branch { Points [1820, 580; 1820, 560] DstComponent "Vm_C8" DstTerminal 2 } } }
-    Connection { Type Wire SrcComponent "Vbat" SrcTerminal 1 Points [1040, 740; 1040, 660] DstComponent "Am_bat" DstTerminal 1 }
-    Connection { Type Wire SrcComponent "Am_bat" SrcTerminal 2 Points [1040, 580; 980, 580; 980, 460] DstComponent "Lb" DstTerminal 1 }
-    Connection { Type Wire SrcComponent "Lb" SrcTerminal 2 Points [900, 460; 900, 520; 770, 520] Branch { Points [770, 455] DstComponent "T32" DstTerminal 3 } Branch { Points [770, 465] DstComponent "T32" DstTerminal 2 } }
-    Connection { Type Wire SrcComponent "T32" SrcTerminal 1 Points [770, 495; 770, 490; 680, 490; 680, 580] DstComponent "Llk1" DstTerminal 2 }
-    Connection { Type Wire SrcComponent "Llk1" SrcTerminal 1 Points [600, 580; 560, 580] DstComponent "Rw1" DstTerminal 2 }
-    Connection { Type Wire SrcComponent "Rw1" SrcTerminal 1 Points [480, 580; 480, 600] Branch { Points [280, 600; 280, 660] DstComponent "Vm_S1" DstTerminal 1 } Branch { Points [400, 600] Branch { DstComponent "Am_S1" DstTerminal 1 } Branch { Points [400, 460] DstComponent "Am_D17" DstTerminal 1 } } }
-    Connection { Type Wire SrcComponent "Am_S1" SrcTerminal 2 Points [400, 680; 400, 720] DstComponent "S1" DstTerminal 1 }
-    Connection { Type Wire SrcComponent "T32" SrcTerminal 4 Points [770, 425; 770, 320; 900, 320] DstComponent "Llk2" DstTerminal 1 }
-    Connection { Type Wire SrcComponent "Llk2" SrcTerminal 2 Points [980, 320; 1020, 320] DstComponent "Rw2" DstTerminal 1 }
-    Connection { Type Wire SrcComponent "Rw2" SrcTerminal 2 Points [1100, 320] Branch { Points [1100, 600; 1180, 600] DstComponent "Am_S2" DstTerminal 1 } Branch { Points [1180, 320] DstComponent "D18" DstTerminal 1 } }
-    Connection { Type Wire SrcComponent "Am_S2" SrcTerminal 2 Points [1180, 680; 1180, 720] DstComponent "S2" DstTerminal 1 }
-    Connection { Type Wire SrcComponent "Am_D17" SrcTerminal 2 Points [400, 380; 400, 320] DstComponent "D17" DstTerminal 1 }
-    Connection { Type Wire SrcComponent "D17" SrcTerminal 2 Points [400, 240] Branch { Points [1160, 240; 1160, 480] Branch { Points [1460, 480; 1460, 340] Branch { DstComponent "D15" DstTerminal 1 } Branch { Points [1580, 340] DstComponent "D16" DstTerminal 1 } } Branch { Points [1700, 480] Branch { DstComponent "C8" DstTerminal 1 } Branch { Points [1700, 280] Branch { DstComponent "C7" DstTerminal 2 } Branch { Points [1820, 280] DstComponent "Vm_C7" DstTerminal 2 } } } Branch { Points [1820, 480] DstComponent "Vm_C8" DstTerminal 1 } } Branch { Points [1180, 240] DstComponent "D18" DstTerminal 2 } }
-    Connection { Type Wire SrcComponent "T32" SrcTerminal 5 Points [830, 475; 830, 470; 890, 470; 890, 520; 900, 520] DstComponent "Llk3" DstTerminal 1 }
-    Connection { Type Wire SrcComponent "Llk3" SrcTerminal 2 Points [980, 520; 1020, 520] DstComponent "Rw3" DstTerminal 1 }
-    Connection { Type Wire SrcComponent "Rw3" SrcTerminal 2 Points [1100, 520; 1280, 520] DstComponent "Am_sec" DstTerminal 1 }
-    Connection { Type Wire SrcComponent "Am_sec" SrcTerminal 2 Points [1360, 520; 1360, 220; 1460, 220] Branch { DstComponent "D13" DstTerminal 1 } Branch { Points [1460, 260] DstComponent "D15" DstTerminal 2 } }
-    Connection { Type Wire SrcComponent "T32" SrcTerminal 6 Points [830, 445; 830, 230; 1580, 230] Branch { Points [1580, 220] DstComponent "D14" DstTerminal 1 } Branch { Points [1580, 260] DstComponent "D16" DstTerminal 2 } }
-    Connection { Type Signal SrcComponent "Dref" SrcTerminal 1 Points [100, 1320; 100, 1290; 310, 1290] Branch { Points [310, 1315] DstComponent "PWM_S1" DstTerminal 1 } Branch { Points [310, 1435] DstComponent "PWM_S2" DstTerminal 1 } }
-    Connection { Type Signal SrcComponent "Serra_S1" SrcTerminal 1 Points [240, 1320; 240, 1330; 310, 1330; 310, 1325] DstComponent "PWM_S1" DstTerminal 2 }
-    Connection { Type Signal SrcComponent "Serra_S2" SrcTerminal 1 Points [240, 1440; 240, 1450; 310, 1450; 310, 1445] DstComponent "PWM_S2" DstTerminal 2 }
-    Connection { Type Signal SrcComponent "PWM_S1" SrcTerminal 3 Points [410, 1320] Branch { Points [410, 790; 340, 790; 340, 760] DstComponent "S1" DstTerminal 3 } Branch { Points [410, 1760; 2510, 1760] DstComponent "gate_S1" DstTerminal 1 } }
-    Connection { Type Signal SrcComponent "PWM_S2" SrcTerminal 3 Points [410, 1440; 1120, 1440; 1120, 760] DstComponent "S2" DstTerminal 3 }
-    Connection { Type Signal SrcComponent "Vm_bus" SrcTerminal 3 Points [2160, 240; 2160, 1360; 2510, 1360] DstComponent "v_bus_V" DstTerminal 1 }
-    Connection { Type Signal SrcComponent "Am_bat" SrcTerminal 3 Points [1000, 620; 1000, 1400; 2510, 1400] DstComponent "i_bat_A" DstTerminal 1 }
-    Connection { Type Signal SrcComponent "Vm_C8" SrcTerminal 3 Points [1860, 520; 1860, 1440; 2510, 1440] DstComponent "v_C8_V" DstTerminal 1 }
-    Connection { Type Signal SrcComponent "Vm_C7" SrcTerminal 3 Points [1860, 240; 2100, 240; 2100, 1480; 2510, 1480] DstComponent "v_C7_V" DstTerminal 1 }
-    Connection { Type Signal SrcComponent "Vm_S1" SrcTerminal 3 Points [320, 700; 320, 1520; 2510, 1520] DstComponent "v_S1_V" DstTerminal 1 }
-    Connection { Type Signal SrcComponent "Am_S1" SrcTerminal 3 Points [440, 640; 440, 1560; 2510, 1560] DstComponent "i_S1_A" DstTerminal 1 }
-    Connection { Type Signal SrcComponent "Am_S2" SrcTerminal 3 Points [1220, 640; 1220, 1600; 2510, 1600] DstComponent "i_S2_A" DstTerminal 1 }
-    Connection { Type Signal SrcComponent "Am_D17" SrcTerminal 3 Points [360, 420; 360, 1300; 2510, 1300; 2510, 1640] DstComponent "i_D17_A" DstTerminal 1 }
-    Connection { Type Signal SrcComponent "Am_sec" SrcTerminal 3 Points [1320, 480; 1320, 490; 2500, 490; 2500, 1680; 2510, 1680] DstComponent "i_sec_A" DstTerminal 1 }
-    Connection { Type Signal SrcComponent "Am_C4" SrcTerminal 3 Points [2060, 60; 2060, 1720; 2510, 1720] DstComponent "i_C4_A" DstTerminal 1 }
+  Schematic { Location [40, 40; 1600, 900] ZoomFactor 0.656 SliderPosition [0, 0] ShowBrowser off BrowserWidth 100
+    Component { Type Ammeter Name "Am_C4" Show on Position [1180, 260] Direction up Flipped off LabelPosition south  }
+    Component { Type Resistor Name "ESR_C4" Show on Position [1180, 450] Direction up Flipped off LabelPosition south Parameter { Variable "R" Value "ESR_C4" Show off } }
+    Component { Type Capacitor Name "C4" Show on Position [1180, 650] Direction up Flipped off LabelPosition south Parameter { Variable "C" Value "C4" Show off } Parameter { Variable "v_init" Value "Vbus0" Show off } }
+    Component { Type Voltmeter Name "Vm_bus" Show on Position [1360, 530] Direction up Flipped off LabelPosition south  }
+    Component { Type Ground Name "GND_bus" Show on Position [1360, 830] Direction up Flipped off LabelPosition south  }
+    Component { Type Goto Name "Goto_i_C4" Show off Position [1220, 260] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "i_C4" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Goto Name "Goto_v_bus" Show off Position [1400, 530] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "v_bus" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Transformer Name "T32" Show on Position [480, 510] Direction up Flipped on LabelPosition south Parameter { Variable "Windings" Value "[2 1]" Show off } Parameter { Variable "n" Value "[1 1 1]" Show off } Parameter { Variable "Polarity" Value "+" Show off } Parameter { Variable "Lm" Value "T32_Lm" Show off } Parameter { Variable "im0" Value "0" Show off } }
+    Component { Type Inductor Name "Lb" Show on Position [480, 650] Direction down Flipped off LabelPosition south Parameter { Variable "L" Value "Lb" Show off } Parameter { Variable "i_init" Value "ILb0" Show off } }
+    Component { Type Ammeter Name "Am_bat" Show on Position [480, 730] Direction up Flipped on LabelPosition south  }
+    Component { Type DCVoltageSource Name "Vbat" Show on Position [480, 810] Direction up Flipped off LabelPosition south Parameter { Variable "V" Value "Vbat" Show off } }
+    Component { Type Inductor Name "Llk1" Show on Position [390, 570] Direction left Flipped off LabelPosition south Parameter { Variable "L" Value "T32_Llk" Show off } Parameter { Variable "i_init" Value "-ILb0/2" Show off } }
+    Component { Type Resistor Name "Rw1" Show on Position [310, 570] Direction left Flipped off LabelPosition south Parameter { Variable "R" Value "T32_R" Show off } }
+    Component { Type Inductor Name "Llk2" Show on Position [570, 570] Direction left Flipped off LabelPosition south Parameter { Variable "L" Value "T32_Llk" Show off } Parameter { Variable "i_init" Value "ILb0/2" Show off } }
+    Component { Type Resistor Name "Rw2" Show on Position [650, 570] Direction left Flipped off LabelPosition south Parameter { Variable "R" Value "T32_R" Show off } }
+    Component { Type Inductor Name "Llk3" Show on Position [420, 270] Direction right Flipped off LabelPosition south Parameter { Variable "L" Value "T32_Llk" Show off } Parameter { Variable "i_init" Value "0" Show off } }
+    Component { Type Resistor Name "Rw3" Show on Position [350, 270] Direction right Flipped off LabelPosition south Parameter { Variable "R" Value "T32_R" Show off } }
+    Component { Type MosfetWithDiode Name "S1" Show on Position [220, 730] Direction up Flipped off LabelPosition south Parameter { Variable "Ron" Value "Ron_cc" Show off } Parameter { Variable "s_init" Value "0" Show off } }
+    Component { Type MosfetWithDiode Name "S2" Show on Position [740, 730] Direction up Flipped off LabelPosition south Parameter { Variable "Ron" Value "Ron_cc" Show off } Parameter { Variable "s_init" Value "0" Show off } }
+    Component { Type Ammeter Name "Am_S1" Show on Position [220, 630] Direction up Flipped off LabelPosition south  }
+    Component { Type Ammeter Name "Am_S2" Show on Position [740, 630] Direction up Flipped off LabelPosition south  }
+    Component { Type Voltmeter Name "Vm_S1" Show on Position [300, 730] Direction up Flipped off LabelPosition south  }
+    Component { Type Diode Name "D17" Show on Position [220, 450] Direction down Flipped off LabelPosition south Parameter { Variable "Vf" Value "Vf_rapido" Show off } Parameter { Variable "Ron" Value "Ron_rapido" Show off } }
+    Component { Type Diode Name "D18" Show on Position [740, 450] Direction down Flipped off LabelPosition south Parameter { Variable "Vf" Value "Vf_rapido" Show off } Parameter { Variable "Ron" Value "Ron_rapido" Show off } }
+    Component { Type Ammeter Name "Am_D17" Show on Position [220, 510] Direction up Flipped on LabelPosition south  }
+    Component { Type Capacitor Name "C8" Show on Position [940, 650] Direction up Flipped off LabelPosition south Parameter { Variable "C" Value "C8" Show off } Parameter { Variable "v_init" Value "VC8_0" Show off } }
+    Component { Type Capacitor Name "C7" Show on Position [940, 270] Direction up Flipped off LabelPosition south Parameter { Variable "C" Value "C7" Show off } Parameter { Variable "v_init" Value "VC7_0" Show off } }
+    Component { Type Voltmeter Name "Vm_C8" Show on Position [1020, 650] Direction up Flipped off LabelPosition south  }
+    Component { Type Voltmeter Name "Vm_C7" Show on Position [1020, 270] Direction up Flipped off LabelPosition south  }
+    Component { Type Ammeter Name "Am_sec" Show on Position [290, 270] Direction right Flipped off LabelPosition south  }
+    Component { Type Diode Name "D13" Show on Position [240, 220] Direction down Flipped off LabelPosition south Parameter { Variable "Vf" Value "Vf_rapido" Show off } Parameter { Variable "Ron" Value "Ron_rapido" Show off } }
+    Component { Type Diode Name "D15" Show on Position [240, 320] Direction down Flipped off LabelPosition south Parameter { Variable "Vf" Value "Vf_rapido" Show off } Parameter { Variable "Ron" Value "Ron_rapido" Show off } }
+    Component { Type Diode Name "D14" Show on Position [560, 220] Direction down Flipped off LabelPosition south Parameter { Variable "Vf" Value "Vf_rapido" Show off } Parameter { Variable "Ron" Value "Ron_rapido" Show off } }
+    Component { Type Diode Name "D16" Show on Position [560, 320] Direction down Flipped off LabelPosition south Parameter { Variable "Vf" Value "Vf_rapido" Show off } Parameter { Variable "Ron" Value "Ron_rapido" Show off } }
+    Component { Type Goto Name "Goto_i_bat" Show off Position [520, 730] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "i_bat" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Goto Name "Goto_i_D17" Show off Position [260, 510] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "i_D17" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Goto Name "Goto_i_S1" Show off Position [260, 630] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "i_S1" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Goto Name "Goto_v_S1" Show off Position [340, 730] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "v_S1" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Goto Name "Goto_i_S2" Show off Position [780, 630] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "i_S2" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Goto Name "Goto_v_C7" Show off Position [1060, 270] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "v_C7" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Goto Name "Goto_v_C8" Show off Position [1060, 650] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "v_C8" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Goto Name "Goto_i_sec" Show off Position [320, 320] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "i_sec" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Resistor Name "R_eq" Show on Position [1280, 530] Direction up Flipped off LabelPosition south Parameter { Variable "R" Value "Rcarga" Show off } }
+    Component { Type Constant Name "Dref" Show on Position [60, 1040] Direction right Flipped off LabelPosition south Parameter { Variable "Value" Value "Db" Show off } Parameter { Variable "DataType" Value "10" Show off } }
+    Component { Type Goto Name "Goto_d_cc" Show off Position [100, 1040] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "d_cc" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type TriangleGenerator Name "Serra_S1" Show on Position [270, 1030] Direction right Flipped off LabelPosition south Parameter { Variable "Min" Value "0" Show off } Parameter { Variable "Max" Value "1" Show off } Parameter { Variable "f" Value "fsb" Show off } Parameter { Variable "DutyCycle" Value "1" Show off } Parameter { Variable "Delay" Value "0" Show off } }
+    Component { Type TriangleGenerator Name "Serra_S2" Show on Position [270, 1130] Direction right Flipped off LabelPosition south Parameter { Variable "Min" Value "0" Show off } Parameter { Variable "Max" Value "1" Show off } Parameter { Variable "f" Value "fsb" Show off } Parameter { Variable "DutyCycle" Value "1" Show off } Parameter { Variable "Delay" Value "0.5/fsb" Show off } }
+    Component { Type Comparator Name "PWM_S1" Show on Position [380, 990] Direction right Flipped off LabelPosition south  }
+    Component { Type Comparator Name "PWM_S2" Show on Position [380, 1090] Direction right Flipped off LabelPosition south  }
+    Component { Type From Name "From_d_cc_1" Show off Position [290, 970] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "d_cc" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Goto Name "Goto_g_S1" Show off Position [430, 990] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "g_S1" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type From Name "From_g_S1_1" Show off Position [160, 730] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "g_S1" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type From Name "From_d_cc_2" Show off Position [290, 1070] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "d_cc" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Goto Name "Goto_g_S2" Show off Position [430, 1090] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "g_S2" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type From Name "From_g_S2_1" Show off Position [680, 730] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "g_S2" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Output Name "v_bus_V" Show on Position [1620, 160] Direction right Flipped off LabelPosition east Parameter { Variable "Index" Value "1" Show off } Parameter { Variable "Width" Value "-1" Show off } }
+    Component { Type From Name "From_v_bus_1" Show off Position [1570, 160] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "v_bus" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Output Name "i_bat_A" Show on Position [1620, 190] Direction right Flipped off LabelPosition east Parameter { Variable "Index" Value "2" Show off } Parameter { Variable "Width" Value "-1" Show off } }
+    Component { Type From Name "From_i_bat_1" Show off Position [1570, 190] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "i_bat" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Output Name "v_C8_V" Show on Position [1620, 220] Direction right Flipped off LabelPosition east Parameter { Variable "Index" Value "3" Show off } Parameter { Variable "Width" Value "-1" Show off } }
+    Component { Type From Name "From_v_C8_1" Show off Position [1570, 220] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "v_C8" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Output Name "v_C7_V" Show on Position [1620, 250] Direction right Flipped off LabelPosition east Parameter { Variable "Index" Value "4" Show off } Parameter { Variable "Width" Value "-1" Show off } }
+    Component { Type From Name "From_v_C7_1" Show off Position [1570, 250] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "v_C7" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Output Name "v_S1_V" Show on Position [1620, 280] Direction right Flipped off LabelPosition east Parameter { Variable "Index" Value "5" Show off } Parameter { Variable "Width" Value "-1" Show off } }
+    Component { Type From Name "From_v_S1_1" Show off Position [1570, 280] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "v_S1" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Output Name "i_S1_A" Show on Position [1620, 310] Direction right Flipped off LabelPosition east Parameter { Variable "Index" Value "6" Show off } Parameter { Variable "Width" Value "-1" Show off } }
+    Component { Type From Name "From_i_S1_1" Show off Position [1570, 310] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "i_S1" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Output Name "i_S2_A" Show on Position [1620, 340] Direction right Flipped off LabelPosition east Parameter { Variable "Index" Value "7" Show off } Parameter { Variable "Width" Value "-1" Show off } }
+    Component { Type From Name "From_i_S2_1" Show off Position [1570, 340] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "i_S2" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Output Name "i_D17_A" Show on Position [1620, 370] Direction right Flipped off LabelPosition east Parameter { Variable "Index" Value "8" Show off } Parameter { Variable "Width" Value "-1" Show off } }
+    Component { Type From Name "From_i_D17_1" Show off Position [1570, 370] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "i_D17" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Output Name "i_sec_A" Show on Position [1620, 400] Direction right Flipped off LabelPosition east Parameter { Variable "Index" Value "9" Show off } Parameter { Variable "Width" Value "-1" Show off } }
+    Component { Type From Name "From_i_sec_1" Show off Position [1570, 400] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "i_sec" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Output Name "i_C4_A" Show on Position [1620, 430] Direction right Flipped off LabelPosition east Parameter { Variable "Index" Value "10" Show off } Parameter { Variable "Width" Value "-1" Show off } }
+    Component { Type From Name "From_i_C4_1" Show off Position [1570, 430] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "i_C4" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Component { Type Output Name "gate_S1" Show on Position [1620, 460] Direction right Flipped off LabelPosition east Parameter { Variable "Index" Value "11" Show off } Parameter { Variable "Width" Value "-1" Show off } }
+    Component { Type From Name "From_g_S1_2" Show off Position [1570, 460] Direction right Flipped off LabelPosition south Parameter { Variable "Tag" Value "g_S1" Show off } Parameter { Variable "Visibility" Value "2" Show off } }
+    Connection { Type Wire SrcComponent "Am_C4" SrcTerminal 1 Points [1180, 220] Branch { Points [1180, 230] Branch { Points [940, 230] Branch { DstComponent "C7" DstTerminal 1 } Branch { Points [940, 180] Branch { Points [240, 180] DstComponent "D13" DstTerminal 2 } Branch { Points [560, 180] DstComponent "D14" DstTerminal 2 } } } Branch { Points [1020, 230] DstComponent "Vm_C7" DstTerminal 1 } } Branch { Points [1360, 220; 1360, 490] Branch { DstComponent "Vm_bus" DstTerminal 1 } Branch { Points [1280, 490] DstComponent "R_eq" DstTerminal 1 } } }
+    Connection { Type Wire SrcComponent "Am_C4" SrcTerminal 2 DstComponent "ESR_C4" DstTerminal 1 }
+    Connection { Type Wire SrcComponent "ESR_C4" SrcTerminal 2 DstComponent "C4" DstTerminal 1 }
+    Connection { Type Wire SrcComponent "C4" SrcTerminal 2 Points [1180, 690] Branch { Points [1180, 850] Branch { Points [220, 850; 220, 770] Branch { DstComponent "S1" DstTerminal 2 } Branch { Points [300, 770] DstComponent "Vm_S1" DstTerminal 2 } } Branch { Points [480, 850] DstComponent "Vbat" DstTerminal 2 } Branch { Points [740, 850; 740, 770] DstComponent "S2" DstTerminal 2 } Branch { Points [940, 850; 940, 690] Branch { DstComponent "C8" DstTerminal 2 } Branch { Points [1020, 690] DstComponent "Vm_C8" DstTerminal 2 } } } Branch { Points [1360, 690] Branch { Points [1360, 570] Branch { DstComponent "Vm_bus" DstTerminal 2 } Branch { Points [1280, 570] DstComponent "R_eq" DstTerminal 2 } } Branch { Points [1360, 790] DstComponent "GND_bus" DstTerminal 1 } } }
+    Connection { Type Wire SrcComponent "Vbat" SrcTerminal 1 DstComponent "Am_bat" DstTerminal 1 }
+    Connection { Type Wire SrcComponent "Am_bat" SrcTerminal 2 DstComponent "Lb" DstTerminal 1 }
+    Connection { Type Wire SrcComponent "Lb" SrcTerminal 2 Points [480, 610; 480, 540] Branch { Points [475, 540] DstComponent "T32" DstTerminal 2 } Branch { Points [485, 540] DstComponent "T32" DstTerminal 3 } }
+    Connection { Type Wire SrcComponent "T32" SrcTerminal 1 Points [445, 540; 450, 540; 450, 570; 430, 570] DstComponent "Llk1" DstTerminal 2 }
+    Connection { Type Wire SrcComponent "Llk1" SrcTerminal 1 DstComponent "Rw1" DstTerminal 2 }
+    Connection { Type Wire SrcComponent "Rw1" SrcTerminal 1 Points [270, 570; 270, 590] Branch { Points [220, 590] Branch { DstComponent "Am_S1" DstTerminal 1 } Branch { Points [220, 550] DstComponent "Am_D17" DstTerminal 1 } } Branch { Points [240, 590; 240, 690; 300, 690] DstComponent "Vm_S1" DstTerminal 1 } }
+    Connection { Type Wire SrcComponent "Am_S1" SrcTerminal 2 DstComponent "S1" DstTerminal 1 }
+    Connection { Type Wire SrcComponent "T32" SrcTerminal 4 Points [515, 540; 510, 540; 510, 570; 530, 570] DstComponent "Llk2" DstTerminal 1 }
+    Connection { Type Wire SrcComponent "Llk2" SrcTerminal 2 DstComponent "Rw2" DstTerminal 1 }
+    Connection { Type Wire SrcComponent "Rw2" SrcTerminal 2 Points [690, 570; 690, 590; 740, 590] Branch { DstComponent "Am_S2" DstTerminal 1 } Branch { Points [740, 490] DstComponent "D18" DstTerminal 1 } }
+    Connection { Type Wire SrcComponent "Am_S2" SrcTerminal 2 DstComponent "S2" DstTerminal 1 }
+    Connection { Type Wire SrcComponent "Am_D17" SrcTerminal 2 DstComponent "D17" DstTerminal 1 }
+    Connection { Type Wire SrcComponent "D17" SrcTerminal 2 Points [220, 410] Branch { Points [240, 410; 240, 360] DstComponent "D15" DstTerminal 1 } Branch { Points [560, 410; 560, 360] DstComponent "D16" DstTerminal 1 } Branch { Points [740, 410] DstComponent "D18" DstTerminal 2 } Branch { Points [940, 410] Branch { Points [940, 310] Branch { DstComponent "C7" DstTerminal 2 } Branch { Points [1020, 310] DstComponent "Vm_C7" DstTerminal 2 } } Branch { Points [940, 610] Branch { DstComponent "C8" DstTerminal 1 } Branch { Points [1020, 610] DstComponent "Vm_C8" DstTerminal 1 } } } }
+    Connection { Type Wire SrcComponent "T32" SrcTerminal 5 Points [465, 480; 470, 480; 470, 270; 460, 270] DstComponent "Llk3" DstTerminal 1 }
+    Connection { Type Wire SrcComponent "Llk3" SrcTerminal 2 DstComponent "Rw3" DstTerminal 1 }
+    Connection { Type Wire SrcComponent "Rw3" SrcTerminal 2 DstComponent "Am_sec" DstTerminal 1 }
+    Connection { Type Wire SrcComponent "Am_sec" SrcTerminal 2 Points [250, 270; 250, 260; 240, 260] Branch { DstComponent "D13" DstTerminal 1 } Branch { Points [240, 280] DstComponent "D15" DstTerminal 2 } }
+    Connection { Type Wire SrcComponent "T32" SrcTerminal 6 Points [495, 480; 490, 480; 490, 260; 560, 260] Branch { DstComponent "D14" DstTerminal 1 } Branch { Points [560, 280] DstComponent "D16" DstTerminal 2 } }
+    Connection { Type Signal SrcComponent "Dref" SrcTerminal 1 DstComponent "Goto_d_cc" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "Serra_S1" SrcTerminal 1 Points [310, 1030; 310, 990; 330, 990; 330, 995] DstComponent "PWM_S1" DstTerminal 2 }
+    Connection { Type Signal SrcComponent "Serra_S2" SrcTerminal 1 Points [310, 1130; 310, 1090; 330, 1090; 330, 1095] DstComponent "PWM_S2" DstTerminal 2 }
+    Connection { Type Signal SrcComponent "PWM_S1" SrcTerminal 3 DstComponent "Goto_g_S1" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "PWM_S2" SrcTerminal 3 DstComponent "Goto_g_S2" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "Vm_bus" SrcTerminal 3 DstComponent "Goto_v_bus" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "Am_bat" SrcTerminal 3 DstComponent "Goto_i_bat" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "Vm_C8" SrcTerminal 3 DstComponent "Goto_v_C8" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "Vm_C7" SrcTerminal 3 DstComponent "Goto_v_C7" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "Vm_S1" SrcTerminal 3 DstComponent "Goto_v_S1" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "Am_S1" SrcTerminal 3 DstComponent "Goto_i_S1" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "Am_S2" SrcTerminal 3 DstComponent "Goto_i_S2" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "Am_D17" SrcTerminal 3 DstComponent "Goto_i_D17" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "Am_sec" SrcTerminal 3 Points [290, 310; 290, 320] DstComponent "Goto_i_sec" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "Am_C4" SrcTerminal 3 DstComponent "Goto_i_C4" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "From_d_cc_1" SrcTerminal 1 Points [320, 970; 330, 970; 330, 985] DstComponent "PWM_S1" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "From_g_S1_1" SrcTerminal 1 DstComponent "S1" DstTerminal 3 }
+    Connection { Type Signal SrcComponent "From_d_cc_2" SrcTerminal 1 Points [320, 1070; 330, 1070; 330, 1085] DstComponent "PWM_S2" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "From_g_S2_1" SrcTerminal 1 DstComponent "S2" DstTerminal 3 }
+    Connection { Type Signal SrcComponent "From_v_bus_1" SrcTerminal 1 DstComponent "v_bus_V" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "From_i_bat_1" SrcTerminal 1 DstComponent "i_bat_A" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "From_v_C8_1" SrcTerminal 1 DstComponent "v_C8_V" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "From_v_C7_1" SrcTerminal 1 DstComponent "v_C7_V" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "From_v_S1_1" SrcTerminal 1 DstComponent "v_S1_V" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "From_i_S1_1" SrcTerminal 1 DstComponent "i_S1_A" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "From_i_S2_1" SrcTerminal 1 DstComponent "i_S2_A" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "From_i_D17_1" SrcTerminal 1 DstComponent "i_D17_A" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "From_i_sec_1" SrcTerminal 1 DstComponent "i_sec_A" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "From_i_C4_1" SrcTerminal 1 DstComponent "i_C4_A" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "From_g_S1_2" SrcTerminal 1 DstComponent "gate_S1" DstTerminal 1 }
+    Annotation { Name "<html><body><p align=\"center\">Conversor CC-CC elevador: c&eacute;lula de tr&ecirc;s estados com autotransformador T32</p></body></html>" Position [560, 90] }
+    Annotation { Name "<html><body><p align=\"center\">Barramento CC e carga</p></body></html>" Position [1260, 90] }
+    Annotation { Name "<html><body><p align=\"center\">PWM do CC-CC (portadoras defasadas de 180&deg;)</p></body></html>" Position [320, 920] }
+    Annotation { Name "<html><body><p align=\"center\">Sa&iacute;das (RPC)</p></body></html>" Position [1590, 130] }
   }
 }

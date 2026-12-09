@@ -11,9 +11,13 @@ a gravacao pelo PLECS reinterpretou acentos no Trabalho 4.
 
 Layout. Os blocos ficam em grupos funcionais com o fluxo de potencia da esquerda para a
 direita, em grade de 10: rede, SS2, T1 e ponte a esquerda; barramento C4 no centro;
-inversor, filtro LC e cargas a direita; CC-CC da bateria abaixo do barramento; modulacao,
-PWM e C-Script numa faixa inferior; terminais Output numa coluna a direita. O barramento
-positivo ocupa uma linha horizontal no alto e o negativo uma linha embaixo. Cada conexao
+inversor, filtro LC e cargas a direita; CC-CC da bateria abaixo da rede (celula com T32 no
+centro, ponte do secundario logo acima e C7/C8 empilhados a direita); C-Script, modulador e
+PWM numa faixa inferior; terminais Output numa coluna a direita, com titulos de grupo
+(Annotation). Sinais nao percorrem o esquema: cada sensor publica a leitura num rotulo
+Goto ao lado dele, e comandos de chave, entradas do controle e saidas chegam por From
+(como no Trabalho 7). A ordem de insercao dos blocos e a mesma do layout anterior, para a
+ordem dos estados no PLECS e, portanto, o resultado numerico nao mudarem. Cada conexao
 recebe Points calculados por roteador.py, de modo que todo fio e todo sinal e ortogonal e
 nenhum passa sobre um bloco. A geometria dos terminais de cada tipo esta em TERMINAIS,
 medida nos modelos que o proprio PLECS gravou (desenvolvimento/inspecionar_biblioteca.py
@@ -58,7 +62,12 @@ TERMINAIS = {
     'TriangleGenerator': [(20, 0, (1, 0))],
     'Comparator': [(-25, -5, (-1, 0)), (-25, 5, (-1, 0)), (25, 0, (1, 0))],
     'Output': [(-10, 0, (-1, 0))],
+    # rotulos de sinal: icone triangular pequeno; o texto do Tag fica a direita do Goto e a
+    # esquerda do From (por isso so se usa Direction right nesses dois blocos)
+    'Goto': [(-10, 0, (-1, 0))],
+    'From': [(10, 0, (1, 0))],
 }
+LETRA = 6           # largura aproximada de um caractere do Tag, para a caixa ocupada pelo rotulo
 # meia caixa ocupada pelo bloco (ao longo do eixo, transversal), sem a folga do roteador
 CAIXA = {'Ground': (12, 12), 'Constant': (14, 14), 'TriangleGenerator': (16, 16),
          'Comparator': (18, 14), 'Output': (9, 9), 'Transformer': (18, 0), 'CScript': (40, 0)}
@@ -94,6 +103,15 @@ def term_cscript(n_in, n_out):
     return saida
 
 
+def r10(v, para=0):
+    """Arredonda para a grade de 10 (para=-1: para baixo, +1: para cima, 0: mais proximo)."""
+    if para < 0:
+        return int(math.floor(v / 10)) * 10
+    if para > 0:
+        return int(math.ceil(v / 10)) * 10
+    return int(round(v / 10)) * 10
+
+
 def q(s):
     t = json.dumps(str(s), ensure_ascii=True)
     assert t.isascii()
@@ -105,7 +123,15 @@ def par(k, v):
 
 
 class Modelo:
-    def __init__(self, nome, init, x_saida=2200, y_saida=200, passo_saida=40):
+    """Modelo PLECS montado como texto.
+
+    A topologia e declarada com no() (nos eletricos) e sinal() (ligacoes de sinal logicas).
+    O desenho e declarado a parte: posicoes em add(), rotulos Goto em rotulo() e From em de().
+    Uma ligacao de sinal logica origem -> destino e desenhada direto, ou, se o destino tiver um
+    From, como origem -> Goto e From -> destino. verificar() confere que o desenho realiza
+    exatamente as ligacoes declaradas."""
+
+    def __init__(self, nome, init, x_saida=2200, y_saida=200, passo_saida=30):
         self.nome = nome
         self.init = init
         self.x_saida, self.y_saida, self.passo_saida = x_saida, y_saida, passo_saida
@@ -113,30 +139,48 @@ class Modelo:
         self.geo = {}           # nome -> (direcao, flip)
         self.comp = []          # nome, na ordem de insercao
         self.extras = {}
+        self.vis = {}           # nome -> (Show, LabelPosition)
         self.tipos = {}
         self.nets = {}
         self.sigs = {}
         self.saidas = []
+        self.goto = {}          # origem -> nome do Goto
+        self.tag_origem = {}    # tag -> origem
+        self.via = {}           # destino -> nome do From que o alimenta
+        self.notas = []         # (x, y, linhas)
+        self.areas = {}         # no -> caixas que o fio desse no nao deve atravessar
 
     # --- montagem ----------------------------------------------------------
-    def add(self, tipo, nome, x, y, params=None, direcao='right', flip='off', extra=''):
+    def add(self, tipo, nome, x, y, params=None, direcao='right', flip='off', extra='', mostrar='on', rotulo='south'):
         assert nome not in self.tipos, nome
         assert int(x) % 10 == 0 and int(y) % 10 == 0, (self.nome, nome, x, y)
         self.tipos[nome] = (tipo, params or {})
         self.pos[nome] = (int(x), int(y))
         self.geo[nome] = (direcao, flip)
         self.extras[nome] = extra
+        self.vis[nome] = (mostrar, rotulo)
         self.comp.append(nome)
+
+    def evitar(self, rede, caixa):
+        """Regiao que o roteador nao usa ao desenhar o no rede (desvia um fio longo por fora de um bloco)."""
+        self.areas.setdefault(rede, []).append(caixa)
+
+    def nota(self, x, y, *linhas):
+        """Titulo de grupo (Annotation); acentos como entidades HTML, para o arquivo ficar ASCII."""
+        self.notas.append((int(x), int(y), linhas))
 
     def deslocar(self, dx, dy):
         self.pos = {n: (x + dx, y + dy) for n, (x, y) in self.pos.items()}
+        self.notas = [(x + dx, y + dy, l) for x, y, l in self.notas]
+        self.areas = {r: [(a + dx, b + dy, c + dx, d + dy) for a, b, c, d in cs] for r, cs in self.areas.items()}
 
     def texto_componente(self, nome):
         tipo, params = self.tipos[nome]
         d, flip = self.geo[nome]
         x, y = self.pos[nome]
-        return (f'Component {{ Type {tipo} Name {q(nome)} Show on Position [{x}, {y}] '
-                f'Direction {d} Flipped {flip} LabelPosition south '
+        mostrar, rotulo = self.vis[nome]
+        return (f'Component {{ Type {tipo} Name {q(nome)} Show {mostrar} Position [{x}, {y}] '
+                f'Direction {d} Flipped {flip} LabelPosition {rotulo} '
                 + ' '.join(par(k, v) for k, v in params.items()) + self.extras[nome] + ' }')
 
     def no(self, nome, *pinos):
@@ -145,12 +189,53 @@ class Modelo:
     def sinal(self, origem, *destinos):
         self.sigs.setdefault(origem, []).extend(destinos)
 
+    # --- rotulos Goto/From ---------------------------------------------------
+    def rotulo(self, origem, tag, x=None, y=None):
+        """Goto que publica o sinal do pino origem com o nome tag. Sem posicao, o Goto fica logo a
+        direita do terminal (terminal apontando para a direita) ou abaixo e a direita (terminal
+        apontando para cima ou para baixo)."""
+        assert origem not in self.goto and tag not in self.tag_origem, (self.nome, origem, tag)
+        if x is None:
+            (tx, ty), (dx, dy) = self.terminal(*origem)
+            if dx == 1:
+                x, y = r10(tx + 25, +1), ty
+            elif dy:
+                x, y = r10(tx + 30, +1), r10(ty + dy * 30, dy)
+            else:
+                raise ValueError(f'{self.nome}: saida de {origem} aponta para a esquerda; informe a posicao do Goto')
+        nome = f'Goto_{tag}'
+        self.add('Goto', nome, x, y, dict(Tag=tag, Visibility=2), mostrar='off')
+        self.goto[origem] = nome
+        self.tag_origem[tag] = origem
+        return nome
+
+    def de(self, tag, destino, x=None, y=None):
+        """From com o rotulo tag ligado ao pino de entrada destino. Sem posicao, o From fica logo a
+        esquerda do terminal (terminal apontando para a esquerda) ou acima/abaixo e a esquerda."""
+        assert destino not in self.via, (self.nome, destino)
+        if x is None:
+            (tx, ty), (dx, dy) = self.terminal(*destino)
+            if dx == -1:
+                x, y = r10(tx - 25, -1), ty
+            elif dy:
+                x, y = r10(tx - 30, -1), r10(ty + dy * 30, dy)
+            else:
+                raise ValueError(f'{self.nome}: entrada {destino} aponta para a direita; informe a posicao do From')
+        k = sum(1 for n in self.tipos if n.startswith(f'From_{tag}_')) + 1
+        nome = f'From_{tag}_{k}'
+        self.add('From', nome, x, y, dict(Tag=tag, Visibility=2), mostrar='off')
+        self.via[destino] = nome
+        return nome
+
     def saida(self, nome, origem):
+        """Terminal Output na coluna de saidas, alimentado por um From do rotulo da origem."""
         idx = len(self.saidas) + 1
         self.saidas.append((idx, nome))
-        self.add('Output', nome, self.x_saida, self.y_saida + self.passo_saida * idx,
-                 dict(Index=idx, Width=-1))
+        x, y = self.x_saida, self.y_saida + self.passo_saida * idx
+        self.add('Output', nome, x, y, dict(Index=idx, Width=-1), rotulo='east')
         self.sinal(origem, (nome, 1))
+        tag = self.tipos[self.goto[origem]][1]['Tag']
+        self.de(tag, (nome, 1), x - 50, y)
 
     # --- geometria ---------------------------------------------------------
     def tabela(self, nome):
@@ -178,22 +263,46 @@ class Modelo:
 
     def caixa(self, nome):
         tipo, p = self.tipos[nome]
+        x0, y0 = self.pos[nome]
+        if tipo in ('Goto', 'From'):
+            assert self.geo[nome] == ('right', 'off'), (self.nome, nome)
+            texto = 12 + LETRA * len(p['Tag'])
+            return (x0 - 10, y0 - 8, x0 + texto, y0 + 8) if tipo == 'Goto' else (x0 - texto, y0 - 8, x0 + 10, y0 + 8)
         ao_longo, transversal = CAIXA.get(tipo, CAIXA_PADRAO)
         if tipo == 'Transformer':
             transversal = max(abs(y) for _, y, _ in self.tabela(nome)) + 12
         elif tipo == 'CScript':
             transversal = max(abs(y) for _, y, _ in self.tabela(nome)) + 15
         d, _ = self.geo[nome]
-        x0, y0 = self.pos[nome]
         a, b = (ao_longo, transversal) if d in ('right', 'left') else (transversal, ao_longo)
         return (x0 - a, y0 - b, x0 + a, y0 + b)
 
+    def desenho_sinais(self):
+        """Ligacoes de sinal como desenhadas: [(origem, [destinos])], ja com Goto e From."""
+        saida = []
+        for o, ds in self.sigs.items():
+            diretos = [d for d in ds if d not in self.via]
+            if o in self.goto:
+                diretos.append((self.goto[o], 1))
+            assert diretos, (self.nome, 'sinal sem destino desenhado', o)
+            saida.append((o, diretos))
+        for d, f in self.via.items():
+            saida.append(((f, 1), [d]))
+        return saida
+
     def verificar(self):
-        """Todo terminal ligado (o PLECS recusa terminal solto) e nenhuma caixa sobre outra."""
+        """Rotulos coerentes, todo terminal ligado (o PLECS recusa terminal solto) e nenhuma
+        caixa sobre outra."""
+        # cada From le o rotulo cuja origem e a origem logica do destino que ele alimenta
+        origem_de = {d: o for o, ds in self.sigs.items() for d in ds}
+        for d, f in self.via.items():
+            tag = self.tipos[f][1]['Tag']
+            assert tag in self.tag_origem, (self.nome, 'From sem Goto', f, tag)
+            assert self.tag_origem[tag] == origem_de.get(d), (self.nome, 'From com rotulo errado', f, d)
         usados = set()
         for pinos in self.nets.values():
             usados.update(pinos)
-        for o, d in self.sigs.items():
+        for o, d in self.desenho_sinais():
             usados.add(o)
             usados.update(d)
         soltos = [(c, t) for c in self.tipos for t in self.terminais(c) if (c, t) not in usados]
@@ -215,23 +324,34 @@ class Modelo:
             tela.obstaculo(self.caixa(nome), nome)
         saida = []
         grupos = [('Wire', nome, pinos) for nome, pinos in self.nets.items()]
-        grupos += [('Signal', f'sinal:{o[0]}:{o[1]}', [o, *d]) for o, d in self.sigs.items()]
+        grupos += [('Signal', f'sinal:{o[0]}:{o[1]}', [o, *d]) for o, d in self.desenho_sinais()]
         for tipo, rede, pinos in grupos:
             assert len(pinos) >= 2, (self.nome, rede, pinos)
             terms = []
             for c, t in pinos:
                 p, s = self.terminal(c, t)
                 terms.append((c, t, p, s))
-            caminhos = roteador.rotear(tela, rede, terms)
-            corpo = (f'Type {tipo} SrcComponent {q(pinos[0][0])} SrcTerminal {pinos[0][1]} '
-                     + roteador.arvore(caminhos, q))
-            saida.append('Connection { ' + corpo + ' }')
+            salvo = None
+            if rede in self.areas:
+                salvo = bytes(tela.bloqueado)
+                for cx in self.areas[rede]:
+                    tela.obstaculo(cx)
+                tela.liberar([p for _, _, p, _ in terms])
+            if len(terms) == 2 and frente_a_frente(terms[0][2:], terms[1][2:]):
+                # dois terminais alinhados e voltados um para o outro: reta sem Points
+                tela.marcar([terms[0][2], terms[1][2]], rede)
+                corpo = f'DstComponent {q(pinos[1][0])} DstTerminal {pinos[1][1]}'
+            else:
+                corpo = roteador.arvore(roteador.rotear(tela, rede, terms), q)
+            if salvo is not None:
+                tela.bloqueado = bytearray(salvo)
+            saida.append(f'Connection {{ Type {tipo} SrcComponent {q(pinos[0][0])} SrcTerminal {pinos[0][1]} {corpo} }}')
         return saida
 
     def texto(self, opcoes):
         self.verificar()
         xs = [p[0] for p in self.pos.values()]
-        ys = [p[1] for p in self.pos.values()]
+        ys = [p[1] for p in self.pos.values()] + [y - 30 for _, y, _ in self.notas]
         self.deslocar(60 - min(xs), 60 - min(ys))      # origem perto do canto da janela
         con = self.conexoes()
         cab = BASE.read_text(encoding='utf-8').replace('\r\n', '\n').split('  Schematic {')[0]
@@ -239,13 +359,17 @@ class Modelo:
             cab, n = re.subn(r'(?m)^  ' + chave + r'\s+"[^"\n]*"', lambda m: '  ' + chave + ' ' + q(valor), cab)
             assert n == 1, chave
         cab += ''.join(f'  Terminal {{ Type Output Index "{i}" }}\n' for i, _ in self.saidas)
-        larg = max(p[0] for p in self.pos.values()) + 120
+        larg = max(self.caixa(n)[2] for n in self.pos) + 120
         alt = max(p[1] for p in self.pos.values()) + 120
-        zoom = round(min(0.9, 1500 / larg, 820 / alt), 3)
+        zoom = round(min(1.0, 1500 / larg, 820 / alt), 3)
+        notas = []
+        for x, y, linhas in self.notas:
+            html = '<html><body>' + ''.join(f'<p align="center">{l}</p>' for l in linhas) + '</body></html>'
+            notas.append(f'Annotation {{ Name {q(html)} Position [{x}, {y}] }}')
         corpo = (f'  Schematic {{ Location [40, 40; 1600, 900] ZoomFactor {zoom} SliderPosition [0, 0] '
                  f'ShowBrowser off BrowserWidth 100\n'
                  + '\n'.join('    ' + self.texto_componente(c) for c in self.comp)
-                 + '\n' + '\n'.join('    ' + c for c in con) + '\n  }\n}\n')
+                 + '\n' + '\n'.join('    ' + c for c in con + notas) + '\n  }\n}\n')
         txt = cab + corpo
         assert txt.isascii(), self.nome
         assert txt.count('{') == txt.count('}'), self.nome
@@ -258,10 +382,19 @@ class Modelo:
         return caminho
 
 
+def frente_a_frente(a, b):
+    """Terminais (ponto, sentido) na mesma reta, cada um apontando para o outro."""
+    (pa, sa), (pb, sb) = a, b
+    dx, dy = pb[0] - pa[0], pb[1] - pa[1]
+    if dy == 0 and dx and sa == (1 if dx > 0 else -1, 0) and sb == (-sa[0], 0):
+        return True
+    return dx == 0 and dy and sa == (0, 1 if dy > 0 else -1) and sb == (0, -sa[1])
+
+
 # ---------------------------------------------------------------------------
-# Blocos reutilizaveis. BUSP e a linha do barramento positivo e BUSN a do negativo.
+# Blocos reutilizaveis. Cada sensor publica sua leitura num rotulo Goto ao lado
+# dele; comandos de chave chegam por From ao lado da porta.
 # ---------------------------------------------------------------------------
-BUSP, BUSN = 140, 700
 
 
 def rede_e_ponte(m, x0=0, y0=0):
@@ -269,12 +402,12 @@ def rede_e_ponte(m, x0=0, y0=0):
 
     Linha da fase em y0+300, do neutro em y0+520; bracos da ponte em x0+720 (no a) e
     x0+900 (no b), com os catodos para cima e os anodos para baixo."""
-    m.add('Voltmeter', 'Vm_rede', x0 + 60, y0 + 420, direcao='up')
-    m.add('ACVoltageSource', 'Vrede', x0 + 140, y0 + 420,
+    m.add('ACVoltageSource', 'Vrede', x0 + 60, y0 + 420,
           dict(V='sqrt(2)*Vrms', w='2*pi*fr', phi='phi_rede'), 'up')
-    m.add('Ground', 'GND_rede', x0 + 140, y0 + 600, direcao='up')
-    m.add('Switch', 'SS2', x0 + 250, y0 + 300, dict(s_init=1), 'right', 'on')
-    m.add('Ammeter', 'Am_rede', x0 + 360, y0 + 300, direcao='right', flip='on')
+    m.add('Voltmeter', 'Vm_rede', x0 + 140, y0 + 420, direcao='up')
+    m.add('Ground', 'GND_rede', x0 + 60, y0 + 600, direcao='up')
+    m.add('Switch', 'SS2', x0 + 260, y0 + 300, dict(s_init=1), 'right', 'on')
+    m.add('Ammeter', 'Am_rede', x0 + 370, y0 + 300, direcao='right', flip='on')
     m.add('Resistor', 'R_T1', x0 + 470, y0 + 300, dict(R='R_T1'), 'right', 'on')
     m.add('Transformer', 'T1', x0 + 580, y0 + 420,
           dict(Windings='[1 1]', n='[1 1]', Polarity='+', Lm='inf', im0=0), 'right', 'on')
@@ -284,7 +417,7 @@ def rede_e_ponte(m, x0=0, y0=0):
     m.no('rede_am', ('Am_rede', 2), ('R_T1', 1))
     m.no('rede_t1', ('R_T1', 2), ('T1', 1))
     # ponte: D1 e D4 conduzem no semiciclo positivo, D3 e D2 no negativo (Figura 2 da planilha)
-    m.add('Ammeter', 'Am_D1', x0 + 720, y0 + 420, direcao='down')
+    m.add('Ammeter', 'Am_D1', x0 + 720, y0 + 420, direcao='up', flip='on')
     m.add('Diode', 'D1', x0 + 720, y0 + 250, dict(Vf='Vf_ponte', Ron='Ron_ponte'), 'down')
     m.add('Diode', 'D3', x0 + 900, y0 + 250, dict(Vf='Vf_ponte', Ron='Ron_ponte'), 'down')
     m.add('Diode', 'D2', x0 + 720, y0 + 580, dict(Vf='Vf_ponte', Ron='Ron_ponte'), 'down')
@@ -298,57 +431,73 @@ def rede_e_ponte(m, x0=0, y0=0):
     m.add('Resistor', 'Rbus', x0 + 1110, y0 + 190, dict(R='Rbus'), 'right', 'on')
     m.no('ponte_r', ('Am_ponte', 2), ('Rbus', 1))
     m.no('bus_p', ('Rbus', 2))
+    m.rotulo(('Vm_rede', 3), 'v_rede')
+    m.rotulo(('Am_rede', 3), 'i_rede')
+    m.rotulo(('Am_D1', 3), 'i_D1')
+    m.rotulo(('Am_ponte', 3), 'i_ponte')
+    m.nota(x0 + 260, y0 + 200, 'Rede, SS2 e T1 (1:1)')
+    m.nota(x0 + 810, y0 + 130, 'Ponte retificadora')
     barramento(m, x0 + 1220, y0)
+    m.nota(x0 + 1270, y0 + 130, 'Barramento CC (C4)')
 
 
-def barramento(m, x, y0=0):
+def barramento(m, x, y0=0, y_am=240, y_esr=360, y_c4=480, x_vm=100, y_vm=420, y_gnd=700):
     """C4 com ESR e medidores, entre as duas linhas do barramento."""
-    m.add('Ammeter', 'Am_C4', x, y0 + 240, direcao='up')
-    m.add('Resistor', 'ESR_C4', x, y0 + 360, dict(R='ESR_C4'), 'up')
-    m.add('Capacitor', 'C4', x, y0 + 480, dict(C='C4', v_init='Vbus0'), 'up')
-    m.add('Voltmeter', 'Vm_bus', x + 100, y0 + 420, direcao='up')
-    m.add('Ground', 'GND_bus', x + 100, y0 + 800, direcao='up')
+    m.add('Ammeter', 'Am_C4', x, y0 + y_am, direcao='up')
+    m.add('Resistor', 'ESR_C4', x, y0 + y_esr, dict(R='ESR_C4'), 'up')
+    m.add('Capacitor', 'C4', x, y0 + y_c4, dict(C='C4', v_init='Vbus0'), 'up')
+    m.add('Voltmeter', 'Vm_bus', x + x_vm, y0 + y_vm, direcao='up')
+    m.add('Ground', 'GND_bus', x + x_vm, y0 + y_gnd, direcao='up')
     m.no('bus_p', ('Am_C4', 1), ('Vm_bus', 1))
     m.no('c4_a', ('Am_C4', 2), ('ESR_C4', 1))
     m.no('c4_b', ('ESR_C4', 2), ('C4', 1))
     m.no('bus_n', ('C4', 2), ('Vm_bus', 2), ('GND_bus', 1))
+    m.rotulo(('Am_C4', 3), 'i_C4')
+    m.rotulo(('Vm_bus', 3), 'v_bus')
 
 
 def conversor_cc(m, x0=0, y0=900, amortecedor=True):
     """Celula de tres estados com autotransformador, secundario 1:1 em ponte e C7 empilhado sobre C8.
 
-    Faixa propria abaixo do barramento: linha do no meio em y0+240, bateria e Lb a direita de
-    T32, colunas s1 em x0+360 e s2 em x0+1140, ponte do secundario em x0+1420 e 1540, C7 e C8
-    em x0+1660. Com amortecedor=True, ramos RC (Rsn, Csn) em paralelo com S1, S2 e com o
-    secundario de T32 representam a capacitancia de saida das chaves e evitam nos flutuantes
-    quando a corrente de um ramo se anula (hipotese H)."""
-    MEIO = y0 + 240
-    m.add('Transformer', 'T32', x0 + 760, y0 + 340,
-          dict(Windings='[2 1]', n='[1 1 1]', Polarity='+', Lm='T32_Lm', im0=0), 'left')
-    m.add('Inductor', 'Lb', x0 + 900, y0 + 340, dict(L='Lb', i_init='ILb0'), 'right')
-    m.add('Ammeter', 'Am_bat', x0 + 1000, y0 + 500, direcao='down')
-    m.add('DCVoltageSource', 'Vbat', x0 + 1000, y0 + 660, dict(V='Vbat'), 'up')
+    Tres linhas horizontais: barramento positivo em y0+60, no meio (C8+/C7-) em y0+300 e
+    barramento negativo em y0+820. T32 fica no centro com os dois primarios para baixo
+    (enrolamento 1 para a coluna de S1 a esquerda, enrolamento 2 para a de S2 a direita, derivacao
+    central para Lb e a bateria) e o secundario para cima, ligado a ponte D13-D16 logo acima,
+    entre o no meio e o barramento positivo. C7 e C8 ficam empilhados a direita. Com
+    amortecedor=True, ramos RC (Rsn, Csn) em paralelo com S1, S2 e com o secundario de T32
+    representam a capacitancia de saida das chaves e evitam nos flutuantes quando a corrente de
+    um ramo se anula (hipotese H)."""
+    X = lambda v: x0 + v
+    Y = lambda v: y0 + v
+    m.add('Transformer', 'T32', X(480), Y(420),
+          dict(Windings='[2 1]', n='[1 1 1]', Polarity='+', Lm='T32_Lm', im0=0), 'up', 'on')
+    m.add('Inductor', 'Lb', X(480), Y(560), dict(L='Lb', i_init='ILb0'), 'down')
+    m.add('Ammeter', 'Am_bat', X(480), Y(640), direcao='up', flip='on')
+    m.add('DCVoltageSource', 'Vbat', X(480), Y(720), dict(V='Vbat'), 'up')
     # correntes iniciais coerentes com o corte indutivo Lb / Llk1 / Llk2 (metade de ILb0 em cada primario)
-    for k, i0, x, y in ((1, '-ILb0/2', x0 + 600, y0 + 460), (2, 'ILb0/2', x0 + 900, y0 + 200),
-                        (3, 0, x0 + 900, y0 + 400)):
-        m.add('Inductor', f'Llk{k}', x, y, dict(L='T32_Llk', i_init=i0), 'left')
-        m.add('Resistor', f'Rw{k}', x - 120 if k == 1 else x + 120, y, dict(R='T32_R'), 'left')
-    m.add('MosfetWithDiode', 'S1', x0 + 360, y0 + 640, dict(Ron='Ron_cc', s_init=0), 'up')
-    m.add('MosfetWithDiode', 'S2', x0 + 1140, y0 + 640, dict(Ron='Ron_cc', s_init=0), 'up')
-    m.add('Ammeter', 'Am_S1', x0 + 360, y0 + 520, direcao='up')
-    m.add('Ammeter', 'Am_S2', x0 + 1140, y0 + 520, direcao='up')
-    m.add('Voltmeter', 'Vm_S1', x0 + 240, y0 + 580, direcao='up')
-    m.add('Diode', 'D17', x0 + 360, y0 + 160, dict(Vf='Vf_rapido', Ron='Ron_rapido'), 'down')
-    m.add('Diode', 'D18', x0 + 1140, y0 + 160, dict(Vf='Vf_rapido', Ron='Ron_rapido'), 'down')
-    m.add('Ammeter', 'Am_D17', x0 + 360, y0 + 300, direcao='down')
-    m.add('Capacitor', 'C8', x0 + 1660, y0 + 400, dict(C='C8', v_init='VC8_0'), 'up')
-    m.add('Capacitor', 'C7', x0 + 1660, y0 + 120, dict(C='C7', v_init='VC7_0'), 'up')
-    m.add('Voltmeter', 'Vm_C8', x0 + 1780, y0 + 400, direcao='up')
-    m.add('Voltmeter', 'Vm_C7', x0 + 1780, y0 + 120, direcao='up')
-    m.add('Ammeter', 'Am_sec', x0 + 1280, y0 + 400, direcao='left')
-    for nome, x, y, direcao in (('D13', 1420, 60, 'down'), ('D15', 1420, 180, 'down'),
-                                ('D14', 1540, 60, 'down'), ('D16', 1540, 180, 'down')):
-        m.add('Diode', nome, x0 + x, y0 + y, dict(Vf='Vf_rapido', Ron='Ron_rapido'), direcao)
+    # (a ordem de insercao segue a do layout anterior, para a ordem dos estados no PLECS nao mudar)
+    m.add('Inductor', 'Llk1', X(390), Y(480), dict(L='T32_Llk', i_init='-ILb0/2'), 'left')
+    m.add('Resistor', 'Rw1', X(310), Y(480), dict(R='T32_R'), 'left')
+    m.add('Inductor', 'Llk2', X(570), Y(480), dict(L='T32_Llk', i_init='ILb0/2'), 'left')
+    m.add('Resistor', 'Rw2', X(650), Y(480), dict(R='T32_R'), 'left')
+    m.add('Inductor', 'Llk3', X(420), Y(180), dict(L='T32_Llk', i_init=0), 'right')
+    m.add('Resistor', 'Rw3', X(350), Y(180), dict(R='T32_R'), 'right')
+    m.add('MosfetWithDiode', 'S1', X(220), Y(640), dict(Ron='Ron_cc', s_init=0), 'up')
+    m.add('MosfetWithDiode', 'S2', X(740), Y(640), dict(Ron='Ron_cc', s_init=0), 'up')
+    m.add('Ammeter', 'Am_S1', X(220), Y(540), direcao='up')
+    m.add('Ammeter', 'Am_S2', X(740), Y(540), direcao='up')
+    m.add('Voltmeter', 'Vm_S1', X(300), Y(640), direcao='up')
+    m.add('Diode', 'D17', X(220), Y(360), dict(Vf='Vf_rapido', Ron='Ron_rapido'), 'down')
+    m.add('Diode', 'D18', X(740), Y(360), dict(Vf='Vf_rapido', Ron='Ron_rapido'), 'down')
+    m.add('Ammeter', 'Am_D17', X(220), Y(420), direcao='up', flip='on')
+    m.add('Capacitor', 'C8', X(940), Y(560), dict(C='C8', v_init='VC8_0'), 'up')
+    m.add('Capacitor', 'C7', X(940), Y(180), dict(C='C7', v_init='VC7_0'), 'up')
+    m.add('Voltmeter', 'Vm_C8', X(1020), Y(560), direcao='up')
+    m.add('Voltmeter', 'Vm_C7', X(1020), Y(180), direcao='up')
+    m.add('Ammeter', 'Am_sec', X(290), Y(180), direcao='right')
+    # ponte do secundario, entre o no meio e o barramento positivo
+    for nome, x, y in (('D13', 240, 130), ('D15', 240, 230), ('D14', 560, 130), ('D16', 560, 230)):
+        m.add('Diode', nome, X(x), Y(y), dict(Vf='Vf_rapido', Ron='Ron_rapido'), 'down')
     # bateria e indutor
     m.no('bus_n', ('Vbat', 2), ('S1', 2), ('S2', 2), ('Vm_S1', 2), ('C8', 2), ('Vm_C8', 2))
     m.no('bat_p', ('Vbat', 1), ('Am_bat', 1))
@@ -373,88 +522,129 @@ def conversor_cc(m, x0=0, y0=900, amortecedor=True):
     m.no('sec_a', ('Am_sec', 2), ('D13', 1), ('D15', 2))
     m.no('sec_b', ('T32', 6), ('D14', 1), ('D16', 2))
     if amortecedor:
-        for nome, x, y, a, b in (('S1', x0 + 120, y0 + 520, 's1', 'bus_n'),
-                                 ('S2', x0 + 1020, y0 + 760, 's2', 'bus_n'),
-                                 ('sec', x0 + 1540, y0 + 400, 'sec_a', 'sec_b')):
-            m.add('Resistor', f'Rsn_{nome}', x, y, dict(R='Rsn'), 'up')
-            m.add('Capacitor', f'Csn_{nome}', x, y + 120, dict(C='Csn', v_init=0), 'up')
+        for nome, x, y, a, b, d in (('S1', 80, 580, 's1', 'bus_n', 'up'), ('S2', 860, 580, 's2', 'bus_n', 'up'),
+                                    ('sec', 330, 110, 'sec_a', 'sec_b', 'left')):
+            if d == 'up':
+                m.add('Resistor', f'Rsn_{nome}', X(x), Y(y), dict(R='Rsn'), 'up')
+                m.add('Capacitor', f'Csn_{nome}', X(x), Y(y + 120), dict(C='Csn', v_init=0), 'up')
+            else:
+                m.add('Resistor', f'Rsn_{nome}', X(x), Y(y), dict(R='Rsn'), 'left')
+                m.add('Capacitor', f'Csn_{nome}', X(x + 80), Y(y), dict(C='Csn', v_init=0), 'left')
             m.no(a, (f'Rsn_{nome}', 1))
             m.no(f'sn_{nome}', (f'Rsn_{nome}', 2), (f'Csn_{nome}', 1))
             m.no(b, (f'Csn_{nome}', 2))
+    for o, tag in ((('Am_bat', 3), 'i_bat'), (('Am_D17', 3), 'i_D17'), (('Am_S1', 3), 'i_S1'), (('Vm_S1', 3), 'v_S1'),
+                   (('Am_S2', 3), 'i_S2'), (('Vm_C7', 3), 'v_C7'), (('Vm_C8', 3), 'v_C8')):
+        m.rotulo(o, tag)
+    m.rotulo(('Am_sec', 3), 'i_sec', X(320), Y(230))
+    m.nota(X(560), Y(0), 'Conversor CC-CC elevador: c&eacute;lula de tr&ecirc;s estados com autotransformador T32')
 
 
-def pwm_cc(m, origem_dref, x0=0, y0=1900):
-    """Duas dentes de serra de fsb defasadas de 180 graus; gate ligado enquanto dref > portadora."""
-    m.add('TriangleGenerator', 'Serra_S1', x0 + 160, y0, dict(Min=0, Max=1, f='fsb', DutyCycle=1, Delay=0))
-    m.add('TriangleGenerator', 'Serra_S2', x0 + 160, y0 + 120, dict(Min=0, Max=1, f='fsb', DutyCycle=1, Delay='0.5/fsb'))
-    m.add('Comparator', 'PWM_S1', x0 + 320, y0)
-    m.add('Comparator', 'PWM_S2', x0 + 320, y0 + 120)
-    m.sinal(origem_dref, ('PWM_S1', 1), ('PWM_S2', 1))
+def pwm_cc(m, x0=0, y0=1900):
+    """Duas dentes de serra de fsb defasadas de 180 graus; gate ligado enquanto dref > portadora.
+    A razao ciclica chega pelo rotulo d_cc; os comandos saem nos rotulos g_S1 e g_S2."""
+    m.add('TriangleGenerator', 'Serra_S1', x0 + 170, y0 + 40, dict(Min=0, Max=1, f='fsb', DutyCycle=1, Delay=0))
+    m.add('TriangleGenerator', 'Serra_S2', x0 + 170, y0 + 140, dict(Min=0, Max=1, f='fsb', DutyCycle=1, Delay='0.5/fsb'))
+    m.add('Comparator', 'PWM_S1', x0 + 280, y0)
+    m.add('Comparator', 'PWM_S2', x0 + 280, y0 + 100)
+    m.sinal(m.tag_origem['d_cc'], ('PWM_S1', 1), ('PWM_S2', 1))
     m.sinal(('Serra_S1', 1), ('PWM_S1', 2))
     m.sinal(('Serra_S2', 1), ('PWM_S2', 2))
     m.sinal(('PWM_S1', 3), ('S1', 3))
     m.sinal(('PWM_S2', 3), ('S2', 3))
+    for k in (1, 2):
+        m.de('d_cc', (f'PWM_S{k}', 1), x0 + 190, y0 + 100 * (k - 1) - 20)
+        m.rotulo((f'PWM_S{k}', 3), f'g_S{k}', x0 + 330, y0 + 100 * (k - 1))
+        m.de(f'g_S{k}', (f'S{k}', 3))
+    m.nota(x0 + 220, y0 - 70, 'PWM do CC-CC (portadoras defasadas de 180&deg;)')
 
 
 def inversor(m, x0=1450, y0=0):
-    """Ponte completa, filtro LC e as tres cargas; linha de saida em y0+420 e retorno em y0+800."""
-    for nome, x, y in (('QB_sup', 10, 260), ('QB_inf', 10, 580), ('QA_sup', 130, 300), ('QA_inf', 130, 580)):
+    """Ponte completa (perna B a esquerda, perna A a direita), filtro LC e as tres cargas.
+    Linha de saida em y0+420; o retorno (perna B) passa embaixo, em y0+760."""
+    for nome, x, y in (('QB_sup', 0, 300), ('QB_inf', 0, 580), ('QA_sup', 160, 300), ('QA_inf', 160, 580)):
         m.add('MosfetWithDiode', nome, x0 + x, y0 + y, dict(Ron='Ron_inv', s_init=0), 'up')
-    m.add('Ammeter', 'Am_QA', x0 + 130, y0 + 190, direcao='up')
-    m.add('Voltmeter', 'Vm_AB', x0 + 70, y0 + 470)
-    m.add('Ammeter', 'Am_Lo', x0 + 250, y0 + 420, direcao='right', flip='on')
-    m.add('Inductor', 'Lo', x0 + 360, y0 + 420, dict(L='Lo', i_init=0), 'right', 'on')
+    m.add('Ammeter', 'Am_QA', x0 + 160, y0 + 200, direcao='up')
+    m.add('Voltmeter', 'Vm_AB', x0 + 80, y0 + 460)
+    m.add('Ammeter', 'Am_Lo', x0 + 270, y0 + 420, direcao='right', flip='on')
+    m.add('Inductor', 'Lo', x0 + 370, y0 + 420, dict(L='Lo', i_init=0), 'right', 'on')
     m.add('Resistor', 'ESR_Co', x0 + 470, y0 + 500, dict(R='ESR_Co'), 'up')
     m.add('Capacitor', 'Co', x0 + 470, y0 + 620, dict(C='Co', v_init=0), 'up')
     m.add('Voltmeter', 'Vm_o', x0 + 560, y0 + 560, direcao='up')
-    m.add('Ammeter', 'Am_o', x0 + 660, y0 + 420, direcao='right', flip='on')
+    m.add('Ammeter', 'Am_o', x0 + 680, y0 + 420, direcao='right', flip='on')
     m.no('bus_p', ('Am_QA', 1), ('QB_sup', 1))
     m.no('qa_d', ('Am_QA', 2), ('QA_sup', 1))
     m.no('bus_n', ('QA_inf', 2), ('QB_inf', 2))
     m.no('perna_A', ('QA_sup', 2), ('QA_inf', 1), ('Vm_AB', 1), ('Am_Lo', 1))
     m.no('perna_B', ('QB_sup', 2), ('QB_inf', 1), ('Vm_AB', 2), ('Co', 2), ('Vm_o', 2))
     m.no('lo_a', ('Am_Lo', 2), ('Lo', 1))
-    m.no('saida', ('Lo', 2), ('ESR_Co', 1), ('Vm_o', 1), ('Am_o', 1))
+    m.no('saida', ('Lo', 2), ('Am_o', 1), ('ESR_Co', 1), ('Vm_o', 1))
     m.no('co_a', ('ESR_Co', 2), ('Co', 1))
     m.no('carga', ('Am_o', 2), ('Sw_res', 1), ('Sw_nl', 1), ('Sw_rl', 1))
     # cargas: resistiva, nao linear (Anexo 01) e RL de 3 kVA com FP 0,7
-    m.add('Switch', 'Sw_res', x0 + 780, y0 + 500, dict(s_init=0), 'up')
-    m.add('Resistor', 'R_res', x0 + 780, y0 + 620, dict(R='Rres'), 'up')
+    m.add('Switch', 'Sw_res', x0 + 800, y0 + 500, dict(s_init=0), 'down', 'on')
+    m.add('Resistor', 'R_res', x0 + 800, y0 + 620, dict(R='Rres'), 'up')
     m.no('res_a', ('Sw_res', 2), ('R_res', 1))
-    m.add('Switch', 'Sw_rl', x0 + 900, y0 + 460, dict(s_init=0), 'up')
-    m.add('Resistor', 'R_rl', x0 + 900, y0 + 560, dict(R='R3k'), 'up')
-    m.add('Inductor', 'L_rl', x0 + 900, y0 + 660, dict(L='L3k', i_init=0), 'up')
+    m.add('Switch', 'Sw_rl', x0 + 920, y0 + 500, dict(s_init=0), 'down', 'on')
+    m.add('Resistor', 'R_rl', x0 + 920, y0 + 600, dict(R='R3k'), 'up')
+    m.add('Inductor', 'L_rl', x0 + 920, y0 + 690, dict(L='L3k', i_init=0), 'up')
     m.no('rl_a', ('Sw_rl', 2), ('R_rl', 1))
     m.no('rl_b', ('R_rl', 2), ('L_rl', 1))
-    m.add('Switch', 'Sw_nl', x0 + 1020, y0 + 420, direcao='right', flip='on')
-    m.add('Resistor', 'Rs_nl', x0 + 1130, y0 + 420, dict(R='nl_Rs'), 'right', 'on')
+    m.add('Switch', 'Sw_nl', x0 + 1040, y0 + 420, direcao='right', flip='on')
+    m.add('Resistor', 'Rs_nl', x0 + 1140, y0 + 420, dict(R='nl_Rs'), 'right', 'on')
     for nome, x, y in (('Dn1', 1240, 330), ('Dn3', 1360, 330), ('Dn2', 1240, 510), ('Dn4', 1360, 510)):
         m.add('Diode', nome, x0 + x, y0 + y, dict(Vf='Vf_rapido', Ron='Ron_rapido'), 'down')
-    m.add('Resistor', 'ESR_nl', x0 + 1480, y0 + 310, dict(R='nl_ESR'), 'up')
-    m.add('Capacitor', 'C_nl', x0 + 1480, y0 + 430, dict(C='nl_C', v_init='VC3_0'), 'up')
-    m.add('Resistor', 'R_nl', x0 + 1580, y0 + 420, dict(R='nl_R'), 'up')
-    m.add('Voltmeter', 'Vm_nl', x0 + 1680, y0 + 420, direcao='up')
+    m.add('Resistor', 'ESR_nl', x0 + 1470, y0 + 360, dict(R='nl_ESR'), 'up')
+    m.add('Capacitor', 'C_nl', x0 + 1470, y0 + 480, dict(C='nl_C', v_init='VC3_0'), 'up')
+    m.add('Resistor', 'R_nl', x0 + 1560, y0 + 420, dict(R='nl_R'), 'up')
+    m.add('Voltmeter', 'Vm_nl', x0 + 1650, y0 + 420, direcao='up')
     m.no('nl_a', ('Sw_nl', 2), ('Rs_nl', 1))
     m.no('nl_ca', ('Rs_nl', 2), ('Dn1', 1), ('Dn2', 2))
     m.no('perna_B', ('R_res', 2), ('L_rl', 2), ('Dn3', 1), ('Dn4', 2))
     m.no('nl_p', ('Dn1', 2), ('Dn3', 2), ('ESR_nl', 1), ('R_nl', 1), ('Vm_nl', 1))
     m.no('nl_esr', ('ESR_nl', 2), ('C_nl', 1))
     m.no('nl_n', ('Dn2', 1), ('Dn4', 1), ('C_nl', 2), ('R_nl', 2), ('Vm_nl', 2))
+    m.rotulo(('Am_QA', 3), 'i_QA')
+    m.rotulo(('Vm_AB', 3), 'v_AB', x0 + 120, y0 + 500)
+    m.rotulo(('Am_Lo', 3), 'i_Lo')
+    m.rotulo(('Vm_o', 3), 'v_o')
+    m.rotulo(('Am_o', 3), 'i_o')
+    m.rotulo(('Vm_nl', 3), 'v_nl')
+    m.nota(x0 + 80, y0 + 110, 'Inversor em ponte completa')
+    m.nota(x0 + 420, y0 + 330, 'Filtro LC')
+    m.nota(x0 + 1240, y0 + 210, 'Cargas: resistiva, RL de 3 kVA e n&atilde;o linear (Anexo 01)')
 
 
-def modulador(m, origem_vc, x0=900, y0=1900):
-    """Unipolar: portadoras triangulares +-Vd em fs, a segunda atrasada de meio periodo (180 graus)."""
-    m.add('TriangleGenerator', 'Portadora_A', x0, y0, dict(Min='-Vd', Max='Vd', f='fs', DutyCycle=0.5, Delay=0))
-    m.add('TriangleGenerator', 'Portadora_B', x0, y0 + 240, dict(Min='-Vd', Max='Vd', f='fs', DutyCycle=0.5, Delay='0.5/fs'))
-    for nome, y in (('CMP_A_sup', -60), ('CMP_A_inf', 60), ('CMP_B_inf', 180), ('CMP_B_sup', 300)):
-        m.add('Comparator', nome, x0 + 160, y0 + y)
-    m.sinal(origem_vc, ('CMP_A_sup', 1), ('CMP_A_inf', 2), ('CMP_B_inf', 1), ('CMP_B_sup', 2))
+def portas_inversor(m):
+    """Comandos das quatro chaves do inversor e das chaves de carga, por From ao lado da porta."""
+    for chave, tag in (('QB_sup', 'gB_sup'), ('QB_inf', 'gB_inf'), ('QA_sup', 'gA_sup'), ('QA_inf', 'gA_inf')):
+        m.de(tag, (chave, 3))
+    for chave, tag in (('Sw_res', 'g_res'), ('Sw_rl', 'g_rl'), ('Sw_nl', 'g_nl')):
+        m.de(tag, (chave, 3))
+
+
+def modulador(m, x0=900, y0=1900):
+    """Unipolar: portadoras triangulares +-Vd em fs, a segunda atrasada de meio periodo (180 graus).
+    vc chega pelo rotulo v_c; as portadoras viram os rotulos tri_A e tri_B."""
+    m.add('TriangleGenerator', 'Portadora_A', x0, y0 + 40, dict(Min='-Vd', Max='Vd', f='fs', DutyCycle=0.5, Delay=0))
+    m.add('TriangleGenerator', 'Portadora_B', x0, y0 + 200, dict(Min='-Vd', Max='Vd', f='fs', DutyCycle=0.5, Delay='0.5/fs'))
+    m.rotulo(('Portadora_A', 1), 'tri_A', x0 + 50, y0 + 40)
+    m.rotulo(('Portadora_B', 1), 'tri_B', x0 + 50, y0 + 200)
+    comps = (('CMP_A_sup', 'v_c', 'tri_A', 'gA_sup'), ('CMP_A_inf', 'tri_A', 'v_c', 'gA_inf'),
+             ('CMP_B_inf', 'v_c', 'tri_B', 'gB_inf'), ('CMP_B_sup', 'tri_B', 'v_c', 'gB_sup'))
+    for k, (nome, e1, e2, g) in enumerate(comps):
+        m.add('Comparator', nome, x0 + 280, y0 + 80 * k)
+    vc = m.tag_origem['v_c']
+    m.sinal(vc, ('CMP_A_sup', 1), ('CMP_A_inf', 2), ('CMP_B_inf', 1), ('CMP_B_sup', 2))
     m.sinal(('Portadora_A', 1), ('CMP_A_sup', 2), ('CMP_A_inf', 1))
     m.sinal(('Portadora_B', 1), ('CMP_B_inf', 2), ('CMP_B_sup', 1))
-    m.sinal(('CMP_A_sup', 3), ('QA_sup', 3))
-    m.sinal(('CMP_A_inf', 3), ('QA_inf', 3))
-    m.sinal(('CMP_B_inf', 3), ('QB_inf', 3))
-    m.sinal(('CMP_B_sup', 3), ('QB_sup', 3))
+    for k, (nome, e1, e2, g) in enumerate(comps):
+        y = y0 + 80 * k
+        m.de(e1, (nome, 1), x0 + 210, y - 20)
+        m.de(e2, (nome, 2), x0 + 210, y + 20)
+        m.sinal((nome, 3), (g.replace('g', 'Q', 1), 3))
+        m.rotulo((nome, 3), g, x0 + 330, y)
+    m.nota(x0 + 170, y0 - 60, 'Modulador PWM unipolar (portadoras defasadas de 180&deg;)')
 
 
 DECL = r'''#include <math.h>
@@ -512,15 +702,22 @@ CS_PARAMS = 'Hv,Kc,wz1,wz2,wp1,wp2,Vref_pk,2*pi*fo,Vsat,tfalta,tretorno,modo_cc,
 
 
 def controle(m, x0=1700, y0=2100):
+    """C-Script com a malha de tensao, a logica de transferencia e o comando das cargas.
+    Entrada: rotulo v_o. Saidas (terminais 2 a 9): v_c, v_ref, rede, d_cc, g_res, g_nl, g_rl, v_c_livre."""
     m.add('CScript', 'Controle', x0, y0, dict(
         NumInputs=1, NumOutputs='[1 1 1 1 1 1 1 1]', NumContStates=3, NumDiscStates=0, NumZCSignals=6,
         DirectFeedthrough=0, Ts=0, Parameters=CS_PARAMS, LangStandard=2, GnuExtensions=2, RuntimeCheck=2,
         Declarations=DECL, StartFcn=START, OutputFcn=OUTPUT, DerivativeFcn=DERIV, UpdateFcn='', TerminateFcn=''))
     m.sinal(('Vm_o', 3), ('Controle', 1))
+    m.de('v_o', ('Controle', 1), x0 - 90, y0)
     # terminais de saida do C-Script: 2 vc, 3 vref, 4 rede, 5 dref_cc, 6 g_res, 7 g_nl, 8 g_rl, 9 vc sem limite
     m.sinal(('Controle', 6), ('Sw_res', 3))
     m.sinal(('Controle', 7), ('Sw_nl', 3))
     m.sinal(('Controle', 8), ('Sw_rl', 3))
+    for k, tag in enumerate(('v_c', 'v_ref', 'rede', 'd_cc', 'g_res', 'g_nl', 'g_rl', 'v_c_livre')):
+        m.rotulo(('Controle', k + 2), tag, x0 + 110, y0 - 100 + 30 * k)
+    m.nota(x0 + 20, y0 - 160, 'Controle (C-Script): malha de tens&atilde;o do inversor,',
+           'transfer&ecirc;ncia rede/bateria e comando das cargas')
 
 
 # ---------------------------------------------------------------------------
@@ -555,63 +752,75 @@ OPC = dict(Solver=S['solver']['Solver'], MaxStep=f"{S['solver']['MaxStep']:g}", 
 
 
 def modelo_retificador():
-    m = Modelo('retificador_barramento', CAB + comum() + CENARIO, x_saida=1700, y_saida=820)
+    m = Modelo('retificador_barramento', CAB + comum() + CENARIO, x_saida=1680, y_saida=130)
     rede_e_ponte(m)
-    m.add('Resistor', 'R_eq', 1420, 420, dict(R='Rcarga'), 'up')
+    m.add('Resistor', 'R_eq', 1460, 420, dict(R='Rcarga'), 'up')
     m.no('bus_p', ('R_eq', 1))
     m.no('bus_n', ('R_eq', 2))
-    m.add('Constant', 'SS2_fechada', 250, 140, dict(Value=1, DataType=10))
+    m.add('Constant', 'SS2_fechada', 200, 370, dict(Value=1, DataType=10))
     m.sinal(('SS2_fechada', 1), ('SS2', 3))
     for nome, o in (('v_rede_V', ('Vm_rede', 3)), ('i_rede_A', ('Am_rede', 3)), ('i_D1_A', ('Am_D1', 3)),
                     ('i_ponte_A', ('Am_ponte', 3)), ('i_C4_A', ('Am_C4', 3)), ('v_bus_V', ('Vm_bus', 3))):
         m.saida(nome, o)
+    m.nota(1640, 130, 'Sa&iacute;das (RPC)')
     return m
 
 
 def modelo_elevador(nome='elevador_bateria', amortecedor=True):
-    m = Modelo(nome, CAB + comum() + cc_extra() + CENARIO, x_saida=2500, y_saida=1500)
-    barramento(m, 1980)
-    conversor_cc(m, 0, 300, amortecedor=amortecedor)
-    m.add('Resistor', 'R_eq', 2200, 420, dict(R='Rcarga'), 'up')
+    m = Modelo(nome, CAB + comum() + cc_extra() + CENARIO, x_saida=1620, y_saida=40)
+    barramento(m, 1180, 0, y_am=170, y_esr=360, y_c4=560, x_vm=180, y_vm=440, y_gnd=740)
+    conversor_cc(m, 0, 0, amortecedor=amortecedor)
+    m.add('Resistor', 'R_eq', 1280, 440, dict(R='Rcarga'), 'up')
     m.no('bus_p', ('R_eq', 1))
     m.no('bus_n', ('R_eq', 2))
-    m.add('Constant', 'Dref', 20, 1500, dict(Value='Db', DataType=10))
-    pwm_cc(m, ('Dref', 1), 0, 1500)
+    m.nota(1260, 0, 'Barramento CC e carga')
+    m.add('Constant', 'Dref', 60, 950, dict(Value='Db', DataType=10))
+    m.rotulo(('Dref', 1), 'd_cc', 100, 950)
+    pwm_cc(m, 100, 900)
     for nome, o in (('v_bus_V', ('Vm_bus', 3)), ('i_bat_A', ('Am_bat', 3)), ('v_C8_V', ('Vm_C8', 3)),
                     ('v_C7_V', ('Vm_C7', 3)), ('v_S1_V', ('Vm_S1', 3)), ('i_S1_A', ('Am_S1', 3)),
                     ('i_S2_A', ('Am_S2', 3)), ('i_D17_A', ('Am_D17', 3)), ('i_sec_A', ('Am_sec', 3)),
                     ('i_C4_A', ('Am_C4', 3)), ('gate_S1', ('PWM_S1', 3))):
         m.saida(nome, o)
+    m.nota(1590, 40, 'Sa&iacute;das (RPC)')
     return m
 
 
 def modelo_inversor():
-    m = Modelo('inversor_malha_fechada', CAB + comum() + CENARIO, x_saida=3400, y_saida=950, passo_saida=30)
-    m.add('DCVoltageSource', 'Vcc', 1240, 420, dict(V='Vcc'), 'up')
-    m.add('Voltmeter', 'Vm_bus', 1340, 420, direcao='up')
-    m.add('Ground', 'GND_bus', 1340, 800, direcao='up')
+    m = Modelo('inversor_malha_fechada', CAB + comum() + CENARIO, x_saida=1600, y_saida=900)
+    m.add('DCVoltageSource', 'Vcc', 40, 420, dict(V='Vcc'), 'up')
+    m.add('Voltmeter', 'Vm_bus', 120, 420, direcao='up')
+    m.add('Ground', 'GND_bus', 120, 700, direcao='up')
     m.no('bus_p', ('Vcc', 1), ('Vm_bus', 1))
     m.no('bus_n', ('Vcc', 2), ('Vm_bus', 2), ('GND_bus', 1))
-    inversor(m, 1450, 0)
-    controle(m, 1800, 1700)
-    modulador(m, ('Controle', 2), 2400, 1600)
+    m.rotulo(('Vm_bus', 3), 'v_bus')
+    m.nota(80, 110, 'Barramento ideal')
+    inversor(m, 300, 0)
+    controle(m, 400, 1080)
+    modulador(m, 800, 960)
+    portas_inversor(m)
     for nome, o in (('v_o_V', ('Vm_o', 3)), ('i_o_A', ('Am_o', 3)), ('i_Lo_A', ('Am_Lo', 3)),
                     ('v_c_V', ('Controle', 2)), ('v_ref_V', ('Controle', 3)), ('v_c_livre_V', ('Controle', 9)),
                     ('v_AB_V', ('Vm_AB', 3)), ('i_QA_A', ('Am_QA', 3)), ('v_nl_V', ('Vm_nl', 3)), ('v_bus_V', ('Vm_bus', 3)),
                     ('rede_on', ('Controle', 4)), ('dref_cc', ('Controle', 5))):
         m.saida(nome, o)
+    m.nota(1570, 900, 'Sa&iacute;das (RPC)')
     return m
 
 
 def modelo_completo():
-    m = Modelo('nobreak_completo', CAB + comum() + cc_extra() + CENARIO, x_saida=3800, y_saida=950, passo_saida=30)
+    m = Modelo('nobreak_completo', CAB + comum() + cc_extra() + CENARIO, x_saida=2900, y_saida=900)
     rede_e_ponte(m)
-    conversor_cc(m, 0, 1800)
-    inversor(m, 1450, 0)
-    controle(m, 2400, 2900)
-    modulador(m, ('Controle', 2), 2900, 2800)
-    pwm_cc(m, ('Controle', 5), 2400, 3350)
+    conversor_cc(m, 0, 840)
+    # o barramento negativo desce por fora da celula do CC-CC, e nao pelo meio dela
+    m.evitar('bus_n', (0, 840, 1110, 840 + 460))
+    inversor(m, 1560, 0)
+    controle(m, 1500, 1180)
+    modulador(m, 1900, 1060)
+    pwm_cc(m, 2300, 1060)
+    portas_inversor(m)
     m.sinal(('Controle', 4), ('SS2', 3))
+    m.de('rede', ('SS2', 3))
     for nome, o in (('v_rede_V', ('Vm_rede', 3)), ('i_rede_A', ('Am_rede', 3)), ('i_D1_A', ('Am_D1', 3)),
                     ('i_ponte_A', ('Am_ponte', 3)), ('i_C4_A', ('Am_C4', 3)), ('v_bus_V', ('Vm_bus', 3)),
                     ('i_bat_A', ('Am_bat', 3)), ('v_C8_V', ('Vm_C8', 3)), ('v_C7_V', ('Vm_C7', 3)),
@@ -622,6 +831,7 @@ def modelo_completo():
                     ('i_QA_A', ('Am_QA', 3)), ('i_S2_A', ('Am_S2', 3)), ('i_D17_A', ('Am_D17', 3)),
                     ('i_sec_A', ('Am_sec', 3)), ('v_AB_V', ('Vm_AB', 3))):
         m.saida(nome, o)
+    m.nota(2870, 900, 'Sa&iacute;das (RPC)')
     return m
 
 
