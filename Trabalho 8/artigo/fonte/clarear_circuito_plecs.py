@@ -12,7 +12,9 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-ORIGEM = ROOT / 'simulação PLECS' / 'circuito.png'
+# a captura de maior resolucao feita pelos autores tem preferencia, quando existe
+ORIGEM = next(c for c in (ROOT / 'simulação PLECS' / 'circuito_melhor_visualizacao.png',
+                          ROOT / 'simulação PLECS' / 'circuito.png') if c.exists())
 DESTINO = ROOT / 'artigo' / 'figuras' / 'circuito_plecs.png'
 
 img = np.asarray(Image.open(ORIGEM).convert('RGB')).astype(float)
