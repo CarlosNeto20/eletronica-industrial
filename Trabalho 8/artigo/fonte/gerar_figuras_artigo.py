@@ -375,7 +375,7 @@ def dados():
         dp = ler('degrau_220_projeto')
         fig, ax = plt.subplots(figsize=(3.45, 1.7))
         n = int(round(1 / 120 / 5e-5))
-        for rot, dd, cor in (('PSIM (Fig. 14)', D['degrau_220'], COR['v220']), ('calculados', dp, COR['il'])):
+        for rot, dd, cor in (('componentes de [8]', D['degrau_220'], COR['v220']), ('calculados', dp, COR['il'])):
             w = uniforme(dd, 0.2, 1.0, 5e-5)
             vm = np.convolve(w['v_o_V'], np.ones(n) / n, mode='valid')
             ax.plot(w['tempo_s'][n - 1:], vm, color=cor, label=rot)

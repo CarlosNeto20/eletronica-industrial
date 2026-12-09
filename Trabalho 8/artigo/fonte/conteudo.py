@@ -272,8 +272,6 @@ def blocos():
       f'(0 a 0,25 s e 0,5 a 0,75 s) e 50 % (0,25 a 0,5 s e 0,75 a 1 s). A Fig. {nf["degraus"]} mostra a tensão e a corrente da rede, '
       f'a tensão e a corrente de saída nas três tensões de rede, com os componentes de [8]. A Tabela III resume os degraus. O tempo '
       f'de acomodação foi medido na média móvel de 1/120 s da tensão de saída, até ela voltar à faixa de ±2 % de 400 V.')
-    figlarga(FIG / 'degraus_tres_tensoes.png', 'Degraus de carga entre 100 % e 50 % (PLECS, componentes de [8]) em 176, 220 e 264 V. '
-             'De cima para baixo, tensão da rede e corrente de entrada multiplicada por 3, tensão de saída e corrente de saída.')
     tab('Degraus de carga e comparação com as Figs. 15 a 17 de [8]', [
         ['Rede', 'vo máx. (V)', 'vo mín. (V)', 'Acomod. ±2 %', '[8], leitura aprox.'],
     ] + [[f'{v} V', f(D[v]['degrau_desce']['Vo_extremo_V'], 1), f(D[v]['degrau_sobe']['Vo_extremo_V'], 1),
@@ -287,6 +285,9 @@ def blocos():
       f'de 7 kW dá {f(R[176]["Io_medio_A"], 1)} A e {f(R50[176]["Io_medio_A"], 2)} A; as figuras parecem vir de uma versão anterior '
       f'do projeto. Além disso, [8] cita acomodação de cerca de 150 ms, e a simulação volta à faixa de ±2 % em '
       f'{faixa(min(ts_todos), max(ts_todos), 0, " ms")}, sem sobressinal relevante no retorno.')
+    # figura larga depois da discussao, para o trecho em duas colunas preencher a pagina da captura do PLECS
+    figlarga(FIG / 'degraus_tres_tensoes.png', 'Degraus de carga entre 100 % e 50 % (PLECS, componentes de [8]) em 176, 220 e 264 V. '
+             'De cima para baixo, tensão da rede e corrente de entrada multiplicada por 3, tensão de saída e corrente de saída.')
     sub('B. Regime permanente e qualidade da corrente')
     p(f'As grandezas de regime foram medidas em janelas de três ciclos da rede, com integração trapezoidal: a distorção '
       f'harmônica total (DHT) pela DFT até a 40ª harmônica, o fator de potência (FP) como a potência ativa dividida pelo produto '
