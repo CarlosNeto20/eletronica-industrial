@@ -285,16 +285,11 @@ def blocos():
       f'de 7 kW dá {f(R[176]["Io_medio_A"], 1)} A e {f(R50[176]["Io_medio_A"], 2)} A; as figuras parecem vir de uma versão anterior '
       f'do projeto. Além disso, [8] cita acomodação de cerca de 150 ms, e a simulação volta à faixa de ±2 % em '
       f'{faixa(min(ts_todos), max(ts_todos), 0, " ms")}, sem sobressinal relevante no retorno.')
-    # figura larga depois da discussao, para o trecho em duas colunas preencher a pagina da captura do PLECS
-    figlarga(FIG / 'degraus_tres_tensoes.png', 'Degraus de carga entre 100 % e 50 % (PLECS, componentes de [8]) em 176, 220 e 264 V. '
-             'De cima para baixo, tensão da rede e corrente de entrada multiplicada por 3, tensão de saída e corrente de saída.')
     sub('B. Regime permanente e qualidade da corrente')
     p(f'As grandezas de regime foram medidas em janelas de três ciclos da rede, com integração trapezoidal: a distorção '
       f'harmônica total (DHT) pela DFT até a 40ª harmônica, o fator de potência (FP) como a potência ativa dividida pelo produto '
       f'dos valores eficazes de tensão e corrente da rede e o deslocamento como a diferença de fase entre as fundamentais. As '
       f'Figs. {nf["regime_176"]} e {nf["regime_264"]} mostram as tensões extremas e a Tabela IV reúne os resultados.')
-    fig(FIG / 'regime_176.png', 'Tensão (verde) e corrente da rede (laranja; em traço escuro, a média em um período de comutação) em 176 V, com 100 % e 50 % da carga.')
-    fig(FIG / 'regime_264.png', 'Tensão e corrente da rede em 264 V, com 100 % e 50 % da carga.')
     lin = lambda rot, chave, n, k=1.0: [rot] + [f(R[v][chave] * k, n) for v in TENSOES] + [f(R50[220][chave] * k, n)]
     tab('Resultados em regime (PLECS, componentes de [8])', [
         ['Grandeza', '176 V', '220 V', '264 V', '220 V, 50 %'],
@@ -308,6 +303,11 @@ def blocos():
         lin('IC eficaz (A)', 'IC_eficaz_A', 1),
         lin('P entrada (W)', 'P_entrada_W', 0),
     ], [0.34, 0.15, 0.15, 0.15, 0.21])
+    # figura larga depois da Tabela IV, para o trecho em duas colunas (discussao dos degraus, inicio da secao B e tabela) preencher a pagina da captura do PLECS
+    figlarga(FIG / 'degraus_tres_tensoes.png', 'Degraus de carga entre 100 % e 50 % (PLECS, componentes de [8]) em 176, 220 e 264 V. '
+             'De cima para baixo, tensão da rede e corrente de entrada multiplicada por 3, tensão de saída e corrente de saída.')
+    fig(FIG / 'regime_176.png', 'Tensão (verde) e corrente da rede (laranja; em traço escuro, a média em um período de comutação) em 176 V, com 100 % e 50 % da carga.')
+    fig(FIG / 'regime_264.png', 'Tensão e corrente da rede em 264 V, com 100 % e 50 % da carga.')
     p(f'A tensão de saída fica em {f(R[220]["Vo_medio_V"], 1)} V com ondulação de {f(min(R[v]["Vo_ondulacao_120Hz_pp_V"] for v in TENSOES), 1)} '
       f'a {f(max(R[v]["Vo_ondulacao_120Hz_pp_V"] for v in TENSOES), 1)} V pico a pico, próxima dos {f(PO["dVo120_pp"], 1)} V '
       f'previstos. A corrente eficaz da rede, {lista([R[v]["Iin_eficaz_A"] for v in TENSOES], 2)} A, é próxima da de um '
