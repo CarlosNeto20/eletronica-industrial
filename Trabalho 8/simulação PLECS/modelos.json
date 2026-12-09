@@ -1,0 +1,33 @@
+{
+ "solver": {
+  "Solver": "radau",
+  "MaxStep": "2.5e-06",
+  "RelTol": "1e-06",
+  "AbsTol": "-1"
+ },
+ "modelos": {
+  "boost_pfc_completo": {
+   "arquivo": "boost_pfc_completo.plecs",
+   "colunas": [
+    "tempo_s",
+    "v_rede_V",
+    "i_rede_A",
+    "v_ret_V",
+    "i_L_A",
+    "v_o_V",
+    "i_o_A",
+    "i_D_A",
+    "i_C_A",
+    "vcv_V",
+    "vref_i_V",
+    "vci_V",
+    "portadora_V",
+    "pwm",
+    "carga"
+   ],
+   "componentes": 82,
+   "nos": 13,
+   "sinais": 19
+  }
+ }
+}

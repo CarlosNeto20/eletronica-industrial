@@ -1,0 +1,140 @@
+{
+ "ensaio": "degrau_176",
+ "descricao": "Secao 7.2: rede de 176 V, carga 100/50 % por VSQ3 (2 Hz) por 1 s, componentes e ganhos do PSIM (Fig. 14)",
+ "grupo": "degraus",
+ "modelo": "boost_pfc_completo",
+ "sha256_modelo": "a07d7553d9715d037acb22fdc7cec28d7664ebf72468fdd076b2949435018929",
+ "inicio": "2026-12-09T14:19:25-03:00",
+ "PLECS": "PLECS Standalone 5.0 (64 bit), formato de arquivo 5.0",
+ "opcoes": {
+  "ModelVars": {
+   "Hi": 0.039,
+   "Hv": 0.00625,
+   "Vtri": 5.0,
+   "R1i": 10000.0,
+   "R2i": 33000.0,
+   "C1i": 5.6e-09,
+   "C2i": 3.9e-10,
+   "R1v": 10000.0,
+   "R2v": 56000.0,
+   "C1v": 3.9e-07,
+   "C2v": 4.7e-08,
+   "Vrms": 176.0,
+   "vcv0": 2.1936,
+   "vci0": 5.0,
+   "Vbus0": 400.0,
+   "Tstop": 1.0
+  },
+  "SolverOpts": {
+   "TimeSpan": 1.0,
+   "Solver": "radau",
+   "MaxStep": 2.5e-06,
+   "RelTol": 1e-06,
+   "AbsTol": -1.0,
+   "OutputTimesOption": "specified",
+   "Timeout": 3600.0,
+   "OutputTimes_n": 75345
+  }
+ },
+ "assinatura_opcoes": "924bea54aae725b07d343d571072b12ada6d36ae5979661458dc0c642aafe0cd",
+ "grade_saida": [
+  [
+   0.0,
+   1.0,
+   5e-05
+  ],
+  [
+   0.2,
+   0.25,
+   2.5e-06
+  ],
+  [
+   0.45,
+   0.5,
+   2.5e-06
+  ],
+  [
+   0.2,
+   0.20834,
+   5e-07
+  ],
+  [
+   0.204042,
+   0.204292,
+   1e-07
+  ],
+  [
+   0.20235,
+   0.2026,
+   1e-07
+  ]
+ ],
+ "janelas": {
+  "regime_100": [
+   0.2,
+   0.25
+  ],
+  "regime_50": [
+   0.45,
+   0.5
+  ],
+  "meio_ciclo_100": [
+   0.2,
+   0.20834
+  ],
+  "degrau_desce": [
+   0.25,
+   0.5
+  ],
+  "degrau_sobe": [
+   0.5,
+   0.75
+  ],
+  "degrau_desce_2": [
+   0.75,
+   1.0
+  ],
+  "visao_professor": [
+   0.1,
+   0.7
+  ],
+  "hf_pico": [
+   0.204042,
+   0.204292
+  ],
+  "hf_200V": [
+   0.20235,
+   0.2026
+  ]
+ },
+ "status": "executado",
+ "duracao_real_s": 72.094,
+ "lote_paralelo": [
+  "degrau_176",
+  "degrau_220",
+  "degrau_264",
+  "degrau_220_projeto"
+ ],
+ "amostras": 75345,
+ "colunas": [
+  "tempo_s",
+  "v_rede_V",
+  "i_rede_A",
+  "v_ret_V",
+  "i_L_A",
+  "v_o_V",
+  "i_o_A",
+  "i_D_A",
+  "i_C_A",
+  "vcv_V",
+  "vref_i_V",
+  "vci_V",
+  "portadora_V",
+  "pwm",
+  "carga"
+ ],
+ "sha256_csv": "e80097c978927ff4366f2303b6dcdf41a7dad4f761910ba1e5ec7b0a3fe3f3d5",
+ "tempo_inicial_s": 0.0,
+ "tempo_final_s": 1.0,
+ "fim": "2026-12-09T14:20:40-03:00"
+}

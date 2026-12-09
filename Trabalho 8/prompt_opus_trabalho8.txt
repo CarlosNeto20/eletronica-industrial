@@ -1,0 +1,117 @@
+Você vai conduzir o Trabalho 8 de Eletrônica Industrial (UFC): projeto de um retificador monofásico com correção de fator de potência, formado por ponte de diodos e conversor Boost de 7 kW, que entrega 400 V em um barramento CC a partir da rede de 220 V e 60 Hz (176 a 264 V), com controle por modo corrente média (malha de corrente interna rápida, malha de tensão externa lenta e referência de corrente formada pela multiplicação da saída do compensador de tensão por uma amostra retificada da rede). O prazo é muito curto (entrega em 10/12/2026), por isso o foco é ir direto à simulação no PLECS e recolher os resultados. Trabalhe de forma autônoma e só interrompa para perguntar quando algo realmente impedir o avanço.
+
+## Prioridades por causa do prazo
+
+- NÃO escreva o memorial de desenvolvimento em arquivos .md (nada de índice, inventário, auditoria, capítulos de cálculo, guia do PLECS, resultados ou melhorias em .md na pasta `desenvolvimento`). Esses arquivos, que nos trabalhos anteriores eram parte da entrega, ficam de fora agora.
+- Os cálculos entram apenas no que os modelos precisam: um `desenvolvimento/calculos.py` curto que gera `desenvolvimento/calculos/parametros.json` (fonte numérica única dos modelos e do artigo) e, se for barato, os Bodes analíticos em PNG. Nada de texto explicativo além de comentários no código.
+- A sequência é: parâmetros, modelo PLECS, execução, CSVs, métricas e gráficos. O artigo só começa depois que houver resultados reais do PLECS (seção 6 deste prompt).
+
+## Importante: você NÃO precisa do mouse nem da interface gráfica do PLECS
+
+Você não precisa controlar o computador, o mouse, o teclado nem a tela do usuário para montar ou editar os circuitos. Um arquivo `.plecs` é texto puro, com uma estrutura de chaves `Plecs { ... Schematic { Component {...} Connection {...} } }`. Você monta e edita os modelos escrevendo esse texto diretamente, a partir do arquivo exemplo fornecido, exatamente como foi feito nos Trabalhos 4, 6 e 7. Para simular, o PLECS já está aberto no Windows do usuário, com a interface XML-RPC habilitada na porta 1080; ele recebe os comandos de carregar e simular e devolve os sinais, que você grava em CSV. Nenhuma etapa exige clicar em nada. Não use ferramentas de controle de tela (computer use) para este trabalho.
+
+## 0. Leitura obrigatória e ambiente
+
+A pasta do trabalho é `Trabalho 8`, dentro da pasta "Eletrônica Industrial" conectada nesta sessão (`C:\Users\Carlos Neto\Documents\Eletrônica de Potência\Eletrônica Industrial`). Leia, nesta ordem:
+
+1. `Trabalho 8/readme.txt`. É a especificação do projeto (escopo, pontos de atenção, ensaios, métricas e entregáveis) e prevalece sobre qualquer suposição sua.
+2. `Trabalho 8/documento explicativo/Boost_PFC_7kW_2026.pdf`. Planilha Mathcad impressa (22 páginas). A extração de texto perde raízes, π, expoentes e módulos e troca ohm por "W", então rasterize as páginas que for usar e confira na imagem. O essencial para a simulação está nas seções 5 e 6 (valores e compensadores), na Fig. 14 da seção 7.1 (circuito PSIM completo, com todos os valores) e nas Figs. 15 a 17 da seção 7.2 (formas de onda de referência). Leia a Fig. 14 com zoom alto: os valores dos componentes, a escala da corrente de entrada no gráfico (legenda "IV1*3"), o que é medido como Io e como o multiplicador e o modulador estão ligados (R13, R17, R19, R21, ABS1, VDC2, VTRI3, COMP3) precisam ser confirmados na imagem.
+3. O arquivo exemplo `Trabalho 8/simulação PLECS/exemplo.plecs` (Version "5.0").
+4. Como fonte de infraestrutura pronta, e não de valores: o Trabalho 7, que foi feito com o mesmo prazo curto e já tem controle por corrente média com dois compensadores Tipo 2 em C-Script, multiplicador pela amostra da rede, modulador, grade de saída por janela e modelo desenhado para leitura. Use `Trabalho 7/simulação PLECS/gerar_modelos.py`, `conferir_modelos.py`, `modelos.json`, `ensaios.json` e `inversor_grid_completo.plecs`, `Trabalho 7/resultados PLECS/executar_ensaios.py` e `analisar_resultados.py`, `Trabalho 7/artigo/fonte/*` e `Trabalho 7/desenvolvimento/blocos_biblioteca.json` (nomes de parâmetros por tipo de bloco). Para a ponte de diodos com barramento capacitivo, veja `Trabalho 6/simulação PLECS/retificador_barramento.plecs` e o gerador do Trabalho 6. O Trabalho 4 mostra a origem do método (`LEIA-ME-ENTREGA.md` e `README.txt`). Copie e adapte o código; nunca importe valores, ensaios, figuras ou conclusões desses trabalhos.
+
+Crie uma lista de tarefas e mantenha-a atualizada. Antes de cada ferramenta, diga em uma frase o que vai fazer.
+
+Faça uma checagem rápida de ambiente: tipo de shell (Windows ou Linux em VM), Python e bibliotecas disponíveis (numpy, scipy, matplotlib, lxml), campo `Version` e hash SHA-256 do exemplo e se o PLECS responde por RPC (veja a seção 4 sobre a armadilha da porta 1080 na VM). Se precisar de sintaxe de algum bloco que não está nos Trabalhos 4, 6 e 7, peça acesso de leitura à pasta de instalação do PLECS (`C:\Users\Carlos Neto\Documents\Plexim\PLECS 5.0 (64 bit)`), onde `components.plecs` e as demos mostram cada bloco serializado.
+
+## 1. Regras que valem em todas as fases
+
+- Evidência rastreável. Nenhuma curva, forma de onda ou tabela de simulação pode ser inventada, digitalizada das figuras do PDF ou gerada por um integrador em Python no lugar do solver do PLECS. Python serve para cálculos analíticos, geração dos arquivos .plecs, chamada do PLECS por RPC e pós-processamento. Cada resultado de simulação precisa estar ligado a modelo, hash, opções, CSV e registro de execução.
+- Valores do professor. Use os valores do PDF e da Fig. 14 como base. Ao montar `parametros.json`, recalcule os valores principais e anote no próprio JSON (campo de observações) as divergências que afetam a simulação, sem escrever relatório. As divergências já conhecidas estão na seção 3 do `readme.txt`; as que mudam o resultado são: amplitude da portadora (5,2 V no cálculo contra 5 V no PSIM); componentes dos compensadores do PSIM diferentes dos calculados; amostra de rede de amplitude fixa (1 V), sem compensação da tensão eficaz, o que muda o ganho da malha de tensão com a tensão de entrada; ondulação máxima do indutor em vin = Vo/2 (cerca de 9,45 A) e não no pico de 176 V (8,881 A); Dboost = 0,5 fixo na planta de tensão; corrente eficaz no capacitor (19,54 A impressos contra cerca de 31,7 A pela expressão usual em 176 V).
+- O PDF é material didático do professor. Não o publique nem copie trechos extensos, e mantenha imagens e extrações de conferência fora de qualquer entrega pública (`.gitignore` da raiz, seguindo o padrão já usado para os outros trabalhos).
+- Não altere `exemplo.plecs`: trabalhe em arquivos novos. Não apague arquivos do usuário.
+- Honestidade nos resultados. Se um critério não for atendido ou uma simulação divergir das Figs. 15 a 17, diga. Limitações (sem perdas de comutação, diodos e chave quase ideais, indutor linear, rede ideal sem impedância, sensor ideal) devem ser declaradas.
+
+## 2. Fase 1: parâmetros (curta)
+
+Escreva `desenvolvimento/calculos.py` e gere `desenvolvimento/calculos/parametros.json` com: Po, Pin, η, Vo, Viefnom, Viefmin, Viefmax, fr, fs, β, correntes eficazes e de pico no indutor nas três tensões, Dmin e Dmax, ΔILbmax e a ondulação máxima em vin = Vo/2, Lb, Co calculado e adotado, Rse, Ro, resistores de carga de 50% e 100%, Khall, Kdif, Hi, Hv, Vs (cálculo e PSIM), Vref de 2,5 V, a amplitude da amostra de rede, os dois compensadores Tipo 2 nas duas versões (calculada: corrente R1 = 10 kΩ, R2 = 38,21 kΩ, C1 = 4,748 nF, C2 = 353,3 pF; tensão R1 = 10 kΩ, R2 = 66,64 kΩ, C1 = 370,2 nF, C2 = 43,0 nF. PSIM, a confirmar na imagem da Fig. 14: corrente 10 kΩ, 33 kΩ, 5,6 nF, 390 pF; tensão 10 kΩ, 56 kΩ, 390 nF, 47 nF), os limites de saturação dos amplificadores (±15 V no PSIM) e as condições iniciais. Confira em código: ΔILbmax = 8,881 A, Lb = 529,3 µH, Co = 3,838 mF, Ro = 22,857 Ω, Hi = 0,039, fase de −120,5° e ganho de −11,021 dB da malha de corrente em 3,333 kHz (com He(s)), K = 3,8, margem de 30,0°, fase de −84,04° e ganho de −15,52 dB da malha de tensão em 20 Hz, K = 3,1, margem de 60,2°. Se for barato, gere os Bodes analíticos dos dois laços (planta, compensador e laço aberto) em PNG para o artigo, avaliando também a malha de tensão com o ganho efetivo em 176, 220 e 264 V. Não escreva .md.
+
+Interprete a Fig. 14 e registre a netlist adotada como comentário no gerador de modelos: fonte Vin senoidal de 60 Hz (248 V de pico no caso de 176 V; parametrize por Vrms), ponte de diodos D4, D7, D8 e D9, indutor L1 = 529,3 µH, sensor de corrente ISEN2 (0,039) no ramo do indutor, chave MOS3, diodo D10, capacitor C4 = 3760 µF com R8 = 25 mΩ, carga R9 = 45,7 Ω fixa e R10 = 45,7 Ω em série com a chave MOS6 comandada pela onda quadrada VSQ3 (2 Hz, razão 0,5), sensor de tensão VSEN2 (0,00625), referência VDC2 de 2,5 V, compensador de tensão (OP_AMP1 com R15, R14, C5 e C6), amostra Vsample de 1 V e 60 Hz retificada por ABS1, multiplicador que forma a referência de corrente, compensador de corrente (OP_AMP14 com R16, R18, C7 e C8), modulador com portadora VTRI3 de 5 V e 20 kHz e comparador COMP3 gerando o PWM. Confirme na imagem o sentido de cada amplificador (inversor ou não inversor) e o papel de R13, R17, R19 e R21. Onde a figura for ambígua, escolha a interpretação fisicamente coerente e confirme no PLECS: a corrente de entrada deve ficar senoidal e em fase com a tensão da rede, e o barramento deve se manter em torno de 400 V nas três tensões e nos dois níveis de carga.
+
+## 3. Fase 2: modelo PLECS por edição direta do arquivo de texto
+
+### 3.1 Como o arquivo .plecs é estruturado e editado
+
+Abra `exemplo.plecs` como texto. Ele tem um cabeçalho `Plecs { Name ... Version "5.0" ... InitializationCommands "" ... }` com as opções do solver e um bloco `Schematic { ... }` que contém um único `Component { Type Resistor Name "R1" ... Parameter { Variable "R" Value "1" Show off } }`. A partir dele:
+
+- Copie o cabeçalho inteiro, alterando apenas `Name`, `TimeSpan`, `Solver`, `MaxStep`, `RelTol`, `AbsTol` e `InitializationCommands` (onde ficam as variáveis do modelo, como `Lb = 529.3e-6;`). Mantenha a mesma codificação e as mesmas quebras de linha do exemplo e dos modelos do Trabalho 7.
+- Cada bloco é um `Component { Type <tipo> Name "<nome>" Show on Position [x, y] Direction <up|down|left|right> Flipped off LabelPosition <lado> Parameter { Variable "<var>" Value "<expressão>" Show off } ... }`. Os nomes de `Variable` de cada tipo devem ser exatamente os da biblioteca (`blocos_biblioteca.json`, modelos dos Trabalhos 6 e 7 ou `components.plecs`). Valores podem ser expressões com as variáveis do `InitializationCommands` ou de `ModelVars`.
+- Ligações elétricas são `Connection { Type Wire SrcComponent "A" SrcTerminal 1 DstComponent "B" DstTerminal 2 }`; um nó com vários ramos usa `Branch { DstComponent ... DstTerminal ... }`. Sinais de controle usam `Type Signal`. Confira a numeração de terminais de cada tipo nos modelos já aceitos (diodo, MOSFET, fontes, medidores, comparador) antes de ligar.
+- Os sinais a exportar vão a blocos `Output` e são declarados no nível superior como `Terminal { Type Output Index "n" }`. Não use Scopes: a exportação por RPC só enxerga terminais de saída. Registre em `simulação PLECS/modelos.json` a ordem das colunas.
+- Controle: C-Script (como no Trabalho 7) ou blocos nativos de função de transferência para os dois compensadores Tipo 2, implementados como os amplificadores do PSIM (com o sinal correto de cada um), com saturação de ±15 V ou do limite equivalente e anti-windup; o multiplicador pela amostra |sen| da rede; e o modulador com portadora de 20 kHz e a amplitude do PSIM. Se usar filtro numérico nas amostras para evitar laço algébrico, mantenha-o muito acima de fs e registre.
+- Desenhe o modelo para leitura, como no Trabalho 7: blocos em grade sem sobreposição, fios com dobras e rótulos Goto/From onde ajudar, com uma conferência no gerador de que o desenho realiza exatamente a netlist declarada. Os autores vão capturar o circuito aberto no PLECS para o artigo.
+
+Escreva `simulação PLECS/gerar_modelos.py`, que lê `parametros.json` e o cabeçalho do exemplo e grava os modelos, e adapte `conferir_modelos.py` do Trabalho 7 para a conferência estrutural antes de mandar ao PLECS (chaves balanceadas, nomes únicos, parâmetros válidos, terminais ligados uma única vez, sinais com uma única origem). O PLECS recusa carregar modelos com terminal solto coberto por fio ou com blocos sobrepostos.
+
+### 3.2 Modelos
+
+- `boost_pfc_completo.plecs`: rede, ponte, Lb, sensores, chave, diodo, Co com Rse, carga com degrau, malha de tensão, multiplicador, malha de corrente e modulador. É o modelo de todos os ensaios da seção 7.2, parametrizado por `ModelVars` (Vrms, conjunto de componentes "PSIM" ou "projeto", amplitude da portadora, período do degrau, condições iniciais).
+- Um modelo auxiliar só se for preciso diagnosticar a malha de corrente (por exemplo barramento CC ideal de 400 V e referência senoidal imposta).
+
+### 3.3 Regras de implementação
+
+- Condições iniciais coerentes (Co em 400 V, estados dos compensadores perto do regime para a carga inicial e a tensão do ensaio) para encurtar a partida, dizendo que isso não certifica a partida. Solver implícito com passo máximo e tolerâncias explícitas (por exemplo Radau, MaxStep de 2,5 µs ou menor, RelTol 1e−6, AbsTol 1e−8), registrados no `_execucao.json`.
+- A simulação de cerca de 1 s a 20 kHz é pesada. Use grade de saída por janela (`OutputTimes` especificados): grade grossa (por exemplo 50 µs) na visão completa e grade fina (por exemplo 1 a 2,5 µs) só nas janelas de detalhe. Evite CSVs de dezenas de megabytes.
+- Valide o modelo antes de rodar longo: carregue no PLECS e simule 2 ms. Se o PLECS acusar erro de carga, leia a mensagem, corrija o gerador e repita. Não salve os modelos pela interface do PLECS, porque a gravação normaliza a formatação e muda o hash.
+
+## 4. Fase 3: execução por RPC
+
+O PLECS está aberto no Windows do usuário com a interface RPC na porta 1080. Escreva `resultados PLECS/executar_ensaios.py` usando apenas a biblioteca padrão do Python (xmlrpc.client, json, gzip, csv, hashlib, argparse), adaptado do Trabalho 7. O núcleo é:
+
+```python
+import xmlrpc.client
+p = xmlrpc.client.ServerProxy('http://localhost:1080', allow_none=True)
+p.plecs.load(r'C:/Users/Carlos Neto/Documents/Eletrônica de Potência/Eletrônica Industrial/Trabalho 8/simulação PLECS/boost_pfc_completo.plecs')
+r = p.plecs.simulate('boost_pfc_completo', {
+    'ModelVars': {...},
+    'SolverOpts': {'Solver': 'radau', 'MaxStep': 2.5e-6, 'RelTol': 1e-6, 'AbsTol': 1e-8,
+                   'TimeSpan': 1.0, 'OutputTimesOption': 'specified', 'OutputTimes': [...],
+                   'Timeout': 3600}})
+t, valores = r['Time'], r['Values']   # uma lista por terminal de saída
+```
+
+O executor aceita `--teste` (2 ms), `--ensaio nome` (repetível), `--todos` e `--forcar`; preserva execuções já concluídas com o mesmo hash de modelo e de opções; grava para cada ensaio o `.csv`, o retorno nativo compactado `_rpc.json.gz` e um `_execucao.json` (data, hash do modelo, ModelVars, opções do solver, grade de saída, janelas, duração, amostras, colunas, hash do CSV, status); fecha e recarrega o modelo antes de simular; e registra falhas sem criar resultado fictício. Descreva os ensaios em `simulação PLECS/ensaios.json`.
+
+Como alcançar a porta 1080:
+
+1. Atenção à armadilha da VM: se a sua shell for a VM Linux do Cowork, a porta 1080 do `localhost` dela é ocupada pelo proxy da própria VM, não pelo PLECS. Ela parece aberta, mas uma chamada XML-RPC devolve "407 Proxy Authentication Required" (foi verificado na preparação deste trabalho). Isso não é o PLECS e não adianta insistir nem mexer em variáveis de proxy.
+2. Se você tiver a ferramenta de sessão Remote Control no computador do usuário, inicie-a na pasta "Eletrônica Industrial" e peça a ela que rode os scripts no PowerShell do Windows, na pasta `Trabalho 8` (primeiro `--teste`, depois `--todos`), e que devolva o resumo e qualquer erro de carga do PLECS. Os CSVs aparecem na pasta compartilhada e você continua a análise a partir deles. Isso não envolve mouse nem tela. Foi assim que o Trabalho 7 rodou.
+3. Só se nenhuma opção existir, peça ao usuário, numa única mensagem, que rode no PowerShell, na pasta `Trabalho 8`, o comando `python "resultados PLECS\executar_ensaios.py" --todos`. No Windows deste computador o `python` do PATH é o atalho da Microsoft Store; o executor do Trabalho 7 foi rodado com `C:\Users\Carlos Neto\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe` (só biblioteca padrão) e a análise com `C:\radioconda\python.exe` (numpy e matplotlib). Confira antes se esses caminhos ainda existem.
+
+Nunca declare um ensaio concluído sem o CSV e o registro correspondentes.
+
+## 5. Fase 4: ensaios e análise
+
+Execute, no mínimo, com os componentes do PSIM (comparação direta com as Figs. 15 a 17):
+
+- `degrau_176`, `degrau_220` e `degrau_264`: rede de 176, 220 e 264 V eficazes, carga alternando entre 50% (3500 W) e 100% (7000 W) por onda quadrada de 2 Hz, por pelo menos 0,8 s (o professor simula 1 s e mostra de 0,1 a 0,7 s). Para cada um, reproduza a figura do professor com três painéis empilhados: tensão da rede e corrente de entrada (com a mesma escala de exibição do professor, indicada na legenda), tensão do barramento Vo e corrente de saída Io. Visão completa e detalhes em regime de alguns ciclos de rede com 50% e com 100%.
+- `detalhe_hf_176` (pode sair das janelas finas do `degrau_176`): corrente no indutor ao longo de meio ciclo de rede e em alguns períodos de comutação perto do pico e perto de vin = 200 V, PWM, portadora e saída do compensador de corrente.
+- Com os componentes calculados, repita ao menos o caso de 220 V se a diferença de cruzamento ou margem for relevante.
+- Se o tempo permitir: tempo de manutenção (rede interrompida com plena carga até Vo chegar a 360 V).
+
+Em `resultados PLECS/analisar_resultados.py`, calcule por integração trapezoidal sobre janelas com número inteiro de ciclos de 60 Hz em regime, para cada tensão e nível de carga: tensão média e ondulação de 120 Hz do barramento; afundamento, sobressinal e tempo de acomodação de Vo em cada degrau (faixa declarada, comparando com cerca de 150 ms); corrente de entrada eficaz e de pico; DHT e espectro até a 40ª harmônica da corrente de entrada; fator de potência e deslocamento em relação à tensão da rede; potências de entrada e de saída; ondulação de alta frequência no indutor (máxima e no pico); corrente eficaz no capacitor. Compare com o esperado (Vo em torno de 400 V com cerca de 12 Vpp de ondulação em plena carga, corrente de entrada eficaz de cerca de 31,8, 39,8 e 26,5 A com 7000 W sem perdas em 220, 176 e 264 V, ondulação do indutor perto de 9,45 A no pior ponto, FP próximo de 1, comportamento parecido com as Figs. 15 a 17). Gere `metricas.json` e uma tabela `metricas.md` gerada automaticamente pelo script (é saída de dados, não memorial), conferindo o hash de cada CSV, e gráficos PNG e PDF legíveis (fontes grandes, eixos com unidades, cores distintas, legendas curtas) em `resultados PLECS/graficos`.
+
+Ao terminar esta fase, envie ao usuário um resumo curto dos resultados (o que foi executado, métricas principais, o que bate e o que diverge das Figs. 15 a 17) com os gráficos principais anexados.
+
+## 6. Fase 5: artigo IEEE A4 (depois dos resultados)
+
+Só comece quando os CSVs e as métricas existirem. Monte o artigo em `artigo/` a partir de `documentos de referência/template-a4.docx`, preservando estilos, com autores Jonatas Manoel Assunção Felix (539729) e Jose Carlos Moreira de Brito Neto (536962). Siga a estrutura do documento do professor: introdução (a seção 1 do PDF pede explicar a importância da correção do fator de potência: harmônicos, fator de potência, normas como a IEC 61000-3-2, aproveitamento da rede), topologia do conversor CA-CC Boost com CFP, estratégia de controle por modo corrente média, especificações, projeto do circuito de potência, projeto do circuito de controle (sensor, malha de corrente e malha de tensão, com os passos do fator K resumidos), circuito de simulação e formas de onda, conclusões e referências. Os cálculos entram resumidos no próprio artigo, com as equações principais e os valores de `parametros.json`. Use figuras próprias (topologia e diagrama de blocos redesenhados, Bodes, captura do circuito no PLECS e formas de onda do PLECS), equações nativas editáveis, tabelas enxutas e entre seis e oito páginas. Toda afirmação numérica deve vir de `parametros.json` ou `metricas.json`. Mantenha o código gerador em `artigo/fonte` (texto em um arquivo de conteúdo, montagem em outro, como no Trabalho 7). Escreva em português do Brasil, linguagem natural e fluida, sem travessões, sem emojis e sem uso excessivo de dois pontos.
+
+Para a figura do circuito, peça ao usuário, quando o modelo estiver pronto, que abra `boost_pfc_completo.plecs` no PLECS e salve uma captura em `simulação PLECS/circuito.png` (no Trabalho 7 isso foi feito assim, e `clarear_circuito_plecs.py` troca o fundo amarelo por branco). Enquanto não houver captura, use o diagrama redesenhado e deixe a pendência registrada.
+
+Referências: padronize as cinco do PDF (Dixon, U-140; Ridley, tese; Todd, U-134; ON Semiconductor, PFC Handbook HBD853/D; Lei e Man, ON Semiconductor), conferindo cada uma (a tese de Ridley é de 1990, não 1999; confirme), e acrescente apenas fontes realmente consultadas. Nunca invente referência.
+
+Entregue `artigo/<nome>.docx` e `artigo/<nome>.pdf` consistentes entre si; teste cedo a conversão do template (OOXML Strict) para PDF pelo Word via PowerShell ou LibreOffice, renderize as páginas do PDF e inspecione cada uma antes de entregar. Por fim, escreva um `LEIA-ME-ENTREGA.md` curto na raiz do Trabalho 8 com os arquivos principais, os comandos de reprodução e as limitações (este é o único .md de texto da entrega, além do `metricas.md` gerado por script).
+
+## 7. Forma de trabalhar e de responder
+
+Use a lista de tarefas, narre pouco entre chamadas e avise logo quando surgir uma limitação que mude o que o usuário vai receber. Escreva os arquivos diretamente nas pastas do trabalho. A resposta final deve conter só o resultado, os arquivos entregues, o que foi realmente executado no PLECS, as pendências e limitações e um próximo passo natural, sem recapitular o passo a passo.

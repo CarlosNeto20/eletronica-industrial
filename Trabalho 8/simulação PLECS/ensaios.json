@@ -1,0 +1,328 @@
+{
+ "degrau_176": {
+  "modelo": "boost_pfc_completo",
+  "descricao": "Secao 7.2: rede de 176 V, carga 100/50 % por VSQ3 (2 Hz) por 1 s, componentes e ganhos do PSIM (Fig. 14)",
+  "ModelVars": {
+   "Hi": 0.039,
+   "Hv": 0.00625,
+   "Vtri": 5.0,
+   "R1i": 10000.0,
+   "R2i": 33000.0,
+   "C1i": 5.6e-09,
+   "C2i": 3.9e-10,
+   "R1v": 10000.0,
+   "R2v": 56000.0,
+   "C1v": 3.9e-07,
+   "C2v": 4.7e-08,
+   "Vrms": 176.0,
+   "vcv0": 2.1936,
+   "vci0": 5.0,
+   "Vbus0": 400.0,
+   "Tstop": 1.0
+  },
+  "TimeSpan": 1.0,
+  "grade": [
+   [
+    0.0,
+    1.0,
+    5e-05
+   ],
+   [
+    0.2,
+    0.25,
+    2.5e-06
+   ],
+   [
+    0.45,
+    0.5,
+    2.5e-06
+   ],
+   [
+    0.2,
+    0.20834,
+    5e-07
+   ],
+   [
+    0.204042,
+    0.204292,
+    1e-07
+   ],
+   [
+    0.20235,
+    0.2026,
+    1e-07
+   ]
+  ],
+  "janelas": {
+   "regime_100": [
+    0.2,
+    0.25
+   ],
+   "regime_50": [
+    0.45,
+    0.5
+   ],
+   "meio_ciclo_100": [
+    0.2,
+    0.20834
+   ],
+   "degrau_desce": [
+    0.25,
+    0.5
+   ],
+   "degrau_sobe": [
+    0.5,
+    0.75
+   ],
+   "degrau_desce_2": [
+    0.75,
+    1.0
+   ],
+   "visao_professor": [
+    0.1,
+    0.7
+   ],
+   "hf_pico": [
+    0.204042,
+    0.204292
+   ],
+   "hf_200V": [
+    0.20235,
+    0.2026
+   ]
+  },
+  "grupo": "degraus",
+  "Timeout": 3600
+ },
+ "degrau_220": {
+  "modelo": "boost_pfc_completo",
+  "descricao": "Secao 7.2: rede de 220 V, carga 100/50 % por VSQ3 (2 Hz) por 1 s, componentes e ganhos do PSIM (Fig. 14)",
+  "ModelVars": {
+   "Hi": 0.039,
+   "Hv": 0.00625,
+   "Vtri": 5.0,
+   "R1i": 10000.0,
+   "R2i": 33000.0,
+   "C1i": 5.6e-09,
+   "C2i": 3.9e-10,
+   "R1v": 10000.0,
+   "R2v": 56000.0,
+   "C1v": 3.9e-07,
+   "C2v": 4.7e-08,
+   "Vrms": 220.0,
+   "vcv0": 1.7549,
+   "vci0": 5.0,
+   "Vbus0": 400.0,
+   "Tstop": 1.0
+  },
+  "TimeSpan": 1.0,
+  "grade": [
+   [
+    0.0,
+    1.0,
+    5e-05
+   ],
+   [
+    0.2,
+    0.25,
+    2.5e-06
+   ],
+   [
+    0.45,
+    0.5,
+    2.5e-06
+   ],
+   [
+    0.2,
+    0.20834,
+    5e-07
+   ]
+  ],
+  "janelas": {
+   "regime_100": [
+    0.2,
+    0.25
+   ],
+   "regime_50": [
+    0.45,
+    0.5
+   ],
+   "meio_ciclo_100": [
+    0.2,
+    0.20834
+   ],
+   "degrau_desce": [
+    0.25,
+    0.5
+   ],
+   "degrau_sobe": [
+    0.5,
+    0.75
+   ],
+   "degrau_desce_2": [
+    0.75,
+    1.0
+   ],
+   "visao_professor": [
+    0.1,
+    0.7
+   ]
+  },
+  "grupo": "degraus",
+  "Timeout": 3600
+ },
+ "degrau_264": {
+  "modelo": "boost_pfc_completo",
+  "descricao": "Secao 7.2: rede de 264 V, carga 100/50 % por VSQ3 (2 Hz) por 1 s, componentes e ganhos do PSIM (Fig. 14)",
+  "ModelVars": {
+   "Hi": 0.039,
+   "Hv": 0.00625,
+   "Vtri": 5.0,
+   "R1i": 10000.0,
+   "R2i": 33000.0,
+   "C1i": 5.6e-09,
+   "C2i": 3.9e-10,
+   "R1v": 10000.0,
+   "R2v": 56000.0,
+   "C1v": 3.9e-07,
+   "C2v": 4.7e-08,
+   "Vrms": 264.0,
+   "vcv0": 1.4624,
+   "vci0": 5.0,
+   "Vbus0": 400.0,
+   "Tstop": 1.0
+  },
+  "TimeSpan": 1.0,
+  "grade": [
+   [
+    0.0,
+    1.0,
+    5e-05
+   ],
+   [
+    0.2,
+    0.25,
+    2.5e-06
+   ],
+   [
+    0.45,
+    0.5,
+    2.5e-06
+   ],
+   [
+    0.2,
+    0.20834,
+    5e-07
+   ]
+  ],
+  "janelas": {
+   "regime_100": [
+    0.2,
+    0.25
+   ],
+   "regime_50": [
+    0.45,
+    0.5
+   ],
+   "meio_ciclo_100": [
+    0.2,
+    0.20834
+   ],
+   "degrau_desce": [
+    0.25,
+    0.5
+   ],
+   "degrau_sobe": [
+    0.5,
+    0.75
+   ],
+   "degrau_desce_2": [
+    0.75,
+    1.0
+   ],
+   "visao_professor": [
+    0.1,
+    0.7
+   ]
+  },
+  "grupo": "degraus",
+  "Timeout": 3600
+ },
+ "degrau_220_projeto": {
+  "modelo": "boost_pfc_completo",
+  "descricao": "Secao 7.2 em 220 V com os compensadores calculados na planilha, Hi = Khall*Kdif e portadora de 5,2 V",
+  "ModelVars": {
+   "Hi": 0.039278,
+   "Hv": 0.00625,
+   "Vtri": 5.2,
+   "R1i": 10000.0,
+   "R2i": 38213.5,
+   "C1i": 4.74797e-09,
+   "C2i": 3.53272e-10,
+   "R1v": 10000.0,
+   "R2v": 66637.2,
+   "C1v": 3.70199e-07,
+   "C2v": 4.29964e-08,
+   "Vrms": 220.0,
+   "vcv0": 1.7674,
+   "vci0": 5.2,
+   "Vbus0": 400.0,
+   "Tstop": 1.0
+  },
+  "TimeSpan": 1.0,
+  "grade": [
+   [
+    0.0,
+    1.0,
+    5e-05
+   ],
+   [
+    0.2,
+    0.25,
+    2.5e-06
+   ],
+   [
+    0.45,
+    0.5,
+    2.5e-06
+   ],
+   [
+    0.2,
+    0.20834,
+    5e-07
+   ]
+  ],
+  "janelas": {
+   "regime_100": [
+    0.2,
+    0.25
+   ],
+   "regime_50": [
+    0.45,
+    0.5
+   ],
+   "meio_ciclo_100": [
+    0.2,
+    0.20834
+   ],
+   "degrau_desce": [
+    0.25,
+    0.5
+   ],
+   "degrau_sobe": [
+    0.5,
+    0.75
+   ],
+   "degrau_desce_2": [
+    0.75,
+    1.0
+   ],
+   "visao_professor": [
+    0.1,
+    0.7
+   ]
+  },
+  "grupo": "projeto",
+  "Timeout": 3600
+ }
+}

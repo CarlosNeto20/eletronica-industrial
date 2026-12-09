@@ -1,0 +1,261 @@
+{
+ "observacoes": [
+  "Valores-base da planilha do professor (secoes 4 a 6) e do circuito PSIM da Fig. 14, recalculados aqui.",
+  "Modulador: a planilha usa Vs = 5,2 V (UC3854B); a portadora VTRI3 do PSIM tem 5 V de pico a pico (0 a 5 V). A simulacao usa 5 V, o que sobe o ganho da malha de corrente em 0.34 dB.",
+  "Compensadores do PSIM diferentes dos calculados: corrente 10k/33k/5,6n/390p contra 10k/38.21k/4.748n/353.3p; tensao 10k/56k/390n/47n contra 10k/66.64k/370.2n/43.0n.",
+  "Malha de corrente com os valores do PSIM (Vs = 5 V, Hi = 0,039, com He): cruzamento em 3009 Hz e margem de 33.8 graus, contra 3333 Hz e 30.0 graus na planilha.",
+  "Amostra de rede de amplitude fixa (Vsample = 1 V, ABS1), sem compensacao da tensao eficaz: o ganho real da malha de tensao e Vpk/(2 Vo Hi), e nao (1 - Dboost)/Hi com Dboost = 0,5; fica -4.1, -2.2 e -0.6 dB abaixo do previsto em 176, 220 e 264 V.",
+  "Dboost = 0,5 fixo na planta de tensao; a planta linearizada com carga resistiva e potencia controlada tem polo em 2/(Ro Co), mas acima de poucos hertz as duas coincidem (|Z| ~ 1/(w Co)).",
+  "Ondulacao do indutor: o projeto usa o pico de 176 V (8.881 A); a maior ondulacao no ciclo de rede ocorre em vin = Vo/2 = 200 V e vale Vo/(4 fs Lb) = 9.45 A, presente nas tres tensoes.",
+  "Corrente eficaz no capacitor: a expressao impressa ILbefmax/(2 beta) da 19.54 A; a deducao com id = iL(1-d) da sqrt(16 Po^2/(3 pi Vpk Vo) - Io^2) = 23.0, 19.0 e 15.8 A em 176, 220 e 264 V (o valor de cerca de 31,7 A citado no readme nao foi reproduzido); a componente de 120 Hz isolada e Io/sqrt(2) = 12.4 A. O PLECS decide.",
+  "Co adotado (3760 uF) e 2.0% menor que o calculado; tempo de manutencao ate 360 V de 8.16 ms; ondulacao de 120 Hz prevista de 12.3 Vpp em plena carga.",
+  "As Figs. 15 a 17 do PDF mostram Io de cerca de 12,4 A e 6,2 A, isto e, cerca de 5 kW e 2,5 kW em 400 V, e a corrente IV1*3 com picos compativeis com 5 kW: as formas de onda parecem ser da versao anterior de 5 kW (o PDF ainda se chama Boost_PFC_5kW nos metadados). Com 7 kW e R9 = R10 = 45,7 ohm, Io vale cerca de 17,5 A e 8,75 A.",
+  "VSQ3 (1 V, 2 Hz, razao 0,5) comanda MOS6: carga plena (R9 // R10 = 22,85 ohm) de 0 a 0,25 s e de 0,5 a 0,75 s, e 50%% (R9 = 45,7 ohm) de 0,25 a 0,5 s e de 0,75 a 1 s.",
+  "MOS3 com Ron = 15 mOhm e D10 com Vf = 0,7 V como no PSIM; diodos da ponte ideais.",
+  "Hi da planilha = Khall*Kdif = 0.03928; o PSIM usa 0,039. Hv = 2,5/400 = 0,00625 nos dois.",
+  "Terceira harmonica estimada pela ondulacao de 120 Hz na saida do compensador de tensao do PSIM: 2.2, 2.7 e 3.2 % em 176, 220 e 264 V (estimativa de primeira ordem; o PLECS decide)."
+ ],
+ "especificacoes": {
+  "Po": 7000.0,
+  "Vo": 400.0,
+  "Viefnom": 220.0,
+  "Viefmin": 176.0,
+  "Viefmax": 264.0,
+  "fr": 60.0,
+  "fs": 20000.0,
+  "eta": 0.95,
+  "Pin": 7368.421052631579
+ },
+ "potencia": {
+  "beta": 1.0713739108887084,
+  "ILbef": {
+   "176": 41.866028708133975,
+   "220": 33.49282296650718,
+   "264": 27.91068580542265
+  },
+  "ILbpk": {
+   "176": 59.20750560174441,
+   "220": 47.36600448139553,
+   "264": 39.47167040116294
+  },
+  "dILbmax": 8.881125840261662,
+  "Dmin": 0.06661904883375724,
+  "Dmax": 0.37774603255583816,
+  "Lb": 0.0005293337166298649,
+  "dIL_vo2": 9.445836988873005,
+  "dIL_pico": {
+   "176": 8.88112584026166,
+   "220": 6.5296221977125395,
+   "264": 2.3494045141176056
+  },
+  "dt_hold": 0.0083333,
+  "Vodesc": 360.0,
+  "Co_calc": 0.003837703947368421,
+  "Co": 0.00376,
+  "Rse": 0.025,
+  "thold_adotado": 0.008164571428571429,
+  "iCobef_pdf": 19.538476848575655,
+  "iC_ef_deducao": {
+   "176": 23.005886718542392,
+   "220": 19.030676786838775,
+   "264": 15.835525961297805
+  },
+  "iC_120Hz": 12.37436867076458,
+  "dVo120_pp": 12.345795674238335,
+  "Ro": 22.857142857142858,
+  "R_carga_psim": 45.7,
+  "Io_100": 17.5,
+  "Io_50": 8.75,
+  "Iin_ef_sem_perdas": {
+   "176": 39.77272727272727,
+   "220": 31.818181818181817,
+   "264": 26.515151515151516
+  }
+ },
+ "sensor": {
+  "Khall": 0.02,
+  "Vref": 2.5,
+  "ILb1pk": 59.20750560174441,
+  "ILb1pkmax": 63.64806852187524,
+  "Vout_sensor": 1.272961370437505,
+  "Kdif": 1.9639244819666235,
+  "Hi": 0.03927848963933247,
+  "Hi_psim": 0.039,
+  "Hv": 0.00625,
+  "Hv_psim": 0.00625,
+  "R2_divisor": 1000000.0,
+  "R3_divisor": 6289.308176100629
+ },
+ "corrente": {
+  "Vs_calc": 5.2,
+  "Vs_psim": 5.0,
+  "wz": 62831.853071795864,
+  "Qz": -0.6366197723675814,
+  "fci": 3333.3333333333335,
+  "P_graus": -120.50015339238733,
+  "Ai_dB": -11.020979404286633,
+  "MF": 30.0,
+  "alfa_graus": 60.50015339238735,
+  "K_exato": 3.7982867113931,
+  "K": 3.8,
+  "Fz": 877.1929824561404,
+  "Fp": 12666.666666666666,
+  "G": 3.5567142113652026,
+  "comp_calc": {
+   "R1": 10000.0,
+   "R2": 38213.506854251136,
+   "C1": 4.7479713342398044e-09,
+   "C2": 3.532716766547474e-10
+  },
+  "comp_psim": {
+   "R1": 10000.0,
+   "R2": 33000.0,
+   "C1": 5.6e-09,
+   "C2": 3.9e-10
+  },
+  "fz_psim": 861.2280470340658,
+  "fp_psim": 13227.579491625776,
+  "verificacao": {
+   "planilha_com_He": {
+    "fc_Hz": 3333.3333341565203,
+    "MF_graus": 30.01272092693651
+   },
+   "planilha_sem_He": {
+    "fc_Hz": 3242.6710066978935,
+    "MF_graus": 60.50354086038949
+   },
+   "projeto_Vs5_com_He": {
+    "fc_Hz": 3436.3525070244978,
+    "MF_graus": 29.032548723910878
+   },
+   "projeto_Vs5_sem_He": {
+    "fc_Hz": 3336.157160620866,
+    "MF_graus": 60.512865525453336
+   },
+   "psim_com_He": {
+    "fc_Hz": 3008.621625326257,
+    "MF_graus": 33.75439736340422
+   },
+   "psim_sem_He": {
+    "fc_Hz": 2943.4849760519514,
+    "MF_graus": 61.14575163063776
+   }
+  }
+ },
+ "tensao": {
+  "Vref": 2.5,
+  "Vamost": 1.0,
+  "Dboost": 0.5,
+  "fcv": 20.0,
+  "P_graus": -84.03884758552924,
+  "Av_dB": -15.519933519223194,
+  "MF": 60.0,
+  "alfa_graus": 54.038847585529254,
+  "K_exato": 3.0812373950469523,
+  "K": 3.1,
+  "Fz": 6.451612903225806,
+  "Fp": 62.0,
+  "G": 5.970307169635228,
+  "comp_calc": {
+   "R1": 10000.0,
+   "R2": 66637.22636491816,
+   "C1": 3.7019872412083216e-07,
+   "C2": 4.299636749370872e-08
+  },
+  "comp_psim": {
+   "R1": 10000.0,
+   "R2": 56000.0,
+   "C1": 3.9e-07,
+   "C2": 4.7e-08
+  },
+  "fz_psim": 7.287314244134403,
+  "fp_psim": 67.75651754652625,
+  "verificacao": {
+   "planilha": {
+    "fc_Hz": 20.000000005224194,
+    "MF_graus": 60.20375922159232
+   },
+   "psim_176V_100": {
+    "fc_Hz": 11.65993986219494,
+    "MF_graus": 66.21172111166996
+   },
+   "projeto_176V_100": {
+    "fc_Hz": 13.103317127136084,
+    "MF_graus": 68.04644462368752
+   },
+   "psim_176V_50": {
+    "fc_Hz": 11.997246714634354,
+    "MF_graus": 57.855241449330876
+   },
+   "projeto_176V_50": {
+    "fc_Hz": 13.425046463071595,
+    "MF_graus": 60.414577880095976
+   },
+   "psim_220V_100": {
+    "fc_Hz": 14.036979227582252,
+    "MF_graus": 66.08468453768785
+   },
+   "projeto_220V_100": {
+    "fc_Hz": 15.890935631208388,
+    "MF_graus": 67.15734832763926
+   },
+   "psim_220V_50": {
+    "fc_Hz": 14.33578574313764,
+    "MF_graus": 58.94580167162533
+   },
+   "projeto_220V_50": {
+    "fc_Hz": 16.170036270938233,
+    "MF_graus": 60.7046102112141
+   },
+   "psim_264V_100": {
+    "fc_Hz": 16.383395333109483,
+    "MF_graus": 65.69348996399013
+   },
+   "projeto_264V_100": {
+    "fc_Hz": 18.618453706250918,
+    "MF_graus": 66.03000698938389
+   },
+   "psim_264V_50": {
+    "fc_Hz": 16.651343810993147,
+    "MF_graus": 59.45948071905906
+   },
+   "projeto_264V_50": {
+    "fc_Hz": 18.864686275090012,
+    "MF_graus": 60.43502220709715
+   }
+  },
+  "terceira_harmonica": {
+   "176": {
+    "vcv_regime_V": 2.1936380825446307,
+    "modulacao_120Hz": 0.04329646505288009,
+    "h3_estimada_pct": 2.1648232526440045
+   },
+   "220": {
+    "vcv_regime_V": 1.7549104660357044,
+    "modulacao_120Hz": 0.05412058131610011,
+    "h3_estimada_pct": 2.7060290658050055
+   },
+   "264": {
+    "vcv_regime_V": 1.462425388363087,
+    "modulacao_120Hz": 0.06494469757932013,
+    "h3_estimada_pct": 3.2472348789660064
+   }
+  }
+ },
+ "simulacao": {
+  "Vsat": 15.0,
+  "f_filtro": 500000.0,
+  "Ron_MOS3": 0.015,
+  "Vf_D10": 0.7,
+  "Vtri": 5.0,
+  "f_degrau": 2.0,
+  "duty_degrau": 0.5,
+  "Vbus0": 400.0,
+  "solver": {
+   "Solver": "radau",
+   "MaxStep": 2.5e-06,
+   "RelTol": 1e-06,
+   "AbsTol": -1
+  }
+ }
+}
