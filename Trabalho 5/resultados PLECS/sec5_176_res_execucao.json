@@ -1,0 +1,91 @@
+{
+ "ensaio": "sec5_176_res",
+ "descricao": "Secao 5.1: Vin = 176 V eficazes, carga resistiva plena (1400 W, 34,571 Ohm)",
+ "grupo": "secao_5",
+ "modelo": "estabilizador_serie",
+ "sha256_modelo": "ae3163b7e2034e360efc83687fa9447f24cf9d62040fab7a675195d610d779f2",
+ "inicio": "2026-12-09T11:08:38-03:00",
+ "PLECS": "PLECS Standalone 5.0 (64 bit), formato de arquivo 5.0",
+ "opcoes": {
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 248.901586978,
+   "im0": -0.110038661,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 34.571428571,
+   "Vbus0": 132.652,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "SolverOpts": {
+   "TimeSpan": 0.5,
+   "Solver": "radau",
+   "MaxStep": 2e-06,
+   "RelTol": 1e-05,
+   "AbsTol": 1e-07,
+   "OutputTimesOption": "specified",
+   "Timeout": 3600.0,
+   "OutputTimes_n": 54001
+  }
+ },
+ "assinatura_opcoes": "8cbcfd32c6a170d0b2f27d461ed7429aff7289548ca2aba7952e5b7c019b465f",
+ "grade_saida": [
+  [
+   0.0,
+   0.5,
+   0.0001
+  ],
+  [
+   0.4,
+   0.5,
+   5e-06
+  ],
+  [
+   0.4,
+   0.416666667,
+   5e-07
+  ]
+ ],
+ "janelas": {
+  "regime": [
+   0.4,
+   0.5
+  ],
+  "detalhe_pwm": [
+   0.4,
+   0.4166666666666667
+  ]
+ },
+ "status": "executado",
+ "duracao_real_s": 8.062,
+ "amostras": 54001,
+ "colunas": [
+  "tempo_s",
+  "vin_V",
+  "iin_A",
+  "vout_V",
+  "iout_A",
+  "vsec_direto_V",
+  "vcomp_V",
+  "vdc_V",
+  "iL_A",
+  "vc_V",
+  "vref_V",
+  "vm_V",
+  "vc_livre_V",
+  "vdc_nl_V",
+  "vab_V"
+ ],
+ "sha256_csv": "cb817050024d959c193b3763e6145722bbe686b41bf7dd7b636098eca4389881",
+ "tempo_inicial_s": 0.0,
+ "tempo_final_s": 0.5,
+ "fim": "2026-12-09T11:08:49-03:00"
+}

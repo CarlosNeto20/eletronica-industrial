@@ -1,0 +1,82 @@
+{
+ "ensaio": "reg_264_0560",
+ "descricao": "Secao 5.4: Vin = 264 V eficazes, carga resistiva de 560 W nominais (R = 220^2/P)",
+ "grupo": "regulacao",
+ "modelo": "estabilizador_serie",
+ "sha256_modelo": "ae3163b7e2034e360efc83687fa9447f24cf9d62040fab7a675195d610d779f2",
+ "inicio": "2026-12-09T11:14:20-03:00",
+ "PLECS": "PLECS Standalone 5.0 (64 bit), formato de arquivo 5.0",
+ "opcoes": {
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 373.352380466,
+   "im0": -0.165057991,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 86.428571429,
+   "Vbus0": 205.362,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "SolverOpts": {
+   "TimeSpan": 0.5,
+   "Solver": "radau",
+   "MaxStep": 2e-06,
+   "RelTol": 1e-05,
+   "AbsTol": 1e-07,
+   "OutputTimesOption": "specified",
+   "Timeout": 3600.0,
+   "OutputTimes_n": 14001
+  }
+ },
+ "assinatura_opcoes": "7945d9750f7d4b53a82627c41a6c7aeb2f13428cba4c2d88bad7262f7ae1299c",
+ "grade_saida": [
+  [
+   0.0,
+   0.5,
+   0.0001
+  ],
+  [
+   0.4,
+   0.5,
+   1e-05
+  ]
+ ],
+ "janelas": {
+  "regime": [
+   0.4,
+   0.5
+  ]
+ },
+ "status": "executado",
+ "duracao_real_s": 8.937,
+ "amostras": 14001,
+ "colunas": [
+  "tempo_s",
+  "vin_V",
+  "iin_A",
+  "vout_V",
+  "iout_A",
+  "vsec_direto_V",
+  "vcomp_V",
+  "vdc_V",
+  "iL_A",
+  "vc_V",
+  "vref_V",
+  "vm_V",
+  "vc_livre_V",
+  "vdc_nl_V",
+  "vab_V"
+ ],
+ "sha256_csv": "0f6858f839861bb0fb7c363b2ddfd5532e684ef9afada64eab9ec50216a09dd4",
+ "tempo_inicial_s": 0.0,
+ "tempo_final_s": 0.5,
+ "fim": "2026-12-09T11:14:30-03:00"
+}

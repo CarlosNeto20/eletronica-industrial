@@ -1,0 +1,82 @@
+{
+ "ensaio": "conv_176_nl",
+ "descricao": "Convergencia: Secao 5.1 com carga nao linear, MaxStep = 0,5 us e RelTol = 1e-6",
+ "grupo": "convergencia",
+ "modelo": "estabilizador_serie",
+ "sha256_modelo": "ae3163b7e2034e360efc83687fa9447f24cf9d62040fab7a675195d610d779f2",
+ "inicio": "2026-12-09T11:15:21-03:00",
+ "PLECS": "PLECS Standalone 5.0 (64 bit), formato de arquivo 5.0",
+ "opcoes": {
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 248.901586978,
+   "im0": -0.110038661,
+   "k_res": 0,
+   "k_nl": 1,
+   "R_carga": 1000000.0,
+   "Vbus0": 131.233,
+   "Vnl0": 285.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "SolverOpts": {
+   "TimeSpan": 0.5,
+   "Solver": "radau",
+   "MaxStep": 5e-07,
+   "RelTol": 1e-06,
+   "AbsTol": 1e-07,
+   "OutputTimesOption": "specified",
+   "Timeout": 3600.0,
+   "OutputTimes_n": 24001
+  }
+ },
+ "assinatura_opcoes": "4f3ad65dcd0507df868b5e18a020a311a7f0af76a80dfc8796810f65e35436dc",
+ "grade_saida": [
+  [
+   0.0,
+   0.5,
+   0.0001
+  ],
+  [
+   0.4,
+   0.5,
+   5e-06
+  ]
+ ],
+ "janelas": {
+  "regime": [
+   0.4,
+   0.5
+  ]
+ },
+ "status": "executado",
+ "duracao_real_s": 32.797,
+ "amostras": 24001,
+ "colunas": [
+  "tempo_s",
+  "vin_V",
+  "iin_A",
+  "vout_V",
+  "iout_A",
+  "vsec_direto_V",
+  "vcomp_V",
+  "vdc_V",
+  "iL_A",
+  "vc_V",
+  "vref_V",
+  "vm_V",
+  "vc_livre_V",
+  "vdc_nl_V",
+  "vab_V"
+ ],
+ "sha256_csv": "355ad097f78fd80877a2d127dda21547e5173243bed167bd5d84638967b0dfcf",
+ "tempo_inicial_s": 0.0,
+ "tempo_final_s": 0.5,
+ "fim": "2026-12-09T11:15:55-03:00"
+}

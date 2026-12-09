@@ -1,0 +1,91 @@
+{
+ "ensaio": "sec5_176_vazio",
+ "descricao": "Secao 5.1: Vin = 176 V eficazes, a vazio (Sw_R e Sw_NL abertas)",
+ "grupo": "secao_5",
+ "modelo": "estabilizador_serie",
+ "sha256_modelo": "ae3163b7e2034e360efc83687fa9447f24cf9d62040fab7a675195d610d779f2",
+ "inicio": "2026-12-09T11:08:25-03:00",
+ "PLECS": "PLECS Standalone 5.0 (64 bit), formato de arquivo 5.0",
+ "opcoes": {
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 248.901586978,
+   "im0": -0.110038661,
+   "k_res": 0,
+   "k_nl": 0,
+   "R_carga": 1000000.0,
+   "Vbus0": 139.746,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "SolverOpts": {
+   "TimeSpan": 0.5,
+   "Solver": "radau",
+   "MaxStep": 2e-06,
+   "RelTol": 1e-05,
+   "AbsTol": 1e-07,
+   "OutputTimesOption": "specified",
+   "Timeout": 3600.0,
+   "OutputTimes_n": 54001
+  }
+ },
+ "assinatura_opcoes": "84a98dc8e5d483bf73fc12c4e55b7e081e999d36783885dada135cf5f4a9ce55",
+ "grade_saida": [
+  [
+   0.0,
+   0.5,
+   0.0001
+  ],
+  [
+   0.4,
+   0.5,
+   5e-06
+  ],
+  [
+   0.4,
+   0.416666667,
+   5e-07
+  ]
+ ],
+ "janelas": {
+  "regime": [
+   0.4,
+   0.5
+  ],
+  "detalhe_pwm": [
+   0.4,
+   0.4166666666666667
+  ]
+ },
+ "status": "executado",
+ "duracao_real_s": 9.078,
+ "amostras": 54001,
+ "colunas": [
+  "tempo_s",
+  "vin_V",
+  "iin_A",
+  "vout_V",
+  "iout_A",
+  "vsec_direto_V",
+  "vcomp_V",
+  "vdc_V",
+  "iL_A",
+  "vc_V",
+  "vref_V",
+  "vm_V",
+  "vc_livre_V",
+  "vdc_nl_V",
+  "vab_V"
+ ],
+ "sha256_csv": "763604dfe7238ad9b1adab5fc177a1eb8020687b046a1b66f0c1f55d3985db1c",
+ "tempo_inicial_s": 0.0,
+ "tempo_final_s": 0.5,
+ "fim": "2026-12-09T11:08:37-03:00"
+}

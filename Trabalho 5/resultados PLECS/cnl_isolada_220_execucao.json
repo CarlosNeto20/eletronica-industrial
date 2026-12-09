@@ -1,0 +1,58 @@
+{
+ "ensaio": "cnl_isolada_220",
+ "descricao": "Carga nao linear da Fig. A.3 (1,065 Ohm, 2200 uF + 0,1 Ohm, 65 Ohm) com fonte ideal de 311 V de pico e 60 Hz",
+ "grupo": "carga_isolada",
+ "modelo": "carga_nao_linear_isolada",
+ "sha256_modelo": "3fc4097e2e6df8c9a8db03fc36375895e46ad5be402538bee38f8de7ecea7555",
+ "inicio": "2026-12-09T11:15:55-03:00",
+ "PLECS": "PLECS Standalone 5.0 (64 bit), formato de arquivo 5.0",
+ "opcoes": {
+  "ModelVars": {
+   "Vf_pk": 311.126983722,
+   "Vnl0": 285.0,
+   "Tstop": 0.5
+  },
+  "SolverOpts": {
+   "TimeSpan": 0.5,
+   "Solver": "radau",
+   "MaxStep": 2e-06,
+   "RelTol": 1e-05,
+   "AbsTol": 1e-07,
+   "OutputTimesOption": "specified",
+   "Timeout": 1200.0,
+   "OutputTimes_n": 24001
+  }
+ },
+ "assinatura_opcoes": "3820913543c7215f218baf164f106a7eb66a5bd734dbf5e215704f09e01124f6",
+ "grade_saida": [
+  [
+   0.0,
+   0.5,
+   0.0001
+  ],
+  [
+   0.4,
+   0.5,
+   5e-06
+  ]
+ ],
+ "janelas": {
+  "regime": [
+   0.4,
+   0.5
+  ]
+ },
+ "status": "executado",
+ "duracao_real_s": 1.047,
+ "amostras": 24001,
+ "colunas": [
+  "tempo_s",
+  "vf_V",
+  "if_A",
+  "vdc_nl_V"
+ ],
+ "sha256_csv": "7238a3b6c04ecc0086b1172df30b9ed6783a89a2ee229a83d468366855909626",
+ "tempo_inicial_s": 0.0,
+ "tempo_final_s": 0.5,
+ "fim": "2026-12-09T11:15:57-03:00"
+}

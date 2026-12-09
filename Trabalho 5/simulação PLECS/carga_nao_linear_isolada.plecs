@@ -1,0 +1,103 @@
+Plecs {
+  Name "carga_nao_linear_isolada"
+  Version       "5.0"
+  CircuitModel  "ContStateSpace"
+  StartTime     "0.0"
+  TimeSpan "Tstop"
+  Timeout       ""
+  Solver "radau"
+  MaxStep "2e-06"
+  InitStep      "-1"
+  FixedStep     "1e-3"
+  Refine        "1"
+  ZCStepSize    "1e-9"
+  RelTol "1e-05"
+  AbsTol "1e-07"
+  TurnOnThreshold "0"
+  NonIdealSwitchResistance "1"
+  SyncFixedStepTasks "2"
+  UseSingleCommonBaseRate "2"
+  LossVariableLimitExceededMsg "3"
+  NegativeSwitchLossMsg "3"
+  DivisionByZeroMsg "3"
+  DatatypeOverflowMsg "3"
+  DatatypeInheritanceConflictMsg "2"
+  ContSampleTimeConflictMsg "2"
+  StiffnessDetectionMsg "2"
+  MaxConsecutiveZCs "1000"
+  AlgebraicLoopWithStateMachineMsg "3"
+  AssertionAction "1"
+  FixedPointDatatypeOverride "1"
+  InitializationCommands "% Trabalho 5 - condicionador de tensao alternada 2 kVA, compensacao serie aditiva.\n% Gerado por gerar_modelos.py a partir de desenvolvimento/calculos/parametros.json; unidades SI.\nfr=60; fs=20000; Vd=5;\nNp=100; Ns=81; Nt=57; Lm=6; Rw=0.001; Llk=0.0001;\nVf_d=0; Ron_d=0.001; Ron_m=0.001;\nC4=0.00188; R2_bus=0.075; L2=0.001163; C1f=2e-05; R5=0.005;\nRs_nl=1.065; R_nl=65; C_nl=0.0022; Resr_nl=0.1;\nHv=0.0128624028903; Vref_pk=4; Vsat=5; f_filtro=500000;\n% Variaveis de cenario:\nVf_pk=311.126983722; Vnl0=285; Tstop=0.5;\n"
+  InitialState  "1"
+  SystemState   ""
+  JacobianComputation "2"
+  TaskingMode   "1"
+  TaskConfigurations ""
+  CodeGenParameterInlining "2"
+  CodeGenFloatingPointFormat "2"
+  CodeGenAbsTimeUsageMsg "3"
+  CodeGenBaseName ""
+  CodeGenOutputDir ""
+  CodeGenExtraOpts ""
+  CodeGenTarget "Generic"
+  CodeGenTargetSettings ""
+  ExtendedMatrixPrecision "1"
+  MatrixSignificanceCheck "2"
+  RemoveUnusedStateSpaceOutputs "2"
+  EnableStateSpaceSplitting "2"
+  DisplayStateSpaceSplitting "1"
+  DiscretizationMethod "2"
+  ExternalModeSettings ""
+  AlgebraicLoopMethod "1"
+  AlgebraicLoopTolerance "1e-6"
+  ScriptsDialogGeometry ""
+  ScriptsDialogSplitterPos "0"
+  MixedSignalSolverBypassOperatingPoint "1"
+  MixedSignalSolverInitialConditions "2"
+  MixedSignalSolverMaxNewtonIterations "25"
+  MixedSignalSolverNumThreads "-1"
+  OperatingPointMaxNewtonIterations "50"
+  OperatingPointRelativeNewtonTolerance "1e-3"
+  OperatingPointAbsoluteNewtonTolerance "1e-12"
+  OperatingPointNodalVoltageNewtonTolerance "1e-6"
+  SpiceTemperature "27"
+  SpiceShuntGMin "0"
+  SpiceInductorRPar "0"
+  SpiceInductorRSer "0"
+  SpiceCapacitorGPar "0"
+  NetlistParserDetails "2"
+  InvalidNetlistFunctionEvaluationMsg "1"
+  IncompatibleInitialConditionMsg "2"
+  Terminal { Type Output Index "1" }
+  Terminal { Type Output Index "2" }
+  Terminal { Type Output Index "3" }
+  Schematic { Location [40, 40; 1600, 900] ZoomFactor 0.9 SliderPosition [0, 0] ShowBrowser off BrowserWidth 100
+    Component { Type Voltmeter Name "Vm_f" Show on Position [60, 200] Direction up Flipped off LabelPosition south  }
+    Component { Type ACVoltageSource Name "Vf" Show on Position [140, 200] Direction up Flipped off LabelPosition south Parameter { Variable "V" Value "Vf_pk" Show off } Parameter { Variable "w" Value "2*pi*fr" Show off } Parameter { Variable "phi" Value "0" Show off } }
+    Component { Type Ammeter Name "Am_f" Show on Position [220, 100] Direction left Flipped off LabelPosition south  }
+    Component { Type Resistor Name "Rs" Show on Position [300, 100] Direction left Flipped off LabelPosition south Parameter { Variable "R" Value "Rs_nl" Show off } }
+    Component { Type Ground Name "GND" Show on Position [140, 340] Direction up Flipped off LabelPosition south  }
+    Component { Type Diode Name "D1" Show on Position [380, 160] Direction down Flipped off LabelPosition south Parameter { Variable "Vf" Value "Vf_d" Show off } Parameter { Variable "Ron" Value "Ron_d" Show off } }
+    Component { Type Diode Name "D2" Show on Position [380, 280] Direction down Flipped off LabelPosition south Parameter { Variable "Vf" Value "Vf_d" Show off } Parameter { Variable "Ron" Value "Ron_d" Show off } }
+    Component { Type Diode Name "D3" Show on Position [460, 160] Direction down Flipped off LabelPosition south Parameter { Variable "Vf" Value "Vf_d" Show off } Parameter { Variable "Ron" Value "Ron_d" Show off } }
+    Component { Type Diode Name "D4" Show on Position [460, 280] Direction down Flipped off LabelPosition south Parameter { Variable "Vf" Value "Vf_d" Show off } Parameter { Variable "Ron" Value "Ron_d" Show off } }
+    Component { Type Resistor Name "R12" Show on Position [540, 190] Direction up Flipped off LabelPosition south Parameter { Variable "R" Value "Resr_nl" Show off } }
+    Component { Type Capacitor Name "C3" Show on Position [540, 260] Direction up Flipped off LabelPosition south Parameter { Variable "C" Value "C_nl" Show off } Parameter { Variable "v_init" Value "Vnl0" Show off } }
+    Component { Type Resistor Name "R10" Show on Position [610, 220] Direction up Flipped off LabelPosition south Parameter { Variable "R" Value "R_nl" Show off } }
+    Component { Type Voltmeter Name "Vm_cc" Show on Position [680, 220] Direction up Flipped off LabelPosition south  }
+    Component { Type Output Name "vf_V" Show on Position [900, 60] Direction right Flipped off LabelPosition south Parameter { Variable "Index" Value "1" Show off } Parameter { Variable "Width" Value "-1" Show off } }
+    Component { Type Output Name "if_A" Show on Position [900, 100] Direction right Flipped off LabelPosition south Parameter { Variable "Index" Value "2" Show off } Parameter { Variable "Width" Value "-1" Show off } }
+    Component { Type Output Name "vdc_nl_V" Show on Position [900, 140] Direction right Flipped off LabelPosition south Parameter { Variable "Index" Value "3" Show off } Parameter { Variable "Width" Value "-1" Show off } }
+    Connection { Type Wire SrcComponent "Vf" SrcTerminal 1 Points [140, 160] Branch { Points [60, 160] DstComponent "Vm_f" DstTerminal 1 } Branch { Points [140, 100; 180, 100] DstComponent "Am_f" DstTerminal 1 } }
+    Connection { Type Wire SrcComponent "Am_f" SrcTerminal 2 Points [260, 100] DstComponent "Rs" DstTerminal 1 }
+    Connection { Type Wire SrcComponent "Rs" SrcTerminal 2 Points [340, 100; 340, 200; 380, 200] Branch { DstComponent "D1" DstTerminal 1 } Branch { Points [380, 240] DstComponent "D2" DstTerminal 2 } }
+    Connection { Type Wire SrcComponent "Vf" SrcTerminal 2 Points [140, 240] Branch { Points [60, 240] DstComponent "Vm_f" DstTerminal 2 } Branch { Points [140, 300] DstComponent "GND" DstTerminal 1 } Branch { Points [460, 240] Branch { DstComponent "D4" DstTerminal 2 } Branch { Points [460, 200] DstComponent "D3" DstTerminal 1 } } }
+    Connection { Type Wire SrcComponent "D1" SrcTerminal 2 Points [380, 120] Branch { Points [460, 120] DstComponent "D3" DstTerminal 2 } Branch { Points [540, 120; 540, 150] Branch { DstComponent "R12" DstTerminal 1 } Branch { Points [610, 150; 610, 180] Branch { DstComponent "R10" DstTerminal 1 } Branch { Points [680, 180] DstComponent "Vm_cc" DstTerminal 1 } } } }
+    Connection { Type Wire SrcComponent "R12" SrcTerminal 2 Points [540, 230; 540, 220] DstComponent "C3" DstTerminal 1 }
+    Connection { Type Wire SrcComponent "D2" SrcTerminal 1 Points [380, 320] Branch { Points [460, 320] DstComponent "D4" DstTerminal 1 } Branch { Points [540, 320; 540, 300] Branch { DstComponent "C3" DstTerminal 2 } Branch { Points [610, 300; 610, 260] Branch { DstComponent "R10" DstTerminal 2 } Branch { Points [680, 260] DstComponent "Vm_cc" DstTerminal 2 } } } }
+    Connection { Type Signal SrcComponent "Vm_f" SrcTerminal 3 Points [100, 200; 100, 60; 870, 60] DstComponent "vf_V" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "Am_f" SrcTerminal 3 Points [220, 60; 220, 80; 870, 80; 870, 100] DstComponent "if_A" DstTerminal 1 }
+    Connection { Type Signal SrcComponent "Vm_cc" SrcTerminal 3 Points [720, 220; 720, 140; 870, 140] DstComponent "vdc_nl_V" DstTerminal 1 }
+  }
+}

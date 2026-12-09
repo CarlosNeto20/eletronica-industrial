@@ -1,0 +1,91 @@
+{
+ "ensaio": "sec5_220_nl",
+ "descricao": "Secao 5.2: Vin = 220 V eficazes, carga nao linear da Fig. A.1",
+ "grupo": "secao_5",
+ "modelo": "estabilizador_serie",
+ "sha256_modelo": "ae3163b7e2034e360efc83687fa9447f24cf9d62040fab7a675195d610d779f2",
+ "inicio": "2026-12-09T11:11:19-03:00",
+ "PLECS": "PLECS Standalone 5.0 (64 bit), formato de arquivo 5.0",
+ "opcoes": {
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 311.126983722,
+   "im0": -0.137548326,
+   "k_res": 0,
+   "k_nl": 1,
+   "R_carga": 1000000.0,
+   "Vbus0": 164.042,
+   "Vnl0": 285.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "SolverOpts": {
+   "TimeSpan": 0.5,
+   "Solver": "radau",
+   "MaxStep": 2e-06,
+   "RelTol": 1e-05,
+   "AbsTol": 1e-07,
+   "OutputTimesOption": "specified",
+   "Timeout": 3600.0,
+   "OutputTimes_n": 54001
+  }
+ },
+ "assinatura_opcoes": "cf4f364c121ae081514e76da11250dcc4482b88f189a7a7ae1682d058274c7aa",
+ "grade_saida": [
+  [
+   0.0,
+   0.5,
+   0.0001
+  ],
+  [
+   0.4,
+   0.5,
+   5e-06
+  ],
+  [
+   0.4,
+   0.416666667,
+   5e-07
+  ]
+ ],
+ "janelas": {
+  "regime": [
+   0.4,
+   0.5
+  ],
+  "detalhe_pwm": [
+   0.4,
+   0.4166666666666667
+  ]
+ },
+ "status": "executado",
+ "duracao_real_s": 11.75,
+ "amostras": 54001,
+ "colunas": [
+  "tempo_s",
+  "vin_V",
+  "iin_A",
+  "vout_V",
+  "iout_A",
+  "vsec_direto_V",
+  "vcomp_V",
+  "vdc_V",
+  "iL_A",
+  "vc_V",
+  "vref_V",
+  "vm_V",
+  "vc_livre_V",
+  "vdc_nl_V",
+  "vab_V"
+ ],
+ "sha256_csv": "7c93f0443014b14877cb3dfccb76e48c6bff85e3759909fc616f86a5aa72532e",
+ "tempo_inicial_s": 0.0,
+ "tempo_final_s": 0.5,
+ "fim": "2026-12-09T11:11:34-03:00"
+}

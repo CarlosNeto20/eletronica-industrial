@@ -1,0 +1,12 @@
+# Material didatico do professor e conferencias derivadas: circulacao restrita, nao publicar.
+documentos de referência/*.pdf
+artigo/qa/
+# Dados brutos grandes do PLECS (regeneraveis com resultados PLECS/executar_ensaios.py --todos).
+resultados PLECS/*.csv
+resultados PLECS/*_rpc.json.gz
+resultados PLECS/testes/
+# Arquivos temporarios e metadados do Windows
+**/__pycache__/
+*.pyc
+~$*
+*:Zone.Identifier

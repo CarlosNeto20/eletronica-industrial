@@ -1,0 +1,82 @@
+{
+ "solver": {
+  "Solver": "radau",
+  "MaxStep": "2e-06",
+  "RelTol": "1e-05",
+  "AbsTol": "1e-07"
+ },
+ "modelos": {
+  "estabilizador_serie": {
+   "arquivo": "estabilizador_serie.plecs",
+   "colunas": [
+    "tempo_s",
+    "vin_V",
+    "iin_A",
+    "vout_V",
+    "iout_A",
+    "vsec_direto_V",
+    "vcomp_V",
+    "vdc_V",
+    "iL_A",
+    "vc_V",
+    "vref_V",
+    "vm_V",
+    "vc_livre_V",
+    "vdc_nl_V",
+    "vab_V"
+   ],
+   "componentes": 67,
+   "nos": 27,
+   "sinais": 22,
+   "sentidos": {
+    "vin_V": "tensao da rede, terminal + de Vin menos terminal - (fase 0, seno)",
+    "iin_A": "corrente no primario, da fonte para o terminal com ponto de T31 (inclui magnetizacao)",
+    "vout_V": "v(Vout1) - v(Vout2), tensao total nos terminais da carga",
+    "iout_A": "corrente que sai de Vout1 e entra na carga (zero a vazio)",
+    "vsec_direto_V": "v(Vout1) - v(X): secundario direto de 81 espiras, inclui as quedas internas (VP2)",
+    "vcomp_V": "v(X) - v(Vout2): tensao no capacitor C1 do filtro do inversor (VP3)",
+    "vdc_V": "barramento CC, v(bus_p) - v(bus_n) (VP5)",
+    "iL_A": "corrente em L2, da perna direita da ponte para o no X (I1)",
+    "vc_V": "saida de OP_AMP14 (comando), limitada a +-5 V",
+    "vref_V": "referencia 4 sen(2 pi 60 t) (V1)",
+    "vm_V": "tensao medida Hv*vout na saida de OP_AMP1 (filtrada em 500 kHz)",
+    "vc_livre_V": "comando antes do limite de +-5 V (diagnostico de saturacao)",
+    "vdc_nl_V": "tensao CC da carga nao linear (VP4)",
+    "vab_V": "tensao entre as pernas da ponte, v(perna direita) - v(Vout2)"
+   },
+   "unidades": {
+    "vin_V": "V",
+    "iin_A": "A",
+    "vout_V": "V",
+    "iout_A": "A",
+    "vsec_direto_V": "V",
+    "vcomp_V": "V",
+    "vdc_V": "V",
+    "iL_A": "A",
+    "vc_V": "V",
+    "vref_V": "V",
+    "vm_V": "V",
+    "vc_livre_V": "V",
+    "vdc_nl_V": "V",
+    "vab_V": "V"
+   }
+  },
+  "carga_nao_linear_isolada": {
+   "arquivo": "carga_nao_linear_isolada.plecs",
+   "colunas": [
+    "tempo_s",
+    "vf_V",
+    "if_A",
+    "vdc_nl_V"
+   ],
+   "componentes": 16,
+   "nos": 7,
+   "sinais": 3,
+   "sentidos": {
+    "vf_V": "fonte ideal",
+    "if_A": "corrente da fonte para a carga",
+    "vdc_nl_V": "tensao CC da carga"
+   }
+  }
+ }
+}

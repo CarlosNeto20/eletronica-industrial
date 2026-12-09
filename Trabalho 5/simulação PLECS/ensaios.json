@@ -1,0 +1,1820 @@
+{
+ "sec5_176_vazio": {
+  "modelo": "estabilizador_serie",
+  "grupo": "secao_5",
+  "descricao": "Secao 5.1: Vin = 176 V eficazes, a vazio (Sw_R e Sw_NL abertas)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 248.901586978,
+   "im0": -0.110038661,
+   "k_res": 0,
+   "k_nl": 0,
+   "R_carga": 1000000.0,
+   "Vbus0": 139.746,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    5e-06
+   ],
+   [
+    0.4,
+    0.416666667,
+    5e-07
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ],
+   "detalhe_pwm": [
+    0.4,
+    0.4166666666666667
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 176,
+  "carga": "vazio",
+  "P_alvo": 0.0
+ },
+ "sec5_176_res": {
+  "modelo": "estabilizador_serie",
+  "grupo": "secao_5",
+  "descricao": "Secao 5.1: Vin = 176 V eficazes, carga resistiva plena (1400 W, 34,571 Ohm)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 248.901586978,
+   "im0": -0.110038661,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 34.571428571,
+   "Vbus0": 132.652,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    5e-06
+   ],
+   [
+    0.4,
+    0.416666667,
+    5e-07
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ],
+   "detalhe_pwm": [
+    0.4,
+    0.4166666666666667
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 176,
+  "carga": "res",
+  "P_alvo": 1400.0
+ },
+ "sec5_176_nl": {
+  "modelo": "estabilizador_serie",
+  "grupo": "secao_5",
+  "descricao": "Secao 5.1: Vin = 176 V eficazes, carga nao linear da Fig. A.1",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 248.901586978,
+   "im0": -0.110038661,
+   "k_res": 0,
+   "k_nl": 1,
+   "R_carga": 1000000.0,
+   "Vbus0": 131.233,
+   "Vnl0": 285.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    5e-06
+   ],
+   [
+    0.4,
+    0.416666667,
+    5e-07
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ],
+   "detalhe_pwm": [
+    0.4,
+    0.4166666666666667
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 176,
+  "carga": "nl",
+  "P_alvo": 0.0
+ },
+ "reg_176_0140": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 176 V eficazes, carga resistiva de 140 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 248.901586978,
+   "im0": -0.110038661,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 345.714285714,
+   "Vbus0": 139.036,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 176,
+  "carga": "res",
+  "P_alvo": 140.0
+ },
+ "reg_176_0280": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 176 V eficazes, carga resistiva de 280 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 248.901586978,
+   "im0": -0.110038661,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 172.857142857,
+   "Vbus0": 138.327,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 176,
+  "carga": "res",
+  "P_alvo": 280.0
+ },
+ "reg_176_0420": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 176 V eficazes, carga resistiva de 420 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 248.901586978,
+   "im0": -0.110038661,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 115.238095238,
+   "Vbus0": 137.618,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 176,
+  "carga": "res",
+  "P_alvo": 420.0
+ },
+ "reg_176_0560": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 176 V eficazes, carga resistiva de 560 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 248.901586978,
+   "im0": -0.110038661,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 86.428571429,
+   "Vbus0": 136.908,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 176,
+  "carga": "res",
+  "P_alvo": 560.0
+ },
+ "reg_176_0700": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 176 V eficazes, carga resistiva de 700 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 248.901586978,
+   "im0": -0.110038661,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 69.142857143,
+   "Vbus0": 136.199,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 176,
+  "carga": "res",
+  "P_alvo": 700.0
+ },
+ "reg_176_0840": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 176 V eficazes, carga resistiva de 840 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 248.901586978,
+   "im0": -0.110038661,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 57.619047619,
+   "Vbus0": 135.49,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 176,
+  "carga": "res",
+  "P_alvo": 840.0
+ },
+ "reg_176_0980": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 176 V eficazes, carga resistiva de 980 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 248.901586978,
+   "im0": -0.110038661,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 49.387755102,
+   "Vbus0": 134.78,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 176,
+  "carga": "res",
+  "P_alvo": 980.0
+ },
+ "reg_176_1120": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 176 V eficazes, carga resistiva de 1120 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 248.901586978,
+   "im0": -0.110038661,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 43.214285714,
+   "Vbus0": 134.071,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 176,
+  "carga": "res",
+  "P_alvo": 1120.0
+ },
+ "reg_176_1260": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 176 V eficazes, carga resistiva de 1260 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 248.901586978,
+   "im0": -0.110038661,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 38.412698413,
+   "Vbus0": 133.361,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 176,
+  "carga": "res",
+  "P_alvo": 1260.0
+ },
+ "sec5_220_vazio": {
+  "modelo": "estabilizador_serie",
+  "grupo": "secao_5",
+  "descricao": "Secao 5.2: Vin = 220 V eficazes, a vazio (Sw_R e Sw_NL abertas)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 311.126983722,
+   "im0": -0.137548326,
+   "k_res": 0,
+   "k_nl": 0,
+   "R_carga": 1000000.0,
+   "Vbus0": 174.682,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    5e-06
+   ],
+   [
+    0.4,
+    0.416666667,
+    5e-07
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ],
+   "detalhe_pwm": [
+    0.4,
+    0.4166666666666667
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 220,
+  "carga": "vazio",
+  "P_alvo": 0.0
+ },
+ "sec5_220_res": {
+  "modelo": "estabilizador_serie",
+  "grupo": "secao_5",
+  "descricao": "Secao 5.2: Vin = 220 V eficazes, carga resistiva plena (1400 W, 34,571 Ohm)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 311.126983722,
+   "im0": -0.137548326,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 34.571428571,
+   "Vbus0": 165.815,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    5e-06
+   ],
+   [
+    0.4,
+    0.416666667,
+    5e-07
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ],
+   "detalhe_pwm": [
+    0.4,
+    0.4166666666666667
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 220,
+  "carga": "res",
+  "P_alvo": 1400.0
+ },
+ "sec5_220_nl": {
+  "modelo": "estabilizador_serie",
+  "grupo": "secao_5",
+  "descricao": "Secao 5.2: Vin = 220 V eficazes, carga nao linear da Fig. A.1",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 311.126983722,
+   "im0": -0.137548326,
+   "k_res": 0,
+   "k_nl": 1,
+   "R_carga": 1000000.0,
+   "Vbus0": 164.042,
+   "Vnl0": 285.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    5e-06
+   ],
+   [
+    0.4,
+    0.416666667,
+    5e-07
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ],
+   "detalhe_pwm": [
+    0.4,
+    0.4166666666666667
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 220,
+  "carga": "nl",
+  "P_alvo": 0.0
+ },
+ "reg_220_0140": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 220 V eficazes, carga resistiva de 140 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 311.126983722,
+   "im0": -0.137548326,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 345.714285714,
+   "Vbus0": 173.796,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 220,
+  "carga": "res",
+  "P_alvo": 140.0
+ },
+ "reg_220_0280": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 220 V eficazes, carga resistiva de 280 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 311.126983722,
+   "im0": -0.137548326,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 172.857142857,
+   "Vbus0": 172.909,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 220,
+  "carga": "res",
+  "P_alvo": 280.0
+ },
+ "reg_220_0420": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 220 V eficazes, carga resistiva de 420 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 311.126983722,
+   "im0": -0.137548326,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 115.238095238,
+   "Vbus0": 172.022,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 220,
+  "carga": "res",
+  "P_alvo": 420.0
+ },
+ "reg_220_0560": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 220 V eficazes, carga resistiva de 560 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 311.126983722,
+   "im0": -0.137548326,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 86.428571429,
+   "Vbus0": 171.135,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 220,
+  "carga": "res",
+  "P_alvo": 560.0
+ },
+ "reg_220_0700": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 220 V eficazes, carga resistiva de 700 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 311.126983722,
+   "im0": -0.137548326,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 69.142857143,
+   "Vbus0": 170.249,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 220,
+  "carga": "res",
+  "P_alvo": 700.0
+ },
+ "reg_220_0840": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 220 V eficazes, carga resistiva de 840 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 311.126983722,
+   "im0": -0.137548326,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 57.619047619,
+   "Vbus0": 169.362,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 220,
+  "carga": "res",
+  "P_alvo": 840.0
+ },
+ "reg_220_0980": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 220 V eficazes, carga resistiva de 980 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 311.126983722,
+   "im0": -0.137548326,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 49.387755102,
+   "Vbus0": 168.475,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 220,
+  "carga": "res",
+  "P_alvo": 980.0
+ },
+ "reg_220_1120": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 220 V eficazes, carga resistiva de 1120 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 311.126983722,
+   "im0": -0.137548326,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 43.214285714,
+   "Vbus0": 167.589,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 220,
+  "carga": "res",
+  "P_alvo": 1120.0
+ },
+ "reg_220_1260": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 220 V eficazes, carga resistiva de 1260 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 311.126983722,
+   "im0": -0.137548326,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 38.412698413,
+   "Vbus0": 166.702,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 220,
+  "carga": "res",
+  "P_alvo": 1260.0
+ },
+ "sec5_264_vazio": {
+  "modelo": "estabilizador_serie",
+  "grupo": "secao_5",
+  "descricao": "Secao 5.3: Vin = 264 V eficazes, a vazio (Sw_R e Sw_NL abertas)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 373.352380466,
+   "im0": -0.165057991,
+   "k_res": 0,
+   "k_nl": 0,
+   "R_carga": 1000000.0,
+   "Vbus0": 209.619,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    5e-06
+   ],
+   [
+    0.4,
+    0.416666667,
+    5e-07
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ],
+   "detalhe_pwm": [
+    0.4,
+    0.4166666666666667
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 264,
+  "carga": "vazio",
+  "P_alvo": 0.0
+ },
+ "sec5_264_res": {
+  "modelo": "estabilizador_serie",
+  "grupo": "secao_5",
+  "descricao": "Secao 5.3: Vin = 264 V eficazes, carga resistiva plena (1400 W, 34,571 Ohm)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 373.352380466,
+   "im0": -0.165057991,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 34.571428571,
+   "Vbus0": 198.978,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    5e-06
+   ],
+   [
+    0.4,
+    0.416666667,
+    5e-07
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ],
+   "detalhe_pwm": [
+    0.4,
+    0.4166666666666667
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 264,
+  "carga": "res",
+  "P_alvo": 1400.0
+ },
+ "sec5_264_nl": {
+  "modelo": "estabilizador_serie",
+  "grupo": "secao_5",
+  "descricao": "Secao 5.3: Vin = 264 V eficazes, carga nao linear da Fig. A.1",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 373.352380466,
+   "im0": -0.165057991,
+   "k_res": 0,
+   "k_nl": 1,
+   "R_carga": 1000000.0,
+   "Vbus0": 196.85,
+   "Vnl0": 285.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    5e-06
+   ],
+   [
+    0.4,
+    0.416666667,
+    5e-07
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ],
+   "detalhe_pwm": [
+    0.4,
+    0.4166666666666667
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 264,
+  "carga": "nl",
+  "P_alvo": 0.0
+ },
+ "reg_264_0140": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 264 V eficazes, carga resistiva de 140 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 373.352380466,
+   "im0": -0.165057991,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 345.714285714,
+   "Vbus0": 208.555,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 264,
+  "carga": "res",
+  "P_alvo": 140.0
+ },
+ "reg_264_0280": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 264 V eficazes, carga resistiva de 280 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 373.352380466,
+   "im0": -0.165057991,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 172.857142857,
+   "Vbus0": 207.491,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 264,
+  "carga": "res",
+  "P_alvo": 280.0
+ },
+ "reg_264_0420": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 264 V eficazes, carga resistiva de 420 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 373.352380466,
+   "im0": -0.165057991,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 115.238095238,
+   "Vbus0": 206.427,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 264,
+  "carga": "res",
+  "P_alvo": 420.0
+ },
+ "reg_264_0560": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 264 V eficazes, carga resistiva de 560 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 373.352380466,
+   "im0": -0.165057991,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 86.428571429,
+   "Vbus0": 205.362,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 264,
+  "carga": "res",
+  "P_alvo": 560.0
+ },
+ "reg_264_0700": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 264 V eficazes, carga resistiva de 700 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 373.352380466,
+   "im0": -0.165057991,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 69.142857143,
+   "Vbus0": 204.298,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 264,
+  "carga": "res",
+  "P_alvo": 700.0
+ },
+ "reg_264_0840": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 264 V eficazes, carga resistiva de 840 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 373.352380466,
+   "im0": -0.165057991,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 57.619047619,
+   "Vbus0": 203.234,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 264,
+  "carga": "res",
+  "P_alvo": 840.0
+ },
+ "reg_264_0980": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 264 V eficazes, carga resistiva de 980 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 373.352380466,
+   "im0": -0.165057991,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 49.387755102,
+   "Vbus0": 202.17,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 264,
+  "carga": "res",
+  "P_alvo": 980.0
+ },
+ "reg_264_1120": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 264 V eficazes, carga resistiva de 1120 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 373.352380466,
+   "im0": -0.165057991,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 43.214285714,
+   "Vbus0": 201.106,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 264,
+  "carga": "res",
+  "P_alvo": 1120.0
+ },
+ "reg_264_1260": {
+  "modelo": "estabilizador_serie",
+  "grupo": "regulacao",
+  "descricao": "Secao 5.4: Vin = 264 V eficazes, carga resistiva de 1260 W nominais (R = 220^2/P)",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 373.352380466,
+   "im0": -0.165057991,
+   "k_res": 1,
+   "k_nl": 0,
+   "R_carga": 38.412698413,
+   "Vbus0": 200.042,
+   "Vnl0": 0.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    1e-05
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 264,
+  "carga": "res",
+  "P_alvo": 1260.0
+ },
+ "conv_176_nl": {
+  "modelo": "estabilizador_serie",
+  "grupo": "convergencia",
+  "descricao": "Convergencia: Secao 5.1 com carga nao linear, MaxStep = 0,5 us e RelTol = 1e-6",
+  "ModelVars": {
+   "cR1": 10000.0,
+   "cR2": 56000.0,
+   "cR3": 180.0,
+   "cC1": 3.9e-09,
+   "cC2": 1e-10,
+   "cC3": 2.2e-08,
+   "Vin_pk": 248.901586978,
+   "im0": -0.110038661,
+   "k_res": 0,
+   "k_nl": 1,
+   "R_carga": 1000000.0,
+   "Vbus0": 131.233,
+   "Vnl0": 285.0,
+   "x0": 0.0,
+   "anti_windup": 1,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    5e-06
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 3600,
+  "vin": 176,
+  "carga": "nl",
+  "P_alvo": 0.0,
+  "MaxStep": 5e-07,
+  "RelTol": 1e-06
+ },
+ "cnl_isolada_220": {
+  "modelo": "carga_nao_linear_isolada",
+  "grupo": "carga_isolada",
+  "descricao": "Carga nao linear da Fig. A.3 (1,065 Ohm, 2200 uF + 0,1 Ohm, 65 Ohm) com fonte ideal de 311 V de pico e 60 Hz",
+  "ModelVars": {
+   "Vf_pk": 311.126983722,
+   "Vnl0": 285.0,
+   "Tstop": 0.5
+  },
+  "TimeSpan": 0.5,
+  "grade": [
+   [
+    0.0,
+    0.5,
+    0.0001
+   ],
+   [
+    0.4,
+    0.5,
+    5e-06
+   ]
+  ],
+  "janelas": {
+   "regime": [
+    0.4,
+    0.5
+   ]
+  },
+  "Timeout": 1200,
+  "vin": 220,
+  "carga": "nl",
+  "P_alvo": 0.0
+ }
+}
