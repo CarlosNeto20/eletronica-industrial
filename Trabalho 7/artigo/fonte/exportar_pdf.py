@@ -18,8 +18,19 @@ a.add_argument('--dpi', type=int, default=110)
 args = a.parse_args()
 docx = ROOT / 'artigo' / (C.ARQUIVO + '.docx')
 pdf = docx.with_suffix('.pdf')
+# O LibreOffice converte as equacoes OMML em objetos do Math e ignora o tamanho dos runs (w:sz);
+# sem ajuste elas saem com o tamanho base padrao do Math (12 pt), maiores que o corpo de 10 pt.
+# O perfil temporario ja nasce com o tamanho base do Math igual ao do corpo do texto.
+TAM_EQ_PT = 10
+REGISTRO = f'''<?xml version="1.0" encoding="UTF-8"?>
+<oor:items xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<item oor:path="/org.openoffice.Office.Math/StandardFormat"><prop oor:name="BaseSize" oor:op="fuse"><value>{TAM_EQ_PT}</value></prop></item>
+</oor:items>
+'''
 with tempfile.TemporaryDirectory() as tmp:
     perfil = Path(tmp) / 'perfil'
+    (perfil / 'user').mkdir(parents=True)
+    (perfil / 'user' / 'registrymodifications.xcu').write_text(REGISTRO, encoding='utf-8')
     cmd = [args.soffice, f'-env:UserInstallation=file:///{perfil.as_posix().lstrip("/")}', '--headless',
            '--convert-to', 'pdf', '--outdir', tmp, str(docx)]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=600)
