@@ -1,0 +1,8 @@
+{
+ "boost_pfc_completo": {
+  "componentes": 82,
+  "erros": [],
+  "cscript": "compilado sem avisos (gcc -std=c99 -Wall -Wextra -Werror)"
+ },
+ "realizacao_compensadores_erro_relativo_max": 4.1078301128096586e-15
+}
