@@ -9,3 +9,5 @@ resultados PLECS/testes/
 **/__pycache__/
 *.pyc
 ~$*
+# Copias automaticas do PLECS ao abrir o modelo
+*.autosave
