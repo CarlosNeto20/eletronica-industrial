@@ -11,7 +11,7 @@ Projeto de um no-break de dupla conversão monofásico de 3 kVA. UFC, Eletrônic
 - [Guia de simulação PLECS](desenvolvimento/07-guia-plecs.md), com modelos, layout, ensaios, solver, grandezas e critérios.
 - [Resultados de simulação](desenvolvimento/08-resultados.md), com as janelas, as comparações entre cálculo e simulação e o que atende ou não atende.
 - `desenvolvimento/calculos/parametros.json`, fonte numérica única para modelos e artigo.
-- `artigo/Trabalho6_NoBreak_3kVA.docx` e `.pdf`, sete páginas A4 no modelo IEEE, com 11 figuras, 8 tabelas e 7 equações editáveis.
+- `artigo/Trabalho6_NoBreak_3kVA.docx` e `.pdf`, oito páginas A4 no modelo IEEE, com 14 figuras, 8 tabelas e 7 equações editáveis. As Figs. 4 a 6 são capturas de tela dos esquemas do PLECS, com o fundo clareado por `artigo/fonte/clarear_circuitos_plecs.py`.
 
 ## Modelos e ensaios
 
@@ -28,6 +28,8 @@ O arquivo-base `arquivo_exemplo.plecs` permanece intacto. Os modelos são texto 
 ## Layout dos esquemas
 
 Os cinco modelos foram redesenhados em novembro de 2026. Os blocos ficam em grade de 10, por grupos funcionais e com o fluxo de potência da esquerda para a direita; cada conexão traz os seus pontos de passagem, de modo que todo fio é horizontal ou vertical e nenhum passa sobre um bloco. A geometria dos terminais foi medida na própria instalação do PLECS e está em `desenvolvimento/blocos_biblioteca.json`. Os arquivos anteriores à reorganização ficam em `simulação PLECS/layout_anterior/`, fora do manifesto, só como referência de conferência. `conferir_conexoes.py` compara os dois e confirma que componentes, parâmetros, nós elétricos, nós de sinal e terminais de saída são idênticos, com zero segmentos em diagonal e zero segmentos sobre blocos.
+
+Em dezembro de 2026 os esquemas foram compactados de novo, agora com rótulos Goto/From no lugar dos fios de sinal longos. A mudança é só de desenho, mas altera o SHA-256 dos arquivos `.plecs`, de modo que os hashes gravados em `resultados PLECS/*_execucao.json` (da matriz completa) deixam de bater com os modelos atuais e `verificar_entrega.py` acusa essa diferença. A matriz não foi refeita por causa do prazo. A equivalência está documentada em `simulação PLECS/equivalencia_layout.json`, com o hash executado e o hash atual de cada modelo: `conferir_conexoes.py` dá topologia, parâmetros e saídas idênticos, e uma simulação curta de cada modelo pelo RPC, antes e depois, deu resultados idênticos bit a bit.
 
 ## Como executar
 

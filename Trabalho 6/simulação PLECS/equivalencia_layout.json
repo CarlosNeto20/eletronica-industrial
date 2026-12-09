@@ -1,0 +1,15 @@
+{
+ "descricao": "Reorganizacao so de desenho dos cinco modelos (dez/2026): rotulos Goto/From no lugar dos fios de sinal longos, CC-CC redesenhado e titulos de grupo. A matriz de ensaios foi executada com os modelos anteriores; os novos tem outro hash, mas sao equivalentes.",
+ "evidencia": [
+  "conferir_conexoes.py: componentes, parametros, nos eletricos, nos de sinal (com os rotulos resolvidos) e terminais de saida identicos aos de layout_anterior/.",
+  "Simulacao curta de cada modelo por XML-RPC, com o solver da matriz e os ModelVars de ret_176_anexo (30 ms), elev_42 (5 ms), diag_cc_sem_5ms (3 ms), inv_2116_nl (20 ms) e nb_176_nl (20 ms): todas as saidas identicas bit a bit as do layout anterior.",
+  "A ordem de insercao dos blocos foi mantida, para a ordem dos estados no PLECS nao mudar."
+ ],
+ "modelos": {
+  "retificador_barramento": {"sha256_executado": "892930d0d87602888a0bcb71fbc9cb73239d8aee33f13a51a03f5a2242a07b04", "sha256_atual": "472e5b7042d8ac6f5fc4b649d1ea529b6fbf9cf571590c29425840172b9e4106"},
+  "elevador_bateria": {"sha256_executado": "2a15b66b24f54a4185423528ca23ff2279b7828b7e14ed8de5326391aa6ee32e", "sha256_atual": "8b3574f20bcb0b9ef2b6c0c220524d237e24fa1347eed1b0a22c7c819fd28193"},
+  "elevador_sem_amortecedor": {"sha256_executado": "d054fbcafa6bc5e375118703dce0858016fd3188073fed3afd0ddcb621b05556", "sha256_atual": "32fc84715463b90dafd923722650d54c8ade95c484744b61275e78b09b34ed4a"},
+  "inversor_malha_fechada": {"sha256_executado": "2ed9250a0a8f328a305258e5dcfc3a5d64269835ba029a371b9fafb3293e01ec", "sha256_atual": "f453129dcc777d07410084584acce089df0f4208566f18b11cc1dd11d8fce728"},
+  "nobreak_completo": {"sha256_executado": "3bacaebd645529b57244c6e942b2677908c3174dd282875859b0618549fdb4ae", "sha256_atual": "1be2cfeae1c6a21b5e88140e14c3671a3860f0cca48ebbb59dedccb5211514db"}
+ }
+}
