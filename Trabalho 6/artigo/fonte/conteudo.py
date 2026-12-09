@@ -240,17 +240,19 @@ def secao_resultados():
       'além das curvas de regulação. As janelas de regime têm número inteiro de ciclos de 60 Hz e as integrais são trapezoidais.')
     p('Os blocos ficam em grade, por grupos funcionais e com o fluxo de potência da esquerda para a direita, e cada fio '
       'traz os seus pontos de passagem, de modo que todo segmento é horizontal ou vertical e nenhum passa sobre um bloco. '
-      'Os sinais levados aos terminais de saída correm por uma faixa própria, entre o estágio de potência e o conversor '
-      'de baterias, para não atravessar o circuito. As Figs. 4 a 7 mostram os esquemas como o PLECS os carrega. O modelo '
-      'do retificador isolado segue o mesmo arranjo do estágio de entrada da Fig. 6 e está no repositório do trabalho.')
-    figw(FIG / 'plecs_elevador.png', 'Modelo do conversor CC-CC de alto ganho: bateria, L_b, célula de três estados com o '
-                                     'autotransformador, D_{17} e D_{18}, secundário em ponte e C_7 empilhado sobre C_8.')
+      'Os sinais não atravessam o esquema: cada sensor publica a sua leitura num rótulo ao lado dele, e os comandos das '
+      'chaves, a entrada do controle e os terminais de saída leem esses rótulos. As Figs. 4 a 6 mostram, como o PLECS os '
+      'carrega, os três modelos de estágio: o retificador com o barramento, o conversor CC-CC da bateria e o inversor com '
+      'as cargas, o compensador e o modulador. O modelo completo reúne os três estágios no mesmo arranjo, ligados ao '
+      'barramento C_{4}; nele, o rótulo de transferência do C-Script comanda SS2 e o rótulo da razão cíclica alimenta o PWM '
+      'do CC-CC, que nos modelos isolados vêm de uma constante. Esse modelo está no repositório do trabalho.')
+    figw(FIG / 'plecs_retificador.png', 'Modelo do retificador com o barramento: rede, SS2, T_{1}, ponte D_{1} a D_{4}, R_{bus}, '
+                                        'C_{4} com ESR e a carga equivalente do inversor.')
+    figw(FIG / 'plecs_elevador.png', 'Modelo do conversor CC-CC de alto ganho: bateria, L_{b}, célula de três estados com o '
+                                     'autotransformador T_{32}, D_{17} e D_{18}, secundário em ponte, C_{7} empilhado sobre C_{8}, '
+                                     'amortecedores RC e o PWM das duas chaves.')
     figw(FIG / 'plecs_inversor.png', 'Modelo do inversor em malha fechada com barramento ideal: ponte completa, filtro LC, '
                                      'as três cargas comutáveis, o C-Script do compensador e o modulador unipolar.')
-    figw(FIG / 'plecs_nobreak_top.png', 'Modelo completo, faixa de potência: rede, SS2, T_1 e ponte à esquerda, barramento '
-                                        'C_4 no centro, inversor, filtro LC e as três cargas à direita.')
-    figw(FIG / 'plecs_nobreak_bot.png', 'Modelo completo, faixa inferior: conversor CC-CC da bateria ligado ao mesmo '
-                                        'barramento, com os amortecedores RC em S_1, S_2 e no secundário de T_{32}.')
 
     # ---------------- retificador ----------------
     if tem('ret_176_anexo', 'ret_176_planilha'):
