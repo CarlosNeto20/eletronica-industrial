@@ -122,14 +122,24 @@ def para(text='', style='BodyText', align=None, keep=False, size=None, after=Non
 
 
 # --- equacoes OMML: \frac{a}{b}, \sqrt{x}, x_{i}, x^{2}, {grupos} -----------------
+# corpo de texto do template em 10 pt; as equacoes usam o mesmo tamanho (no Word, via w:sz;
+# no LibreOffice, exportar_pdf.py ajusta o tamanho base do Math, que ignora w:sz)
+TAM_EQ_PT = 10
+
+
+def rpr_math(r):
+    pr = add(r, 'w:rPr')
+    add(pr, 'w:rFonts', {'w:ascii': 'Cambria Math', 'w:hAnsi': 'Cambria Math'})
+    add(pr, 'w:sz', {'w:val': 2 * TAM_EQ_PT})
+    return pr
+
+
 def mathparse(s):
     i = 0
 
     def mr(t):
         r = no('m:r')
-        pr = add(r, 'w:rPr')
-        add(pr, 'w:rFonts', {'w:ascii': 'Cambria Math', 'w:hAnsi': 'Cambria Math'})
-        add(pr, 'w:sz', {'w:val': 19})
+        rpr_math(r)
         add(r, 'm:t', text=t)
         return r
 
@@ -209,6 +219,7 @@ def equacao(text, n):
     om = add(mp, 'm:oMath')
     om.extend(mathparse(text))
     rr = add(om, 'm:r')
+    rpr_math(rr)
     add(rr, 'm:t', text=f' ({n})')
     return p
 
