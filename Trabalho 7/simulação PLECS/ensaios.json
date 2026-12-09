@@ -1,0 +1,203 @@
+{
+ "ensaio61_psim": {
+  "modelo": "inversor_grid_completo",
+  "descricao": "Ensaio 6.1: corrente de entrada quadrada 16,25/3,25 A em 2 Hz por 1,2 s, componentes e ganhos do PSIM (Apendice 1)",
+  "ModelVars": {
+   "Hi": 0.064818,
+   "Hv": 0.0062506832,
+   "R1i": 10000.0,
+   "R2i": 27000.0,
+   "C1i": 2.2e-09,
+   "C2i": 1.8e-10,
+   "R1v": 10000.0,
+   "R2v": 56000.0,
+   "C1v": 8.2e-07,
+   "C2v": 2.7e-08,
+   "modo_fonte": 0,
+   "vcv0": 2.7098,
+   "Vbus0": 400.0,
+   "Tstop": 1.2
+  },
+  "TimeSpan": 1.2,
+  "grade": [
+   [
+    0.0,
+    1.2,
+    5e-05
+   ],
+   [
+    0.4,
+    0.45,
+    2.5e-06
+   ],
+   [
+    0.7,
+    0.75,
+    2.5e-06
+   ]
+  ],
+  "janelas": {
+   "regime_20": [
+    0.4,
+    0.45
+   ],
+   "regime_100": [
+    0.7,
+    0.75
+   ],
+   "regime_100_inicial": [
+    0.2,
+    0.25
+   ],
+   "degrau_desce": [
+    0.25,
+    0.5
+   ],
+   "degrau_sobe": [
+    0.5,
+    0.75
+   ],
+   "degrau_desce_2": [
+    0.75,
+    1.0
+   ],
+   "degrau_sobe_2": [
+    1.0,
+    1.2
+   ],
+   "detalhe_20": [
+    0.42,
+    0.46
+   ],
+   "detalhe_100": [
+    0.7,
+    0.74
+   ]
+  },
+  "grupo": "secao_6",
+  "Timeout": 5400
+ },
+ "ensaio61_projeto": {
+  "modelo": "inversor_grid_completo",
+  "descricao": "Ensaio 6.1: corrente de entrada quadrada 16,25/3,25 A em 2 Hz por 1,2 s, componentes e ganhos calculados na planilha",
+  "ModelVars": {
+   "Hi": 0.0776,
+   "Hv": 0.00625,
+   "R1i": 10000.0,
+   "R2i": 28012.4,
+   "C1i": 2.10219e-09,
+   "C2i": 1.65657e-10,
+   "R1v": 10000.0,
+   "R2v": 59340.1,
+   "C1v": 8.04624e-07,
+   "C2v": 2.29893e-08,
+   "modo_fonte": 0,
+   "vcv0": 3.2442,
+   "Vbus0": 400.0,
+   "Tstop": 1.2
+  },
+  "TimeSpan": 1.2,
+  "grade": [
+   [
+    0.0,
+    1.2,
+    5e-05
+   ],
+   [
+    0.4,
+    0.45,
+    2.5e-06
+   ],
+   [
+    0.7,
+    0.75,
+    2.5e-06
+   ]
+  ],
+  "janelas": {
+   "regime_20": [
+    0.4,
+    0.45
+   ],
+   "regime_100": [
+    0.7,
+    0.75
+   ],
+   "regime_100_inicial": [
+    0.2,
+    0.25
+   ],
+   "degrau_desce": [
+    0.25,
+    0.5
+   ],
+   "degrau_sobe": [
+    0.5,
+    0.75
+   ],
+   "degrau_desce_2": [
+    0.75,
+    1.0
+   ],
+   "degrau_sobe_2": [
+    1.0,
+    1.2
+   ],
+   "detalhe_20": [
+    0.42,
+    0.46
+   ],
+   "detalhe_100": [
+    0.7,
+    0.74
+   ]
+  },
+  "grupo": "secao_6",
+  "Timeout": 5400
+ },
+ "ensaio62_fv": {
+  "modelo": "inversor_grid_completo",
+  "descricao": "Ensaio 6.2: gerador FV (420 V, 17,5 A, 400 V, 16,25 A) no lugar das fontes de corrente, PSIM",
+  "ModelVars": {
+   "Hi": 0.064818,
+   "Hv": 0.0062506832,
+   "R1i": 10000.0,
+   "R2i": 27000.0,
+   "C1i": 2.2e-09,
+   "C2i": 1.8e-10,
+   "R1v": 10000.0,
+   "R2v": 56000.0,
+   "C1v": 8.2e-07,
+   "C2v": 2.7e-08,
+   "modo_fonte": 1,
+   "vcv0": 2.7098,
+   "Vbus0": 400.0,
+   "Tstop": 0.4
+  },
+  "TimeSpan": 0.4,
+  "grade": [
+   [
+    0.0,
+    0.4,
+    5e-05
+   ],
+   [
+    0.3,
+    0.35,
+    2.5e-06
+   ]
+  ],
+  "janelas": {
+   "regime_100": [
+    0.3,
+    0.35
+   ],
+   "detalhe_100": [
+    0.3,
+    0.34
+   ]
+  },
+  "grupo": "secao_6",
+  "Timeout": 3600
+ }
+}

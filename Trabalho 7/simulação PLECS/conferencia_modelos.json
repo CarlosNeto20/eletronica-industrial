@@ -1,0 +1,8 @@
+{
+ "inversor_grid_completo": {
+  "componentes": 81,
+  "erros": [],
+  "cscript": "compilado sem avisos (gcc -std=c99 -Wall -Wextra -Werror)"
+ },
+ "realizacao_compensadores_erro_relativo_max": 8.704960279168224e-15
+}

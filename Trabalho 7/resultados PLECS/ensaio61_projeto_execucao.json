@@ -1,0 +1,113 @@
+{
+ "ensaio": "ensaio61_projeto",
+ "descricao": "Ensaio 6.1: corrente de entrada quadrada 16,25/3,25 A em 2 Hz por 1,2 s, componentes e ganhos calculados na planilha",
+ "grupo": "secao_6",
+ "modelo": "inversor_grid_completo",
+ "sha256_modelo": "134eb4f1106cf9296419b91505f2d55e54db3c45ccb7f49477c5e68c367c9f5d",
+ "inicio": "2026-12-09T08:05:21-03:00",
+ "PLECS": "PLECS Standalone 5.0 (64 bit), formato de arquivo 5.0",
+ "opcoes": {
+  "ModelVars": {
+   "Hi": 0.0776,
+   "Hv": 0.00625,
+   "R1i": 10000.0,
+   "R2i": 28012.4,
+   "C1i": 2.10219e-09,
+   "C2i": 1.65657e-10,
+   "R1v": 10000.0,
+   "R2v": 59340.1,
+   "C1v": 8.04624e-07,
+   "C2v": 2.29893e-08,
+   "modo_fonte": 0,
+   "vcv0": 3.2442,
+   "Vbus0": 400.0,
+   "Tstop": 1.2
+  },
+  "SolverOpts": {
+   "TimeSpan": 1.2,
+   "Solver": "radau",
+   "MaxStep": 2.5e-06,
+   "RelTol": 1e-06,
+   "AbsTol": 1e-08,
+   "OutputTimesOption": "specified",
+   "Timeout": 5400.0,
+   "OutputTimes_n": 62001
+  }
+ },
+ "assinatura_opcoes": "25c0ec9229b4d97513d7d0f12df4fe9236ca47020d7f2dce9c1e20c039574525",
+ "grade_saida": [
+  [
+   0.0,
+   1.2,
+   5e-05
+  ],
+  [
+   0.4,
+   0.45,
+   2.5e-06
+  ],
+  [
+   0.7,
+   0.75,
+   2.5e-06
+  ]
+ ],
+ "janelas": {
+  "regime_20": [
+   0.4,
+   0.45
+  ],
+  "regime_100": [
+   0.7,
+   0.75
+  ],
+  "regime_100_inicial": [
+   0.2,
+   0.25
+  ],
+  "degrau_desce": [
+   0.25,
+   0.5
+  ],
+  "degrau_sobe": [
+   0.5,
+   0.75
+  ],
+  "degrau_desce_2": [
+   0.75,
+   1.0
+  ],
+  "degrau_sobe_2": [
+   1.0,
+   1.2
+  ],
+  "detalhe_20": [
+   0.42,
+   0.46
+  ],
+  "detalhe_100": [
+   0.7,
+   0.74
+  ]
+ },
+ "status": "executado",
+ "duracao_real_s": 225.203,
+ "amostras": 62001,
+ "colunas": [
+  "tempo_s",
+  "I4_i_entrada_A",
+  "VP1_v_rede_V",
+  "I8_i_rede_A",
+  "V8_v_barramento_V",
+  "I1_i_L2_A",
+  "VP2_v_ponte_V",
+  "vci_V",
+  "vcv_V",
+  "vref_i_V",
+  "v_C1_V"
+ ],
+ "sha256_csv": "ac1f722df00571cd2adaf9b46892612c5128f8e670543375f0e72eb223f415c9",
+ "tempo_inicial_s": 0.0,
+ "tempo_final_s": 1.2,
+ "fim": "2026-12-09T08:09:09-03:00"
+}

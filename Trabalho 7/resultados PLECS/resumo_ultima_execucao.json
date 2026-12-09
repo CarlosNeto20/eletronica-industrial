@@ -1,0 +1,14 @@
+{
+ "data": "2026-12-09T08:10:21-03:00",
+ "solicitados": [
+  "ensaio61_psim",
+  "ensaio61_projeto",
+  "ensaio62_fv"
+ ],
+ "executados_agora": [
+  "ensaio61_psim",
+  "ensaio61_projeto",
+  "ensaio62_fv"
+ ],
+ "falhas": []
+}

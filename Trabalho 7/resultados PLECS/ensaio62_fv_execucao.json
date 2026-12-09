@@ -1,0 +1,80 @@
+{
+ "ensaio": "ensaio62_fv",
+ "descricao": "Ensaio 6.2: gerador FV (420 V, 17,5 A, 400 V, 16,25 A) no lugar das fontes de corrente, PSIM",
+ "grupo": "secao_6",
+ "modelo": "inversor_grid_completo",
+ "sha256_modelo": "134eb4f1106cf9296419b91505f2d55e54db3c45ccb7f49477c5e68c367c9f5d",
+ "inicio": "2026-12-09T08:09:09-03:00",
+ "PLECS": "PLECS Standalone 5.0 (64 bit), formato de arquivo 5.0",
+ "opcoes": {
+  "ModelVars": {
+   "Hi": 0.064818,
+   "Hv": 0.0062506832,
+   "R1i": 10000.0,
+   "R2i": 27000.0,
+   "C1i": 2.2e-09,
+   "C2i": 1.8e-10,
+   "R1v": 10000.0,
+   "R2v": 56000.0,
+   "C1v": 8.2e-07,
+   "C2v": 2.7e-08,
+   "modo_fonte": 1,
+   "vcv0": 2.7098,
+   "Vbus0": 400.0,
+   "Tstop": 0.4
+  },
+  "SolverOpts": {
+   "TimeSpan": 0.4,
+   "Solver": "radau",
+   "MaxStep": 2.5e-06,
+   "RelTol": 1e-06,
+   "AbsTol": 1e-08,
+   "OutputTimesOption": "specified",
+   "Timeout": 3600.0,
+   "OutputTimes_n": 27001
+  }
+ },
+ "assinatura_opcoes": "0f65048267183059403f7c349dc8067204a7a0df82d8db98d00c16ecdb71a689",
+ "grade_saida": [
+  [
+   0.0,
+   0.4,
+   5e-05
+  ],
+  [
+   0.3,
+   0.35,
+   2.5e-06
+  ]
+ ],
+ "janelas": {
+  "regime_100": [
+   0.3,
+   0.35
+  ],
+  "detalhe_100": [
+   0.3,
+   0.34
+  ]
+ },
+ "status": "executado",
+ "duracao_real_s": 70.828,
+ "amostras": 27001,
+ "colunas": [
+  "tempo_s",
+  "I4_i_entrada_A",
+  "VP1_v_rede_V",
+  "I8_i_rede_A",
+  "V8_v_barramento_V",
+  "I1_i_L2_A",
+  "VP2_v_ponte_V",
+  "vci_V",
+  "vcv_V",
+  "vref_i_V",
+  "v_C1_V"
+ ],
+ "sha256_csv": "befecafef62313d70757aa1ea6979b1292d94b09f613e883aa7d11e9ed030ef8",
+ "tempo_inicial_s": 0.0,
+ "tempo_final_s": 0.4,
+ "fim": "2026-12-09T08:10:21-03:00"
+}

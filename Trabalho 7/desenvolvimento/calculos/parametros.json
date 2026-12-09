@@ -1,0 +1,231 @@
+{
+ "observacoes": [
+  "Valores-base do PDF (secoes 3 a 5) e do circuito PSIM do Apendice 1; recalculados aqui.",
+  "Filtro do Apendice 1 e LCL (L2 = 256 uH, C4 = 40 uF com 5 mOhm, L1 = 25,6 uH): ressonancia de 5216 Hz, abaixo de fci = 10 kHz; a planta Gi(s) da planilha nao inclui C4 nem L1.",
+  "Ganho do sensor de corrente: 0,0776 no projeto (Khall*Kdif) e 0,064818 no PSIM (ISEN1 = 2,5/Iopk).",
+  "Componentes dos compensadores do PSIM diferem dos calculados (corrente 27k/2,2n/180p; tensao 56k/820n/27n).",
+  "Planta Z(s) da malha de tensao com ganho CC negativo e polo no semiplano direito em 26.6 rad/s. No Apendice 1 a amostra do barramento (divisor R11/R12 e seguidor OP_AMP3) entra na entrada nao inversora de OP_AMP1, isto e, erro Hv*V - Vref; com a planta fisica (mais corrente injetada descarrega o barramento) isso equivale ao laco da planilha com metade do ganho.",
+  "Mmax = 0.889 em 350 V, acima do limite de 0,85 recomendado no texto.",
+  "Texto do Passo 3 cita 9,9 dB e 15,168 dB; o calculo da -8.288 dB e -15.222 dB.",
+  "O \"j\" a mais no denominador impresso de Z(s) foi tratado como erro de digitacao.",
+  "Ci adotado (2820 uF) e 2.3% menor que o calculado; tempo de manutencao de 8.13 ms.",
+  "Gerador FV: modelo explicito de um diodo sem resistencias pelos quatro pontos do SCN1; o ponto de maxima potencia do modelo fica em 390.0 V e 6695 W, e o ponto (400 V; 16,25 A) da 6500 W."
+ ],
+ "entrada": {
+  "Pi": 6500.0,
+  "thold": 0.00833,
+  "Vimax": 400.0,
+  "Vimin": 350.0,
+  "Ci_calc": 0.0028877333333333336,
+  "Ci": 0.00282,
+  "Rci": 0.03,
+  "thold_adotado": 0.008134615384615384,
+  "dV120_pp_estimado": 15.285270834771273,
+  "Ici_120Hz_ef": 11.490485194281396
+ },
+ "inversor": {
+  "Voef": 220.0,
+  "Po": 6000.0,
+  "fr": 60.0,
+  "fs": 20000.0,
+  "Vopk": 311.1269837220809,
+  "Ioef": 27.272727272727273,
+  "Iopk": 38.56946079199351,
+  "dIL": 7.713892158398702,
+  "Mmax": 0.8889342392059455,
+  "Mmin": 0.7778174593052023,
+  "Lf": 0.000256031580354629,
+  "Cf_calc": 3.561633496609995e-05,
+  "Cf": 4e-05,
+  "fo_LC": 1572.6908770855293
+ },
+ "filtro_apendice": {
+  "L2": 0.000256,
+  "C4": 4e-05,
+  "R8": 0.005,
+  "L1": 2.56e-05,
+  "f_res_LCL": 5216.347267024898
+ },
+ "corrente": {
+  "Vd": 5.0,
+  "Vrefi": 2.5,
+  "Khall": 0.04,
+  "Kdif": 1.94,
+  "Hi_proj": 0.0776,
+  "Hi_psim": 0.064818,
+  "fci": 10000.0,
+  "Ai_dB": -8.288160161905271,
+  "P_graus": -89.91103555528926,
+  "alfa_graus": 59.91103555528926,
+  "K": 3.7,
+  "comp_calc": {
+   "G": 2.596617669698498,
+   "R1": 10000.0,
+   "R2": 28012.36871408388,
+   "C1": 2.1021902697715914e-09,
+   "C2": 1.6565723166048788e-10,
+   "fz": 2702.7027027027025,
+   "fp": 37000.0
+  },
+  "comp_psim": {
+   "R1": 10000.0,
+   "R2": 27000.0,
+   "C1": 2.2e-09,
+   "C2": 1.8e-10
+  },
+  "fo_planta": 187.30475772823266,
+  "fz_planta": 1881.2641027410798,
+  "verificacao": {
+   "projeto": {
+    "fc_Hz": 10000.00289081538,
+    "MF_graus": 59.84094980236269,
+    "fc_LCL_Hz": 10295.39879750439,
+    "MF_LCL_graus": 59.771778983362296,
+    "ganho_em_fres_LCL_dB": 29.491000673555654
+   },
+   "psim": {
+    "fc_Hz": 8225.742107279495,
+    "MF_graus": 58.99445535849813,
+    "fc_LCL_Hz": 8617.518744181196,
+    "MF_LCL_graus": 59.1058849944428,
+    "ganho_em_fres_LCL_dB": 27.560208877410275
+   }
+  }
+ },
+ "tensao": {
+  "Vrefv": 2.5,
+  "Hv_proj": 0.00625,
+  "Hv_psim": 0.006250683202655298,
+  "K_rede": 0.003215,
+  "fcv": 20.0,
+  "Av_dB": -15.222275372282875,
+  "P_graus": -101.13841759837979,
+  "alfa_graus": 71.13841759837979,
+  "K": 6.0,
+  "comp_calc": {
+   "G": 5.76917574031248,
+   "R1": 10000.0,
+   "R2": 59340.093328928364,
+   "C1": 8.046243315275026e-07,
+   "C2": 2.2989266615071503e-08,
+   "fz": 3.3333333333333335,
+   "fp": 120.0
+  },
+  "comp_psim": {
+   "R1": 10000.0,
+   "R2": 56000.0,
+   "C1": 8.2e-07,
+   "C2": 2.7e-08
+  },
+  "polo_SPD_rad_s": 26.595744680851066,
+  "verificacao": {
+   "projeto": {
+    "planilha": {
+     "fc_Hz": 20.000004485777637,
+     "MF_graus": 59.93694078196209,
+     "polos_malha_fechada": [
+      [
+       -619.4376628060804,
+       0.0
+      ],
+      [
+       -75.75390888780984,
+       0.0
+      ],
+      [
+       -43.215849403259526,
+       0.0
+      ]
+     ],
+     "estavel": true
+    },
+    "fisico_0_5": {
+     "fc_Hz": 9.879425741854137,
+     "MF_graus": 43.82334218112044,
+     "polos_malha_fechada": [
+      [
+       -693.9908512105429,
+       0.0
+      ],
+      [
+       -19.43841903421808,
+       32.91469810764078
+      ],
+      [
+       -19.43841903421808,
+       -32.91469810764078
+      ]
+     ],
+     "estavel": true
+    }
+   },
+   "psim": {
+    "planilha": {
+     "fc_Hz": 22.401147885855178,
+     "MF_graus": 59.777453839240806,
+     "polos_malha_fechada": [
+      [
+       -520.6347571233686,
+       0.0
+      ],
+      [
+       -109.45693397672272,
+       0.0
+      ],
+      [
+       -37.72085245869589,
+       0.0
+      ]
+     ],
+     "estavel": true
+    },
+    "fisico_0_5": {
+     "fc_Hz": 11.19975648702438,
+     "MF_graus": 46.64615406666587,
+     "polos_malha_fechada": [
+      [
+       -614.0690262776749,
+       0.0
+      ],
+      [
+       -24.04323390428466,
+       34.24102598090227
+      ],
+      [
+       -24.04323390428466,
+       -34.24102598090227
+      ]
+     ],
+     "estavel": true
+    }
+   }
+  }
+ },
+ "fv": {
+  "Voc": 420.0,
+  "Isc": 17.5,
+  "Vmp": 400.0,
+  "Imp": 16.25,
+  "C1": 8.53711734103992e-25,
+  "C2": 0.018043961032854838,
+  "V_mpp_modelo": 389.99,
+  "P_mpp_modelo": 6694.710288749265
+ },
+ "simulacao": {
+  "Vg_pk": 311.0,
+  "K_rede": 0.003215,
+  "Vsat": 5.0,
+  "f_filtro": 500000.0,
+  "Ron": 0.001,
+  "I_baixa": 3.25,
+  "I_alta": 16.25,
+  "f_degrau": 2.0,
+  "Vbus0": 400.0,
+  "solver": {
+   "Solver": "radau",
+   "MaxStep": 2.5e-06,
+   "RelTol": 1e-06,
+   "AbsTol": 1e-08
+  }
+ }
+}

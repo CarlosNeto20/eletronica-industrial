@@ -1,0 +1,29 @@
+{
+ "solver": {
+  "Solver": "radau",
+  "MaxStep": "2.5e-06",
+  "RelTol": "1e-06",
+  "AbsTol": "1e-08"
+ },
+ "modelos": {
+  "inversor_grid_completo": {
+   "arquivo": "inversor_grid_completo.plecs",
+   "colunas": [
+    "tempo_s",
+    "I4_i_entrada_A",
+    "VP1_v_rede_V",
+    "I8_i_rede_A",
+    "V8_v_barramento_V",
+    "I1_i_L2_A",
+    "VP2_v_ponte_V",
+    "vci_V",
+    "vcv_V",
+    "vref_i_V",
+    "v_C1_V"
+   ],
+   "componentes": 81,
+   "fios": 11,
+   "sinais": 17
+  }
+ }
+}
