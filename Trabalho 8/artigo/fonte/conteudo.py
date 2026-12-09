@@ -263,7 +263,10 @@ def blocos():
         figlarga(CIRCUITO_PLECS, 'Circuito de simulação montado no PLECS 5.0. Acima, o estágio de potência com os medidores; abaixo, '
                  'o controle, com os compensadores em C-Script, o multiplicador, o modulador PWM e as saídas exportadas.')
         p(f'Na Fig. {nf["plecs"]} os blocos levam os nomes do circuito de [8] sempre que possível, e os medidores e comandos são '
-          f'ligados por rótulos (blocos Goto e From), sem fios cruzando o desenho.')
+          f'ligados por rótulos (blocos Goto e From), sem fios cruzando o desenho. Abaixo do estágio de potência estão a malha de '
+          f'corrente (ISEN2, ABS1, MULT e OP_AMP14), a malha de tensão (VSEN2, VDC2 e OP_AMP1), o modulador (COMP3 e VTRI3), a '
+          f'fonte VSQ3 que comanda o degrau de carga e, à direita, as {len(json.loads((ROOT / "simulação PLECS" / "modelos.json").read_text(encoding="utf-8"))["modelos"]["boost_pfc_completo"]["colunas"]) - 1} '
+          f'saídas lidas pelo script.')
     sub('A. Degraus de carga')
     p(f'Como em [8], uma onda quadrada de {f(S["f_degrau"], 0)} Hz comanda *S*_{{c}}, de modo que a carga alterna entre 100 % '
       f'(0 a 0,25 s e 0,5 a 0,75 s) e 50 % (0,25 a 0,5 s e 0,75 a 1 s). A Fig. {nf["degraus"]} mostra a tensão e a corrente da rede, '
